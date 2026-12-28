@@ -9,10 +9,8 @@ pub(crate) fn adapters() -> Vec<Adapter> {
 }
 
 fn adapter(interface: Interface) -> Option<Adapter> {
-    let down = matches!(
-        interface.oper_state,
-        OperState::Down | OperState::NotPresent | OperState::LowerLayerDown
-    );
+    let down =
+        matches!(interface.oper_state, OperState::Down | OperState::NotPresent | OperState::LowerLayerDown);
     if !interface.is_up() || interface.is_loopback() || down {
         return None;
     }

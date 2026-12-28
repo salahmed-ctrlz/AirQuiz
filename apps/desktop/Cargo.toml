@@ -1,0 +1,48 @@
+[package]
+name = "airquiz-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "AirQuiz for teachers: one program, one window"
+
+[lints]
+workspace = true
+
+[lib]
+name = "airquiz_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "airquiz-desktop"
+path = "src/main.rs"
+
+[features]
+# The Tauri CLI turns this on for release builds.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+airquiz-core.workspace = true
+airquiz-server.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+rfd = { version = "0.18", default-features = false, features = ["common-controls-v6"] }
+keepawake = "0.6"
+dirs = "7"
+open = "5"
+tokio.workspace = true
+tracing.workspace = true
+tracing-appender = "0.2"
+tracing-subscriber.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
+
+[dev-dependencies]
+axum.workspace = true

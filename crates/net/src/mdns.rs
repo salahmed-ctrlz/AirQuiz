@@ -27,9 +27,8 @@ impl Advertiser {
         if ip.is_loopback() || ip.is_unspecified() {
             return None;
         }
-        let daemon = ServiceDaemon::new()
-            .map_err(|error| tracing::warn!(%error, "mDNS is not available"))
-            .ok()?;
+        let daemon =
+            ServiceDaemon::new().map_err(|error| tracing::warn!(%error, "mDNS is not available")).ok()?;
         match register(&daemon, ip.into(), address.port()) {
             Ok((fullname, hostname)) => Some(Self { daemon, fullname, hostname }),
             Err(error) => {
@@ -65,8 +64,7 @@ fn register(daemon: &ServiceDaemon, ip: IpAddr, port: u16) -> Result<(String, St
     daemon.disable_interface(IfKind::All).map_err(fail)?;
     daemon.enable_interface(IfKind::Addr(ip)).map_err(fail)?;
     let events = daemon.monitor().map_err(fail)?;
-    let service = ServiceInfo::new("_http._tcp.local.", "AirQuiz", HOSTNAME, ip, port, None)
-        .map_err(fail)?;
+    let service = ServiceInfo::new("_http._tcp.local.", "AirQuiz", HOSTNAME, ip, port, None).map_err(fail)?;
     let fullname = service.get_fullname().to_owned();
     daemon.register(service).map_err(fail)?;
 
