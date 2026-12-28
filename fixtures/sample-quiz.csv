@@ -1,0 +1,10 @@
+type,question,option1,option2,option3,option4,correct,points,explanation,tags,time
+single,What is the capital of Algeria?,Oran,Algiers,Constantine,Annaba,B,1,Algiers has been the capital since independence.,geography,30
+multiple,Which are prime numbers?,2,4,7,9,A;C,2,,maths,
+truefalse,Water boils at 100 °C at sea level.,,,,,true,1,,science,
+short,Which gas do plants absorb?,,,,,carbon dioxide;CO2,1,,science,
+numeric,What is 9 divided by 4?,,,,,2.25±0.01,1,,maths,
+ordering,Order from smallest to largest.,byte,kilobyte,megabyte,,,3,,computing,
+matching,Match the country to its capital.,France -> Paris,Spain -> Madrid,Egypt -> Cairo,,,3,,geography,
+open,Explain why the sky is blue.,,,,,Mention scattering.,5,,science,
+poll,Which day suits the next test?,Monday,Tuesday,,,multiple,0,,,
