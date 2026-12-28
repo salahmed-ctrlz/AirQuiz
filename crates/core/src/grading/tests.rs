@@ -34,11 +34,7 @@ fn multiple(partial_credit: bool) -> Question {
 fn short(accepted: &str, case_sensitive: bool, accent_sensitive: bool) -> Question {
     question(
         "s",
-        QuestionKind::ShortAnswer {
-            accepted: vec![accepted.into()],
-            case_sensitive,
-            accent_sensitive,
-        },
+        QuestionKind::ShortAnswer { accepted: vec![accepted.into()], case_sensitive, accent_sensitive },
     )
 }
 
@@ -137,11 +133,11 @@ fn phone_punctuation_and_compatibility_forms_match() {
 
 #[test]
 fn numbers_use_an_absolute_tolerance() {
-    let q = numeric(3.14, 0.01);
+    let q = numeric(2.5, 0.01);
     for (given, verdict) in [
-        (3.13, Verdict::Correct),
-        (3.15, Verdict::Correct),
-        (3.151, Verdict::Incorrect),
+        (2.49, Verdict::Correct),
+        (2.51, Verdict::Correct),
+        (2.511, Verdict::Incorrect),
         (f64::NAN, Verdict::Incorrect),
         (f64::INFINITY, Verdict::Incorrect),
     ] {
@@ -221,7 +217,7 @@ fn solutions_read_naturally() {
             "2, 3, 5",
             "True",
             "École / school",
-            "3.14 ± 0.01 m",
+            "2.5 ± 0.01 m",
             "A → B → C → D",
             "France – Paris; Spain – Madrid; Italy – Rome",
             "",

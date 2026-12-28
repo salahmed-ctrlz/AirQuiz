@@ -37,10 +37,7 @@ pub(crate) fn question(id: &str, kind: QuestionKind) -> Question {
 /// One question of every kind.
 pub(crate) fn every_kind() -> Vec<Question> {
     let kinds = [
-        QuestionKind::SingleChoice {
-            options: choices(&["Paris", "Lyon", "Nice"]),
-            correct: "o0".into(),
-        },
+        QuestionKind::SingleChoice { options: choices(&["Paris", "Lyon", "Nice"]), correct: "o0".into() },
         QuestionKind::MultipleChoice {
             options: choices(&["2", "3", "4", "5"]),
             correct: vec!["o0".into(), "o1".into(), "o3".into()],
@@ -52,7 +49,7 @@ pub(crate) fn every_kind() -> Vec<Question> {
             case_sensitive: false,
             accent_sensitive: false,
         },
-        QuestionKind::Numeric { value: 3.14, tolerance: 0.01, unit: "m".into() },
+        QuestionKind::Numeric { value: 2.5, tolerance: 0.01, unit: "m".into() },
         QuestionKind::Ordering { items: choices(&["A", "B", "C", "D"]), partial_credit: true },
         QuestionKind::Matching {
             pairs: pairs(&[("France", "Paris"), ("Spain", "Madrid"), ("Italy", "Rome")]),

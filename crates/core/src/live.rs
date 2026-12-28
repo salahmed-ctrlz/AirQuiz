@@ -9,12 +9,7 @@ const SPEED_BONUS: f64 = 0.5;
 
 /// Leaderboard score for one answer. With the speed bonus a correct answer earns
 /// up to 50% extra, falling linearly to nothing at the deadline.
-pub fn score(
-    grade: &Grade,
-    answered_after_ms: Millis,
-    allowed_ms: Option<Millis>,
-    speed_bonus: bool,
-) -> f64 {
+pub fn score(grade: &Grade, answered_after_ms: Millis, allowed_ms: Option<Millis>, speed_bonus: bool) -> f64 {
     let points = if grade.points.is_finite() { grade.points.max(0.0) } else { 0.0 };
     let bonus = match allowed_ms {
         Some(allowed) if speed_bonus && allowed > 0 && grade.verdict == Verdict::Correct => {
@@ -28,11 +23,7 @@ pub fn score(
 
 /// Ranks `(participant id, name, score)`; ties share a rank (1, 2, 2, 4).
 /// Returns the first `top` plus the row for `you` when it falls outside them.
-pub fn leaderboard(
-    scores: &[(String, String, f64)],
-    you: Option<&str>,
-    top: usize,
-) -> Vec<LeaderboardEntry> {
+pub fn leaderboard(scores: &[(String, String, f64)], you: Option<&str>, top: usize) -> Vec<LeaderboardEntry> {
     // Rounded first, so that sums differing only by float error still tie.
     let mut ranked: Vec<(&str, &str, f64)> = scores
         .iter()

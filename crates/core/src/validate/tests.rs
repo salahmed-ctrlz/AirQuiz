@@ -117,18 +117,12 @@ fn other_kinds_have_their_own_limits() {
         kind_issues(numeric),
         [issue("questions.0.value", OutOfRange), issue("questions.0.tolerance", OutOfRange)]
     );
-    let short = QuestionKind::ShortAnswer {
-        accepted: vec![],
-        case_sensitive: false,
-        accent_sensitive: false,
-    };
+    let short =
+        QuestionKind::ShortAnswer { accepted: vec![], case_sensitive: false, accent_sensitive: false };
     assert_eq!(kind_issues(short), [issue("questions.0.accepted", NoCorrectAnswer)]);
     let ordering = QuestionKind::Ordering { items: choices(&["a"; 13]), partial_credit: false };
     assert_eq!(kind_issues(ordering), [issue("questions.0.items", TooMany)]);
-    let matching = QuestionKind::Matching {
-        pairs: pairs(&[("a", "x"), ("b", "x")]),
-        partial_credit: false,
-    };
+    let matching = QuestionKind::Matching { pairs: pairs(&[("a", "x"), ("b", "x")]), partial_credit: false };
     assert_eq!(kind_issues(matching), [], "two items may share a match");
 }
 
@@ -227,16 +221,11 @@ fn joining_cleans_the_name_and_values() {
 #[test]
 fn joining_reports_what_is_missing_or_wrong() {
     let fields = [field("class", true, &["3A"]), field("number", true, &[])];
-    let check = |name: &str, given: &[(&str, &str)]| {
-        found(check_join(&fields, name, &values(given)).map(|_| ()))
-    };
+    let check =
+        |name: &str, given: &[(&str, &str)]| found(check_join(&fields, name, &values(given)).map(|_| ()));
     assert_eq!(
         check("\u{200D} \u{200B}", &[("class", "9Z")]),
-        [
-            issue("name", Required),
-            issue("fields.class", UnknownReference),
-            issue("fields.number", Required),
-        ]
+        [issue("name", Required), issue("fields.class", UnknownReference), issue("fields.number", Required),]
     );
     let long = "é".repeat(81);
     assert_eq!(check(&long, &[("class", "3A"), ("number", "1")]), [issue("name", TooLong)]);

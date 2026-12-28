@@ -20,16 +20,9 @@ const RESHUFFLES: usize = 16;
 /// Live mode always asks every question in quiz order, because the whole class
 /// moves through them together. Poll options keep their order, which is often a
 /// scale.
-pub fn plan<R: Rng + ?Sized>(
-    questions: &[Question],
-    settings: &SessionSettings,
-    rng: &mut R,
-) -> PaperPlan {
+pub fn plan<R: Rng + ?Sized>(questions: &[Question], settings: &SessionSettings, rng: &mut R) -> PaperPlan {
     let picked = pick(questions.len(), settings, rng);
-    let items = picked
-        .into_iter()
-        .map(|i| plan_item(&questions[i], settings.shuffle_options, rng))
-        .collect();
+    let items = picked.into_iter().map(|i| plan_item(&questions[i], settings.shuffle_options, rng)).collect();
     PaperPlan { items }
 }
 
@@ -62,11 +55,9 @@ fn pick<R: Rng + ?Sized>(total: usize, settings: &SessionSettings, rng: &mut R) 
 }
 
 fn plan_item<R: Rng + ?Sized>(question: &Question, shuffle: bool, rng: &mut R) -> PaperPlanItem {
-    let mut item =
-        PaperPlanItem { question_id: question.id.clone(), order: vec![], right_order: vec![] };
+    let mut item = PaperPlanItem { question_id: question.id.clone(), order: vec![], right_order: vec![] };
     match &question.kind {
-        QuestionKind::SingleChoice { options, .. }
-        | QuestionKind::MultipleChoice { options, .. } => {
+        QuestionKind::SingleChoice { options, .. } | QuestionKind::MultipleChoice { options, .. } => {
             item.order = ids(options.iter());
             if shuffle {
                 item.order.shuffle(rng);
@@ -96,8 +87,7 @@ fn ids<'a>(choices: impl Iterator<Item = &'a Choice>) -> Vec<String> {
 /// A shuffled order that does not already look solved.
 fn unsolved_order<R: Rng + ?Sized>(items: &[Choice], rng: &mut R) -> Vec<String> {
     let mut shuffled: Vec<&Choice> = items.iter().collect();
-    let solved =
-        |order: &[&Choice]| order.iter().zip(items).all(|(shown, item)| same_content(shown, item));
+    let solved = |order: &[&Choice]| order.iter().zip(items).all(|(shown, item)| same_content(shown, item));
     let solvable = items.windows(2).any(|w| !same_content(&w[0], &w[1]));
     shuffled.shuffle(rng);
     if solvable {
@@ -132,15 +122,12 @@ fn render_question(question: &Question, item: &PaperPlanItem) -> PaperQuestion {
         QuestionKind::SingleChoice { options, .. } => {
             (question.points, PaperKind::SingleChoice { options: arranged(options.iter(), order) })
         }
-        QuestionKind::MultipleChoice { options, .. } => (
-            question.points,
-            PaperKind::MultipleChoice { options: arranged(options.iter(), order) },
-        ),
+        QuestionKind::MultipleChoice { options, .. } => {
+            (question.points, PaperKind::MultipleChoice { options: arranged(options.iter(), order) })
+        }
         QuestionKind::TrueFalse { .. } => (question.points, PaperKind::TrueFalse),
         QuestionKind::ShortAnswer { .. } => (question.points, PaperKind::ShortAnswer),
-        QuestionKind::Numeric { unit, .. } => {
-            (question.points, PaperKind::Numeric { unit: unit.clone() })
-        }
+        QuestionKind::Numeric { unit, .. } => (question.points, PaperKind::Numeric { unit: unit.clone() }),
         QuestionKind::Ordering { items, .. } => {
             (question.points, PaperKind::Ordering { items: arranged(items.iter(), order) })
         }

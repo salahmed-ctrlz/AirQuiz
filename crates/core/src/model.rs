@@ -158,14 +158,28 @@ pub enum QuestionKind {
 #[serde(tag = "type", rename_all = "snake_case")]
 #[ts(export)]
 pub enum Answer {
-    Choice { id: String },
-    Choices { ids: Vec<String> },
-    Bool { value: bool },
-    Text { value: String },
-    Number { value: f64 },
-    Order { ids: Vec<String> },
+    Choice {
+        id: String,
+    },
+    Choices {
+        ids: Vec<String>,
+    },
+    Bool {
+        value: bool,
+    },
+    Text {
+        value: String,
+    },
+    Number {
+        value: f64,
+    },
+    Order {
+        ids: Vec<String>,
+    },
     /// `(left id, right id)`
-    Pairs { pairs: Vec<(String, String)> },
+    Pairs {
+        pairs: Vec<(String, String)>,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

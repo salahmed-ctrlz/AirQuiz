@@ -54,9 +54,7 @@ pub fn accepts(question: &Question, answer: &Answer) -> bool {
             distinct_and_known(ids.iter(), options.iter())
         }
         (QuestionKind::TrueFalse { .. }, Answer::Bool { .. }) => true,
-        (QuestionKind::ShortAnswer { .. }, Answer::Text { value }) => {
-            fits(value, SHORT_ANSWER_MAX_CHARS)
-        }
+        (QuestionKind::ShortAnswer { .. }, Answer::Text { value }) => fits(value, SHORT_ANSWER_MAX_CHARS),
         (QuestionKind::OpenText { max_chars, .. }, Answer::Text { value }) => {
             fits(value, *max_chars as usize)
         }
@@ -66,10 +64,7 @@ pub fn accepts(question: &Question, answer: &Answer) -> bool {
         }
         (QuestionKind::Matching { pairs, .. }, Answer::Pairs { pairs: given }) => {
             distinct_and_known(given.iter().map(|(left, _)| left), pairs.iter().map(|p| &p.left))
-                && distinct_and_known(
-                    given.iter().map(|(_, right)| right),
-                    pairs.iter().map(|p| &p.right),
-                )
+                && distinct_and_known(given.iter().map(|(_, right)| right), pairs.iter().map(|p| &p.right))
         }
         _ => false,
     }
@@ -110,15 +105,11 @@ fn is_blank(answer: &Answer) -> bool {
 fn share(kind: &QuestionKind, answer: &Answer) -> f64 {
     let all_or_nothing = |right: bool| if right { 1.0 } else { 0.0 };
     match (kind, answer) {
-        (QuestionKind::SingleChoice { correct, .. }, Answer::Choice { id }) => {
-            all_or_nothing(id == correct)
-        }
+        (QuestionKind::SingleChoice { correct, .. }, Answer::Choice { id }) => all_or_nothing(id == correct),
         (QuestionKind::MultipleChoice { correct, partial_credit, .. }, Answer::Choices { ids }) => {
             multiple_choice_share(correct, ids, *partial_credit)
         }
-        (QuestionKind::TrueFalse { correct }, Answer::Bool { value }) => {
-            all_or_nothing(value == correct)
-        }
+        (QuestionKind::TrueFalse { correct }, Answer::Bool { value }) => all_or_nothing(value == correct),
         (
             QuestionKind::ShortAnswer { accepted, case_sensitive, accent_sensitive },
             Answer::Text { value },
@@ -182,8 +173,7 @@ fn ordering_share(items: &[Choice], ids: &[String]) -> f64 {
 }
 
 fn matching_share(pairs: &[MatchPair], given: &[(String, String)]) -> f64 {
-    let rights: BTreeMap<&str, &Choice> =
-        pairs.iter().map(|p| (p.right.id.as_str(), &p.right)).collect();
+    let rights: BTreeMap<&str, &Choice> = pairs.iter().map(|p| (p.right.id.as_str(), &p.right)).collect();
     let mut chosen: BTreeMap<&str, &str> = BTreeMap::new();
     for (left, right) in given {
         chosen.entry(left).or_insert(right);
@@ -193,8 +183,7 @@ fn matching_share(pairs: &[MatchPair], given: &[(String, String)]) -> f64 {
         .iter()
         .filter(|pair| {
             chosen.get(pair.left.id.as_str()).is_some_and(|id| {
-                rights.get(id).is_some_and(|right| same_content(&pair.right, right))
-                    && used.insert(*id)
+                rights.get(id).is_some_and(|right| same_content(&pair.right, right)) && used.insert(*id)
             })
         })
         .count();

@@ -46,9 +46,8 @@ fn a_subset_keeps_quiz_order_when_questions_are_not_shuffled() {
 fn participants_get_different_papers() {
     let questions = every_kind();
     let mut rng = rng(2);
-    let papers: BTreeSet<String> = (0..50)
-        .map(|_| question_ids(&plan(&questions, &settings(None, true), &mut rng)).join(","))
-        .collect();
+    let papers: BTreeSet<String> =
+        (0..50).map(|_| question_ids(&plan(&questions, &settings(None, true), &mut rng)).join(",")).collect();
     assert!(papers.len() > 40);
 }
 
@@ -141,8 +140,18 @@ fn papers_carry_no_answers() {
         let value = serde_json::to_value(q).unwrap();
         let keys: Vec<&str> = value.as_object().unwrap().keys().map(String::as_str).collect();
         let allowed = [
-            "id", "prompt", "image", "points", "type", "options", "items", "left", "right", "unit",
-            "max_chars", "multiple",
+            "id",
+            "prompt",
+            "image",
+            "points",
+            "type",
+            "options",
+            "items",
+            "left",
+            "right",
+            "unit",
+            "max_chars",
+            "multiple",
         ];
         assert!(keys.iter().all(|k| allowed.contains(k)), "{keys:?}");
     }

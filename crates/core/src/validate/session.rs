@@ -11,10 +11,7 @@ const JOIN_FIELDS_MAX: usize = 6;
 const CHOICES_MAX: usize = 100;
 const LABEL_MAX: usize = 80;
 
-pub fn check_settings(
-    settings: &SessionSettings,
-    question_count: usize,
-) -> Result<(), Vec<Issue>> {
+pub fn check_settings(settings: &SessionSettings, question_count: usize) -> Result<(), Vec<Issue>> {
     let mut issues = Issues::default();
     let mut range = |ok: bool, path: &str| issues.check(ok, path, IssueCode::OutOfRange);
     range(settings.duration_minutes.is_none_or(|m| (1..=1440).contains(&m)), "duration_minutes");

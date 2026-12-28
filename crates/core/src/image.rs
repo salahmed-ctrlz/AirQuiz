@@ -23,8 +23,12 @@ pub fn probe(bytes: &[u8]) -> Option<Probe> {
         _ => return None,
     };
     let sensible = 1..=MAX_SIDE;
-    (sensible.contains(&width) && sensible.contains(&height))
-        .then_some(Probe { extension, mime, width, height })
+    (sensible.contains(&width) && sensible.contains(&height)).then_some(Probe {
+        extension,
+        mime,
+        width,
+        height,
+    })
 }
 
 fn field<const N: usize>(bytes: &[u8], at: usize) -> Option<[u8; N]> {

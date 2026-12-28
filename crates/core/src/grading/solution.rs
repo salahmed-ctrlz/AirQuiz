@@ -19,10 +19,9 @@ pub fn solution(question: &Question) -> Solution {
                 right.iter().map(|o| label(o)).collect::<Vec<_>>().join(", "),
             )
         }
-        QuestionKind::TrueFalse { correct } => found(
-            Answer::Bool { value: *correct },
-            String::from(if *correct { "True" } else { "False" }),
-        ),
+        QuestionKind::TrueFalse { correct } => {
+            found(Answer::Bool { value: *correct }, String::from(if *correct { "True" } else { "False" }))
+        }
         QuestionKind::ShortAnswer { accepted, .. } => Solution {
             answer: accepted.first().map(|value| Answer::Text { value: value.clone() }),
             text: accepted.join(" / "),
@@ -43,9 +42,7 @@ pub fn solution(question: &Question) -> Solution {
             items.iter().map(label).collect::<Vec<_>>().join(" → "),
         ),
         QuestionKind::Matching { pairs, .. } => found(
-            Answer::Pairs {
-                pairs: pairs.iter().map(|p| (p.left.id.clone(), p.right.id.clone())).collect(),
-            },
+            Answer::Pairs { pairs: pairs.iter().map(|p| (p.left.id.clone(), p.right.id.clone())).collect() },
             pairs
                 .iter()
                 .map(|p| format!("{} – {}", label(&p.left), label(&p.right)))

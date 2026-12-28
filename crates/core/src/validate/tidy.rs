@@ -43,10 +43,8 @@ impl Ids {
     fn next(&mut self) -> String {
         let mut rng = rand::rng();
         loop {
-            let id: String = (0..ID_LENGTH)
-                .filter_map(|_| ID_ALPHABET.choose(&mut rng))
-                .map(|&b| char::from(b))
-                .collect();
+            let id: String =
+                (0..ID_LENGTH).filter_map(|_| ID_ALPHABET.choose(&mut rng)).map(|&b| char::from(b)).collect();
             if self.0.insert(id.clone()) {
                 return id;
             }
@@ -60,9 +58,7 @@ fn choices(question: &Question) -> Vec<&Choice> {
         | QuestionKind::MultipleChoice { options, .. }
         | QuestionKind::Poll { options, .. } => options.iter().collect(),
         QuestionKind::Ordering { items, .. } => items.iter().collect(),
-        QuestionKind::Matching { pairs, .. } => {
-            pairs.iter().flat_map(|p| [&p.left, &p.right]).collect()
-        }
+        QuestionKind::Matching { pairs, .. } => pairs.iter().flat_map(|p| [&p.left, &p.right]).collect(),
         _ => Vec::new(),
     }
 }
@@ -122,8 +118,7 @@ fn rename(id: &mut String, renamed: &HashMap<String, String>) {
 
 /// Trims the ends and drops control characters other than newlines and tabs.
 fn trim(text: &mut String) {
-    let cleaned: String =
-        text.chars().filter(|c| !c.is_control() || matches!(c, '\n' | '\t')).collect();
+    let cleaned: String = text.chars().filter(|c| !c.is_control() || matches!(c, '\n' | '\t')).collect();
     *text = cleaned.trim().to_owned();
 }
 
