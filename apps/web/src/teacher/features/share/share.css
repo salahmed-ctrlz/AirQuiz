@@ -1,0 +1,94 @@
+.networks {
+  display: grid;
+  gap: var(--s-4);
+}
+.networks fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.network {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s-3);
+  align-items: center;
+  min-height: 56px;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+/* The choice is an answer-sheet circle: hollow until filled in. */
+.network input {
+  grid-row: span 2;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.network input:checked {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.network__name {
+  font-weight: 700;
+}
+.network__detail {
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.unusable {
+  list-style: none;
+}
+.unusable li {
+  display: grid;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+.networks__refresh {
+  justify-self: start;
+  padding-inline: 0;
+  color: var(--blue);
+}
+
+.address {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+.address h3 {
+  font-size: var(--t-16);
+}
+.address__url {
+  font-size: var(--t-40);
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.address__also {
+  color: var(--ink-2);
+}
+.address__qr {
+  width: min(100%, 16rem);
+  border: 1px solid var(--line);
+}
+.seen {
+  color: var(--ink-2);
+}
+.help {
+  display: grid;
+  gap: var(--s-3);
+  padding-inline-start: var(--s-5);
+}
+.wifi-code {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+.wifi-code .qr {
+  width: min(100%, 14rem);
+  border: 1px solid var(--line);
+}

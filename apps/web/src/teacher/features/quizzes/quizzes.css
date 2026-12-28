@@ -1,0 +1,77 @@
+.quizzes {
+  max-width: 72rem;
+}
+.search {
+  max-width: 24rem;
+  margin-block-end: var(--s-3);
+}
+.quiz-description {
+  max-width: 60ch;
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.quiz-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+@media (max-width: 40rem) {
+  .search {
+    max-width: none;
+  }
+  .quiz-actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+  }
+}
+.empty {
+  max-width: 36rem;
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+.drop-note {
+  position: fixed;
+  inset: var(--s-3);
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--blue);
+  border-radius: var(--radius-dialog);
+  background: var(--paper);
+  font-size: var(--t-22);
+  font-weight: 700;
+  pointer-events: none;
+}
+.formats {
+  list-style: none;
+}
+.formats li {
+  border-bottom: 1px solid var(--line);
+}
+.formats a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding-block: var(--s-2);
+}
+.formats + p {
+  margin-block-start: var(--s-3);
+}
+.found {
+  list-style: none;
+}
+.found li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+.file-button {
+  justify-self: start;
+}
+.file-button:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
