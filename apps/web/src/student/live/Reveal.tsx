@@ -30,7 +30,9 @@ export function Reveal({ reveal }: { reveal: LiveReveal }) {
       <p class={`reveal__outcome ${tone}`} role="status">
         {text}
       </p>
-      {reveal.solution.text && <p dir="auto">{t('live.answer', { text: reveal.solution.text })}</p>}
+      {reveal.solution.text && !reveal.distribution.some((row) => row.correct) && (
+        <p dir="auto">{t('live.answer', { text: reveal.solution.text })}</p>
+      )}
       {reveal.distribution.length > 0 && (
         <section>
           <h2>{t('live.results')}</h2>

@@ -172,7 +172,7 @@ export default {
     other: '{count} réponses écrites restent à corriger. Votre note peut changer.',
   },
   'results.question': 'Question {n}',
-  'results.points': '{points} points sur {max}',
+  'results.points': { one: '{points} point sur {max}', other: '{points} points sur {max}' },
   'results.correct': 'Correct',
   'results.partial': 'En partie correct',
   'results.incorrect': 'Incorrect',

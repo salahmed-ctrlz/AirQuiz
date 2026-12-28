@@ -52,8 +52,14 @@ export function DetailsStep({ info, initial, busy, error, onJoin, onBack }: Prop
   return (
     <form class="join__form" onSubmit={submit} noValidate>
       <div class="join__quiz">
-        <h1 dir="auto">{info.title}</h1>
-        {info.organisation && <p dir="auto">{info.organisation}</p>}
+        <h1>
+          <span dir="auto">{info.title}</span>
+        </h1>
+        {info.organisation && (
+          <p>
+            <span dir="auto">{info.organisation}</span>
+          </p>
+        )}
         <button type="button" class="link" onClick={onBack}>
           {t('join.otherCode')}
         </button>

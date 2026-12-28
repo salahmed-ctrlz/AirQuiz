@@ -134,7 +134,7 @@ export function Exam({ play, state, paper }: Props) {
       <div class="controls__buttons">
         {review ? (
           <>
-            {!timeUp && (
+            {canGoBack && !timeUp && (
               <button type="button" class="btn" onClick={() => update({ review: false })}>
                 {t('review.back')}
               </button>
@@ -274,7 +274,7 @@ export function Exam({ play, state, paper }: Props) {
           actions={
             <>
               <button type="button" class="btn" onClick={() => setAsking(null)}>
-                {t('review.back')}
+                {t(canGoBack ? 'review.back' : 'exam.stay')}
               </button>
               <button
                 type="button"

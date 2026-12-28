@@ -36,13 +36,18 @@
   flex-wrap: wrap;
 }
 .result__head > h2 {
-  flex: 1;
   margin-inline-start: var(--s-3);
   font-size: var(--t-16);
 }
-.result__points {
+.result__verdict {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: var(--s-2);
+}
+.result__verdict > span {
   color: var(--ink-2);
-  font-size: var(--t-14);
 }
 .result__prompt {
   font-weight: 700;
@@ -80,6 +85,9 @@
 .marked__tag {
   color: var(--ink-2);
   font-size: var(--t-14);
+}
+.matches img {
+  max-height: 72px;
 }
 .pairs {
   display: grid;

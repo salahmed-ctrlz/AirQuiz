@@ -36,8 +36,8 @@ export function NumberAnswer({ question, answer, disabled, onChange }: AnswerPro
           onBlur={() => setTouched(true)}
         />
         {question.unit && (
-          <span class="number__unit" dir="auto">
-            {question.unit}
+          <span class="number__unit">
+            <span dir="auto">{question.unit}</span>
           </span>
         )}
       </div>
