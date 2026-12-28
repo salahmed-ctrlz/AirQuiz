@@ -29,8 +29,7 @@ impl Backend for RunningServer {
     }
 
     fn busy(&self) -> Option<bool> {
-        // `RunningServer` does not report this yet.
-        None
+        Some(RunningServer::is_busy(self))
     }
 
     fn stopped(&self) -> Task<'_> {

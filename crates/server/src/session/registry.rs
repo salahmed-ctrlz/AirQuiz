@@ -7,6 +7,7 @@ use airquiz_store::{Pending, Store};
 use tokio::sync::{mpsc, oneshot};
 
 use super::room::{Loaded, Outcome, Room};
+use crate::activity::Activity;
 use crate::clock::Clock;
 use crate::error::{Failure, Result};
 
@@ -88,14 +89,15 @@ fn settle(outcome: Outcome, jobs: &mpsc::WeakSender<Job>) {
 pub(crate) struct Sessions {
     store: Store,
     clock: Clock,
+    activity: Arc<Activity>,
     rooms: Mutex<HashMap<String, Handle>>,
     /// Stops two requests from loading the same session twice.
     loading: tokio::sync::Mutex<()>,
 }
 
 impl Sessions {
-    pub fn new(store: Store, clock: Clock) -> Arc<Self> {
-        Arc::new(Self { store, clock, rooms: Mutex::default(), loading: Default::default() })
+    pub fn new(store: Store, clock: Clock, activity: Arc<Activity>) -> Arc<Self> {
+        Arc::new(Self { store, clock, activity, rooms: Mutex::default(), loading: Default::default() })
     }
 
     fn rooms(&self) -> MutexGuard<'_, HashMap<String, Handle>> {
@@ -121,7 +123,7 @@ impl Sessions {
         let Some(loaded) = self.store.read(move |db| Loaded::read(db, &wanted)).await? else {
             return Ok(None);
         };
-        let room = Room::new(self.store.clone(), self.clock.clone(), loaded);
+        let room = Room::new(self.store.clone(), self.clock.clone(), self.activity.clone(), loaded);
         let (jobs, inbox) = mpsc::channel(INBOX);
         let handle = Handle { jobs, owner_id: room.owner_id().into() };
         self.rooms().insert(id.to_owned(), handle.clone());

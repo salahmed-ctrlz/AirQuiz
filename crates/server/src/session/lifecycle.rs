@@ -234,6 +234,7 @@ impl Room {
             return;
         }
         self.closed = true;
+        self.note_activity();
         self.disconnect_all(ByeReason::Reset);
         for watcher in self.watchers.drain(..) {
             watcher.send(&TeachServerMessage::Gone);

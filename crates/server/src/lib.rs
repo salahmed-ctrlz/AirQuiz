@@ -1,5 +1,6 @@
 //! The AirQuiz server, embedded by both the desktop app and the command line.
 
+mod activity;
 mod app;
 mod auth;
 mod clock;
@@ -24,6 +25,7 @@ use tokio::sync::{Mutex as AsyncMutex, watch};
 use tokio::task::JoinHandle;
 use tokio_util::sync::CancellationToken;
 
+use crate::activity::Activity;
 use crate::app::App;
 use crate::clock::Clock;
 use crate::listener::Via;
@@ -84,8 +86,10 @@ pub async fn start(config: Config) -> Result<RunningServer, StartError> {
         TcpListener::bind(config.listen).await.map_err(|error| StartError::Listen(config.listen, error))?;
     let address = listener.local_addr().map_err(|error| StartError::Listen(config.listen, error))?;
 
+    let activity = Arc::new(Activity::default());
     let app = Arc::new(App {
-        sessions: session::Sessions::new(store.clone(), clock.clone()),
+        sessions: session::Sessions::new(store.clone(), clock.clone(), activity.clone()),
+        activity,
         config,
         store,
         clock,
@@ -104,7 +108,9 @@ pub async fn start(config: Config) -> Result<RunningServer, StartError> {
         tokio::spawn(listener::serve(listener, http::router(app.clone()), Via::Main, app.quit.clone(), None));
     if app.config.mode == ServerMode::Local {
         tokio::spawn(app.clone().watch_networks());
-        share_on_launch(&app).await;
+        // Advertising can take seconds; the window should not wait for it.
+        let app = app.clone();
+        tokio::spawn(async move { share_on_launch(&app).await });
     }
     tracing::info!(%address, "AirQuiz is listening");
     Ok(RunningServer { address, app, listener: AsyncMutex::new(Some(serving)) })
@@ -135,7 +141,14 @@ impl RunningServer {
         self.app.quit.cancelled().await;
     }
 
+    /// True while the server is shared with a class or any session is running or
+    /// paused. Never blocks.
+    pub fn is_busy(&self) -> bool {
+        self.app.activity.is_busy()
+    }
+
     /// Stops listening, disconnects everyone and finishes every pending write.
+    /// Safe to call after `stopped` has resolved, and more than once.
     pub async fn shutdown(&self) {
         self.app.quit.cancel();
         self.app.stop_sharing().await;

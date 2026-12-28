@@ -9,6 +9,7 @@ use tokio::sync::watch;
 use tokio_util::sync::CancellationToken;
 
 use crate::Config;
+use crate::activity::Activity;
 use crate::auth::{Passwords, Throttle};
 use crate::clock::Clock;
 use crate::session::Sessions;
@@ -19,6 +20,7 @@ pub(crate) struct App {
     pub store: Store,
     pub clock: Clock,
     pub sessions: Arc<Sessions>,
+    pub activity: Arc<Activity>,
     pub passwords: Passwords,
     pub throttle: Throttle,
     /// Hash of the token that creates the first account on a hosted server.

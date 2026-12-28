@@ -7,13 +7,16 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use airquiz_core::protocol::{PlayServerMessage, RejoinRequest};
-use airquiz_core::{Millis, PaperPlan, PaperQuestion, ParticipantStatus, Question, Session, SessionMode};
+use airquiz_core::{
+    Millis, PaperPlan, PaperQuestion, ParticipantStatus, Question, Session, SessionMode, SessionStatus,
+};
 use airquiz_store::{
     Db, DeviceRecord, DeviceState, ParticipantRecord, Pending, ResponseRecord, SessionRecord, Store,
 };
 use axum::extract::ws::Utf8Bytes;
 
 use super::conn::{Conn, encode};
+use crate::activity::Activity;
 use crate::clock::Clock;
 
 /// Answers are accepted this long after a deadline, for slow networks.
@@ -52,6 +55,7 @@ pub(crate) struct Outcome {
 pub(crate) struct Room {
     pub(super) store: Store,
     pub(super) clock: Clock,
+    activity: Arc<Activity>,
     pub(super) owner_id: String,
     pub(super) organisation: String,
     pub(super) session: Session,
@@ -97,10 +101,11 @@ impl Loaded {
 }
 
 impl Room {
-    pub fn new(store: Store, clock: Clock, loaded: Loaded) -> Self {
+    pub fn new(store: Store, clock: Clock, activity: Arc<Activity>, loaded: Loaded) -> Self {
         let mut room = Self {
             store,
             clock,
+            activity,
             owner_id: loaded.record.owner_id.clone(),
             organisation: String::new(),
             session: loaded.record.session.clone(),
@@ -135,6 +140,13 @@ impl Room {
             }
         }
         self.devices = loaded.devices.into_iter().map(|device| (device.token_hash, device)).collect();
+        self.note_activity();
+    }
+
+    pub(super) fn note_activity(&self) {
+        let in_progress =
+            !self.closed && matches!(self.session.status, SessionStatus::Running | SessionStatus::Paused);
+        self.activity.set_session(&self.session.id, in_progress);
     }
 
     /// After a failed write memory is ahead of the disk: go back to the disk.
@@ -158,6 +170,7 @@ impl Room {
     /// The server is stopping: let go of every socket without a goodbye.
     pub fn suspend(&mut self) {
         self.closed = true;
+        self.note_activity();
         self.players.clear();
         self.waiting.clear();
         self.watchers.clear();
@@ -192,6 +205,7 @@ impl Room {
     pub(super) fn save_session(&mut self) {
         let session = self.session.clone();
         self.teacher_stale = true;
+        self.note_activity();
         self.write(move |db| db.save_session(&session));
     }
 

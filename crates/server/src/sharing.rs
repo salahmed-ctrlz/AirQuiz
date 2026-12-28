@@ -116,6 +116,7 @@ impl App {
             }
         }
         state.wanted = Some(chosen.id.clone());
+        let status = self.publish(&state);
         let port = state.active.as_ref().map(|a| a.port.to_string()).unwrap_or_default();
         self.store
             .write(move |db| {
@@ -123,7 +124,7 @@ impl App {
                 db.set_meta(LAST_PORT, &port)
             })
             .await?;
-        Ok(self.publish(&state))
+        Ok(status)
     }
 
     pub async fn stop_sharing(&self) -> NetworkStatus {
@@ -174,6 +175,8 @@ impl App {
     }
 
     fn publish(&self, state: &State) -> NetworkStatus {
+        // A network that dropped out still counts: the class is waiting for it.
+        self.activity.set_shared(state.wanted.is_some());
         let status = state.status(self);
         self.network.send_if_modified(|last| {
             let changed = last.as_ref() != Some(&status);
