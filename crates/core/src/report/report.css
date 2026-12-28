@@ -1,0 +1,39 @@
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  padding: 24px;
+  max-width: 210mm;
+  color: #14161c;
+  background: #fff;
+  font: 14px/1.45 "Atkinson Hyperlegible Next", system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header { border-bottom: 2px solid #2447d1; margin-bottom: 8px; }
+h1 { font-size: 28px; margin: 4px 0; }
+h2 { font-size: 18px; margin: 24px 0 8px; break-after: avoid; }
+p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; }
+.summary { width: auto; min-width: 50%; }
+th, td { border-bottom: 1px solid #d5d9e0; padding: 4px 8px; text-align: start; vertical-align: top; }
+thead th { background: #f1f3f6; }
+.summary th { font-weight: 400; color: #535a68; }
+.num { text-align: end; white-space: nowrap; }
+tr { break-inside: avoid; }
+ul { list-style: none; margin: 4px 0 0; padding: 0; color: #535a68; }
+.prompt { white-space: pre-line; }
+.right { color: #14161c; font-weight: 700; }
+.mark { width: 12px; height: 12px; margin-inline-end: 2px; vertical-align: middle; }
+.answers { max-width: 56mm; }
+.key { color: #535a68; }
+.key span { margin-inline-start: 12px; white-space: nowrap; }
+.fill { fill: #2447d1; }
+.ring { fill: none; stroke: #14161c; stroke-width: 1; }
+.faint { stroke: #8b93a3; stroke-dasharray: 2 1.5; }
+.histogram { width: 100%; direction: ltr; }
+.histogram text { font-size: 12px; text-anchor: middle; fill: #535a68; }
+.histogram line { stroke: #8b93a3; }
+@media print {
+  body { padding: 0; max-width: none; font-size: 11px; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
