@@ -60,16 +60,28 @@ pub struct Adapter {
 }
 
 const VPN_WORDS: &[&str] = &[
-    "vpn", "tailscale", "zerotier", "wireguard", "wintun", "tap-windows", "openvpn", "anyconnect",
-    "fortinet", "fortissl", "hamachi", "nordlynx", "pangp", "zscaler", "cloudflare warp",
+    "vpn",
+    "tailscale",
+    "zerotier",
+    "wireguard",
+    "wintun",
+    "tap-windows",
+    "openvpn",
+    "anyconnect",
+    "fortinet",
+    "fortissl",
+    "hamachi",
+    "nordlynx",
+    "pangp",
+    "zscaler",
+    "cloudflare warp",
 ];
 const VPN_PREFIXES: &[&str] = &["utun", "tun", "tap", "wg", "ppp", "ipsec", "zt"];
-const VIRTUAL_WORDS: &[&str] = &[
-    "hyper-v", "vethernet", "virtualbox", "vmware", "wsl", "parallels", "docker", "virtual ethernet",
-];
+const VIRTUAL_WORDS: &[&str] =
+    &["hyper-v", "vethernet", "virtualbox", "vmware", "wsl", "parallels", "docker", "virtual ethernet"];
 const VIRTUAL_PREFIXES: &[&str] = &[
-    "docker", "br-", "veth", "virbr", "vmnet", "vmenet", "vboxnet", "lxc", "lxd", "podman", "cni",
-    "flannel", "cali", "kube", "feth",
+    "docker", "br-", "veth", "virbr", "vmnet", "vmenet", "vboxnet", "lxc", "lxd", "podman", "cni", "flannel",
+    "cali", "kube", "feth",
 ];
 
 /// Turns adapters into the list shown to the teacher, best first, with exactly
@@ -116,13 +128,7 @@ fn rank(kind: NetworkKind, usable: bool, adapter: &Adapter) -> Rank {
         NetworkKind::Vpn => 4,
         NetworkKind::Virtual => 5,
     };
-    (
-        !usable,
-        kind != NetworkKind::Hotspot,
-        !adapter.default_route,
-        !adapter.gateway,
-        by_kind,
-    )
+    (!usable, kind != NetworkKind::Hotspot, !adapter.default_route, !adapter.gateway, by_kind)
 }
 
 fn kind_of(platform: Platform, adapter: &Adapter) -> NetworkKind {
@@ -167,9 +173,7 @@ fn kind_of(platform: Platform, adapter: &Adapter) -> NetworkKind {
 fn is_hotspot(platform: Platform, adapter: &Adapter, id: &str, text: &str) -> bool {
     let [a, b, c, d] = adapter.address.octets();
     match platform {
-        Platform::Windows => {
-            [a, b, c, d] == [192, 168, 137, 1] || text.contains("wi-fi direct virtual")
-        }
+        Platform::Windows => [a, b, c, d] == [192, 168, 137, 1] || text.contains("wi-fi direct virtual"),
         Platform::MacOs => id.starts_with("bridge1") && [a, b, c, d] == [192, 168, 2, 1],
         Platform::Linux => {
             // NetworkManager shares a connection on 10.42.x.1.

@@ -56,8 +56,7 @@ fn windows_laptop() -> Vec<Adapter> {
             .described("VirtualBox Host-Only Ethernet Adapter"),
         adapter("{vmware}", "VMware Network Adapter VMnet8", Wired, [192, 168, 80, 1]),
         adapter("{ts}", "Tailscale", Virtual, [100, 101, 102, 103]).described("Tailscale Tunnel"),
-        adapter("{tap}", "Local Area Connection", Wired, [10, 8, 0, 2])
-            .described("TAP-Windows Adapter V9"),
+        adapter("{tap}", "Local Area Connection", Wired, [10, 8, 0, 2]).described("TAP-Windows Adapter V9"),
         adapter("{apipa}", "Ethernet 2", Wired, [169, 254, 10, 10]),
         adapter("{lo}", "Loopback Pseudo-Interface 1", Unknown, [127, 0, 0, 1]),
     ]

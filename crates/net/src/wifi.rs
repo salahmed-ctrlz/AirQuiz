@@ -35,10 +35,7 @@ static CACHE: Mutex<Option<Cache>> = Mutex::new(None);
 
 pub(crate) fn fill_names(adapters: &mut [Adapter]) {
     let platform = Platform::current();
-    let wireless: Vec<&Adapter> = adapters
-        .iter()
-        .filter(|a| may_be_wireless(platform, a))
-        .collect();
+    let wireless: Vec<&Adapter> = adapters.iter().filter(|a| may_be_wireless(platform, a)).collect();
     if wireless.is_empty() {
         return;
     }
@@ -65,6 +62,5 @@ pub(crate) fn fill_names(adapters: &mut [Adapter]) {
 }
 
 fn may_be_wireless(platform: Platform, adapter: &Adapter) -> bool {
-    adapter.hardware == Hardware::Wireless
-        || (platform == Platform::Linux && adapter.id.starts_with("wl"))
+    adapter.hardware == Hardware::Wireless || (platform == Platform::Linux && adapter.id.starts_with("wl"))
 }

@@ -1,9 +1,6 @@
 //! Readers for tool output. All are compiled everywhere so they are all tested.
 
-#![cfg_attr(
-    not(test),
-    allow(dead_code, reason = "each system uses only its own reader")
-)]
+#![cfg_attr(not(test), allow(dead_code, reason = "each system uses only its own reader"))]
 
 use std::collections::HashMap;
 
@@ -45,15 +42,9 @@ pub(super) fn ipconfig(output: &str) -> Option<String> {
 
 /// `iw dev <interface> info` on Linux.
 pub(super) fn iw(output: &str) -> Option<Link> {
-    let field = |name: &str| {
-        output
-            .lines()
-            .find_map(|line| line.trim_start().strip_prefix(name)?.strip_prefix(' '))
-    };
-    Some(Link {
-        name: printable(&unescape(field("ssid")?))?,
-        access_point: field("type") == Some("AP"),
-    })
+    let field =
+        |name: &str| output.lines().find_map(|line| line.trim_start().strip_prefix(name)?.strip_prefix(' '));
+    Some(Link { name: printable(&unescape(field("ssid")?))?, access_point: field("type") == Some("AP") })
 }
 
 /// Rejects names we could not decode rather than showing garbage.
