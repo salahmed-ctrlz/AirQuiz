@@ -1,0 +1,146 @@
+.join {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is the fallback */
+  min-height: 100dvh;
+}
+.join__head {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: var(--s-4);
+  padding-top: max(var(--s-4), env(safe-area-inset-top));
+  padding-bottom: var(--s-5);
+}
+.join__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 24rem;
+  margin: 0 auto;
+}
+.join__brand {
+  display: flex;
+  align-items: center;
+  font-size: var(--t-28);
+  font-weight: 700;
+  line-height: 1;
+}
+.join__brand > svg {
+  margin-inline-end: var(--s-2);
+}
+.language {
+  min-height: var(--control);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--on-brand);
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: max(16px, 1em);
+}
+.language option {
+  background: var(--paper);
+  color: var(--ink);
+}
+.join__head :focus-visible {
+  outline-color: var(--on-brand);
+}
+.join__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 0 var(--s-4);
+}
+.join__form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--s-5);
+}
+.join__form > * {
+  margin-bottom: var(--s-4);
+}
+.join__quiz > p {
+  color: var(--ink-2);
+}
+.link {
+  min-height: var(--control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.code {
+  height: 72px;
+  font-size: var(--t-40);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  padding-inline-start: 0.3em;
+  text-align: center;
+}
+.join__form > .join__action {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: var(--s-3);
+  padding-bottom: max(var(--s-4), env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+.join__action > .notice {
+  margin-bottom: var(--s-3);
+}
+.join__action > .btn {
+  min-height: 48px;
+}
+.radios {
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.radios > legend {
+  padding: 0;
+  font-weight: 700;
+}
+.radios > label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.radios__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.radios__face {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.radios__face > .bubble {
+  --size: 22px;
+  margin-inline-end: var(--s-3);
+}
+.radios__input:focus-visible + .radios__face {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+/* On a large screen the action follows the form instead of the window edge. */
+@media (min-width: 700px) and (min-height: 600px) {
+  .join__form > .join__action {
+    position: static;
+    margin-top: var(--s-2);
+  }
+}

@@ -1,0 +1,223 @@
+.answer {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.answer > legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+.hint {
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.answer ul,
+.answer ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.content {
+  display: grid;
+  grid-gap: var(--s-2);
+  gap: var(--s-2);
+  min-width: 0;
+}
+.content img {
+  max-height: 28vh;
+}
+
+/* Choice rows */
+.options {
+  border-top: 1px solid var(--line);
+}
+.option {
+  border-bottom: 1px solid var(--line);
+}
+.option--on {
+  background: var(--shade);
+}
+.option > label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+}
+.option__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.option__face {
+  display: flex;
+  align-items: flex-start;
+  min-height: 56px;
+  padding: var(--s-3) var(--s-2);
+}
+.option__face > .bubble {
+  margin-top: -2px;
+  margin-inline-end: var(--s-3);
+}
+.option__face > .content {
+  flex: 1;
+}
+input:disabled + .option__face {
+  cursor: default;
+}
+.option__input:focus-visible + .option__face {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.option > .picture__zoom {
+  margin-inline-start: 40px;
+}
+.answer__clear {
+  margin-top: var(--s-2);
+  padding: 0 var(--s-2);
+  color: var(--ink-2);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+/* Text and numbers */
+.number {
+  display: flex;
+  align-items: center;
+}
+.number .input {
+  max-width: 14rem;
+  font-size: var(--t-22);
+  min-height: 52px;
+}
+[dir="rtl"] .number .input {
+  text-align: right;
+}
+.number__unit {
+  margin-inline-start: var(--s-3);
+  font-size: var(--t-18);
+}
+
+/* Ordering */
+.order {
+  border-top: 1px solid var(--line);
+}
+.order + .btn {
+  margin-top: var(--s-3);
+}
+.order__row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  min-height: 56px;
+}
+.order__grip {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  flex: none;
+  width: 36px;
+  color: var(--ink-2);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.order--dragging,
+.order--dragging .order__grip {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.order__position {
+  flex: none;
+  width: 1.5em;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.order__item {
+  flex: 1;
+  min-width: 0;
+  padding: var(--s-2) var(--s-1);
+}
+.order__move {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: var(--s-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+.order__move[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--line-strong);
+  cursor: default;
+}
+
+/* Matching, narrow */
+.match__row {
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+}
+.match__row > label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-weight: 700;
+}
+.match__key {
+  margin-bottom: var(--s-4);
+}
+.match__key h3 {
+  font-size: var(--t-16);
+  margin-bottom: var(--s-2);
+}
+.match__key li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--s-2);
+}
+.match__key .bubble {
+  margin-inline-end: var(--s-3);
+}
+
+/* Matching, wide */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column-gap: var(--s-6);
+  column-gap: var(--s-6);
+  align-items: start;
+}
+.tile {
+  border-bottom: 1px solid var(--line);
+}
+.tile:first-child {
+  border-top: 1px solid var(--line);
+}
+.tile--active {
+  background: var(--shade);
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.tile > button:first-child {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s-2);
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+.tile > button:first-child > .bubble {
+  margin-inline-end: var(--s-3);
+}
