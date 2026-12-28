@@ -1,0 +1,119 @@
+.results > * {
+  margin-bottom: var(--s-3);
+}
+.results__score {
+  display: inline-block;
+  font-size: var(--t-40);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.results__sentence {
+  font-size: var(--t-18);
+}
+.results__pass {
+  color: var(--right);
+  font-weight: 700;
+}
+.results__fail {
+  color: var(--wrong);
+  font-weight: 700;
+}
+.results__list {
+  margin: var(--s-6) 0;
+  padding: 0;
+  list-style: none;
+}
+.result {
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--line);
+}
+.result > * {
+  margin-bottom: var(--s-3);
+}
+.result__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.result__head > h2 {
+  margin-inline-start: var(--s-3);
+  font-size: var(--t-16);
+}
+.result__verdict {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: var(--s-2);
+}
+.result__verdict > span {
+  color: var(--ink-2);
+}
+.result__prompt {
+  font-weight: 700;
+}
+.result__note {
+  padding-top: var(--s-2);
+}
+.result__note h3 {
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.marked,
+.matches {
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+.marked > li,
+.matches > li {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--s-2) 0;
+}
+.matches > li {
+  border-bottom: 1px solid var(--line);
+}
+.marked .bubble,
+.matches .bubble {
+  margin-inline-end: var(--s-3);
+}
+.marked__body {
+  display: grid;
+  min-width: 0;
+}
+.marked__tag {
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.matches img {
+  max-height: 72px;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-gap: var(--s-4);
+  gap: var(--s-4);
+}
+.pairs h4 {
+  margin: 0 0 var(--s-1);
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.pairs ol {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 1.5em;
+}
+.written {
+  margin: 0;
+}
+.written dt {
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.written dd {
+  margin: 0 0 var(--s-2);
+  white-space: pre-wrap;
+  text-align: start;
+}

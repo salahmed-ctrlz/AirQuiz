@@ -1,0 +1,29 @@
+.qtext {
+  display: block;
+  text-align: start;
+}
+.qtext__lines,
+.qtext__line {
+  display: block;
+}
+.qtext code {
+  padding: 0 var(--s-1);
+  background: var(--shade);
+  border-radius: var(--radius);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.qtext .qtext__block {
+  display: block;
+  overflow-x: auto;
+  margin-top: var(--s-2);
+  margin-bottom: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  white-space: pre;
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.45;
+}

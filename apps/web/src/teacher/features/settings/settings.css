@@ -1,0 +1,21 @@
+.settings {
+  max-width: 40rem;
+}
+.settings__section {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+.settings__section > h2 {
+  font-size: var(--t-18);
+}
+.licence {
+  white-space: pre-wrap;
+  font-size: var(--t-14);
+}
+.file-button:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
