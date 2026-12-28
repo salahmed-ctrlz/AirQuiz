@@ -1,0 +1,18 @@
+[package]
+name = "airquiz-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "AirQuiz SQLite storage"
+
+[lints]
+workspace = true
+
+[dependencies]
+airquiz-core.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

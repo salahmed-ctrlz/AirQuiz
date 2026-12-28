@@ -1,0 +1,64 @@
+/* The only place colours, sizes and spacing are defined. See docs/DESIGN.md. */
+:root {
+  color-scheme: light;
+  --ink: #14161c;
+  --ink-2: #535a68;
+  --paper: #ffffff;
+  --shade: #f1f3f6;
+  --line: #d5d9e0;
+  --line-strong: #8b93a3;
+  --blue: #2447d1;
+  --blue-press: #1b37a8;
+  --on-blue: #ffffff;
+  --right: #17703c;
+  --wrong: #b3261e;
+  --warn: #8a5300;
+
+  /* The brand surface stays the same blue in both themes. */
+  --brand: #2447d1;
+  --on-brand: #ffffff;
+
+  --font: "Atkinson Hyperlegible Next Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-22: 1.375rem;
+  --t-28: 1.75rem;
+  --t-40: 2.5rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --radius: 4px;
+  --radius-dialog: 6px;
+  --control: 44px;
+  --float: 0 4px 16px rgb(10 14 28 / 0.18);
+}
+
+@media (pointer: fine) {
+  :root {
+    --control: 36px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eceef2;
+  --ink-2: #a3aab8;
+  --paper: #15171c;
+  --shade: #1e2128;
+  --line: #333843;
+  --line-strong: #6b7383;
+  --blue: #7d97ff;
+  --blue-press: #9db1ff;
+  --on-blue: #0d1433;
+  --right: #5fc98a;
+  --wrong: #ff8a80;
+  --warn: #f0b55b;
+  --float: 0 4px 16px rgb(0 0 0 / 0.5);
+}
