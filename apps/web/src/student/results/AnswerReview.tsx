@@ -138,7 +138,13 @@ function Matches(props: { item: ResultItem; left: Choice[]; right: Choice[] }) {
                 <OptionContent choice={entry} />
               </strong>
               <span class="marked__tag">
-                {t(good ? 'results.yoursRight' : correct ? 'results.yoursWrong' : 'results.yours')}
+                {t(
+                  good
+                    ? 'results.yoursRight'
+                    : correct && yours
+                      ? 'results.yoursWrong'
+                      : 'results.yours',
+                )}
               </span>
               {yours ? <OptionContent choice={yours} /> : <span>{t('results.none')}</span>}
               {correct && !good && (

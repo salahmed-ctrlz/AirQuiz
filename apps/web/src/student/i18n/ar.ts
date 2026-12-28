@@ -198,7 +198,12 @@ export default {
     other: '{count} إجابة كتابية لم تُصحَّح بعد. قد تتغير علامتك.',
   },
   'results.question': 'السؤال {n}',
-  'results.points': '{points} من {max} نقطة',
+  'results.points': {
+    one: '{points} من {max} نقطة',
+    two: '{points} من {max} نقطتين',
+    few: '{points} من {max} نقاط',
+    other: '{points} من {max} نقطة',
+  },
   'results.correct': 'صحيحة',
   'results.partial': 'صحيحة جزئياً',
   'results.incorrect': 'غير صحيحة',

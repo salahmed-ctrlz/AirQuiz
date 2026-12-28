@@ -40,7 +40,7 @@ function MatchSelects({ question, pairs, onPair }: MatchViewProps) {
   const optionName = (id: string) => {
     const i = question.right.findIndex((r) => r.id === id);
     const text = question.right[i] ? choiceName(question.right[i], '') : '';
-    return pictured ? `${letter(i)}. ${text}` : text;
+    return pictured ? `${letter(i)}. \u2068${text}\u2069` : text;
   };
 
   return (

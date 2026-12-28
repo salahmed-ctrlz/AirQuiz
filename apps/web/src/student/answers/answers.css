@@ -27,6 +27,13 @@
 .content img {
   max-height: 28vh;
 }
+/* Option text lines up beside its circle even when it reads the other way. */
+.content .qtext {
+  text-align: left;
+}
+[dir="rtl"] .content .qtext {
+  text-align: right;
+}
 
 /* Choice rows */
 .options {
@@ -179,13 +186,22 @@ input:disabled + .option__face {
   font-size: var(--t-16);
   margin-bottom: var(--s-2);
 }
+.match__key ul {
+  display: flex;
+  flex-wrap: wrap;
+}
 .match__key li {
   display: flex;
   align-items: flex-start;
   margin-bottom: var(--s-2);
+  margin-inline-end: var(--s-4);
+}
+.match__key img,
+.tile img {
+  max-height: 72px;
 }
 .match__key .bubble {
-  margin-inline-end: var(--s-3);
+  margin-inline-end: var(--s-2);
 }
 
 /* Matching, wide */

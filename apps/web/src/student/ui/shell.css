@@ -28,6 +28,11 @@
   text-overflow: ellipsis;
   text-align: start;
 }
+.shell__body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
 .shell__main {
   flex: 1 0 auto;
   width: 100%;
@@ -55,26 +60,28 @@
 }
 
 @media (min-width: 1000px) {
-  .shell--aside {
+  .shell--aside > .shell__body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 20rem;
-    grid-template-rows: auto auto 1fr auto;
-  }
-  .shell--aside > .topbar,
-  .shell--aside > [role="status"],
-  .shell--aside > .bottombar {
-    grid-column: 1 / -1;
-  }
-  .shell--aside > .shell__main {
-    grid-column: 1;
-    grid-row: 3;
   }
   .shell__aside {
     display: block;
-    grid-column: 2;
-    grid-row: 3;
     padding: var(--s-5);
     border-inline-start: 1px solid var(--line);
+  }
+  /* Lines the buttons up with the question, not with the whole window. */
+  .shell--aside > .bottombar {
+    padding-inline-end: calc(20rem + var(--s-4));
+  }
+}
+
+/* A phone on its side: less air above and below, so more of the question shows. */
+@media (max-height: 500px) {
+  .topbar {
+    min-height: 40px;
+  }
+  .shell__main {
+    padding-top: var(--s-3);
   }
 }
 
@@ -97,12 +104,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   padding: var(--s-2) var(--s-4);
   border-width: 0 0 1px;
   border-radius: 0;
 }
 .notice--bar > .btn {
+  flex: none;
   margin-inline-start: var(--s-3);
 }
 

@@ -27,8 +27,10 @@ export function Shell({ title, trailing, footer, aside, link, onRetry, children 
         {trailing}
       </header>
       {link && <LinkNotice link={link} onRetry={onRetry} />}
-      <main class="shell__main">{children}</main>
-      {aside && <aside class="shell__aside">{aside}</aside>}
+      <div class="shell__body">
+        <main class="shell__main">{children}</main>
+        {aside && <aside class="shell__aside">{aside}</aside>}
+      </div>
       {footer && <footer class="bottombar">{footer}</footer>}
     </div>
   );

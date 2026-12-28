@@ -71,19 +71,20 @@ function Item({ item, number }: { item: ResultItem; number: number }) {
   return (
     <li class="result">
       <header class="result__head">
-        <Bubble state={verdict.state}>{number}</Bubble>
-        <h2>
-          <span class="sr-only">{t('results.question', { n: number })}. </span>
-          {t(verdict.label)}
-        </h2>
-        {item.grade.max_points > 0 && (
-          <span class="result__points">
-            {t('results.points', {
-              points: num(item.grade.points),
-              max: num(item.grade.max_points),
-            })}
-          </span>
-        )}
+        <Bubble state={verdict.state} />
+        <h2>{t('results.question', { n: number })}</h2>
+        <p class="result__verdict">
+          <strong>{t(verdict.label)}</strong>
+          {item.grade.max_points > 0 && (
+            <span>
+              {t('results.points', {
+                count: item.grade.max_points,
+                points: num(item.grade.points),
+                max: num(item.grade.max_points),
+              })}
+            </span>
+          )}
+        </p>
       </header>
       <div class="result__prompt">
         <QuestionText text={item.question.prompt} />

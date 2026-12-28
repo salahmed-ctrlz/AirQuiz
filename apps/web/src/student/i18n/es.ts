@@ -161,7 +161,7 @@ export default {
     other: 'Faltan por corregir {count} respuestas escritas. Tu nota puede cambiar.',
   },
   'results.question': 'Pregunta {n}',
-  'results.points': '{points} de {max} puntos',
+  'results.points': { one: '{points} de {max} punto', other: '{points} de {max} puntos' },
   'results.correct': 'Correcta',
   'results.partial': 'Correcta en parte',
   'results.incorrect': 'Incorrecta',

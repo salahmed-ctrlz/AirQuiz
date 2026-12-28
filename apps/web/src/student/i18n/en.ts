@@ -159,7 +159,7 @@ export default {
     other: '{count} written answers are still to be marked. Your score can change.',
   },
   'results.question': 'Question {n}',
-  'results.points': '{points} of {max} points',
+  'results.points': { one: '{points} of {max} point', other: '{points} of {max} points' },
   'results.correct': 'Correct',
   'results.partial': 'Partly correct',
   'results.incorrect': 'Not correct',

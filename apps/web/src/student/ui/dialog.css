@@ -49,7 +49,7 @@
   margin-top: var(--s-2);
 }
 .dialog__actions > * {
-  flex: 1 1 9rem;
+  flex: 1 1 11rem;
   margin-top: var(--s-2);
   margin-inline-start: var(--s-2);
 }
