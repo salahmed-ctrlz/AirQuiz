@@ -128,7 +128,7 @@ textarea.input {
   width: 100%;
   height: 1.5px;
   background: currentColor;
-  rotate: -45deg;
+  transform: rotate(-45deg);
 }
 .bubble[data-state="pending"] {
   border-style: dashed;
