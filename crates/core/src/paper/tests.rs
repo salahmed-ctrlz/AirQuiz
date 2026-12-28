@@ -140,8 +140,10 @@ fn papers_carry_no_answers() {
     for q in &paper {
         let value = serde_json::to_value(q).unwrap();
         let keys: Vec<&str> = value.as_object().unwrap().keys().map(String::as_str).collect();
-        let allowed =
-            ["id", "prompt", "image", "points", "type", "options", "items", "left", "right", "unit", "max_chars", "multiple"];
+        let allowed = [
+            "id", "prompt", "image", "points", "type", "options", "items", "left", "right", "unit",
+            "max_chars", "multiple",
+        ];
         assert!(keys.iter().all(|k| allowed.contains(k)), "{keys:?}");
     }
 }
