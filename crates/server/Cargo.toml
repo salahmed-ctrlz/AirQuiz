@@ -22,3 +22,19 @@ serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 rand.workspace = true
+argon2 = "0.6"
+brotli = "9"
+flate2 = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["server-auto", "service", "tokio"] }
+mime_guess = "2"
+rust-embed = { version = "8", features = ["debug-embed"] }
+sha2 = "0.11"
+tower = { version = "0.5", features = ["util"] }
+tokio-util = { version = "0.7", features = ["io"] }
+
+[dev-dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
+tempfile = "3"
+tokio-tungstenite = "0.30"
