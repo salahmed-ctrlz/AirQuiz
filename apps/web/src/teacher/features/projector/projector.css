@@ -1,0 +1,115 @@
+.projector {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: clamp(16px, 3vw, 48px);
+  background: var(--paper);
+}
+/* The one place the brand fills the whole surface. */
+.projector--brand {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.projector__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--control);
+}
+.projector__mark {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  font-size: var(--t-22);
+}
+.projector--brand .projector__full {
+  border-color: var(--on-brand);
+  background: transparent;
+  color: var(--on-brand);
+}
+
+.p-code {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+}
+.p-code__step {
+  font-size: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+.p-code__address {
+  font-size: clamp(2rem, 5.2vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-block-end: var(--s-5);
+}
+.p-code__number {
+  font-size: clamp(4rem, 13vw, 14rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  margin-block-end: var(--s-5);
+}
+.p-code__qr {
+  width: min(34vw, 62vh);
+  min-width: 14rem;
+}
+
+.p-clock {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: var(--s-4);
+}
+.p-clock h1 {
+  font-size: clamp(1.75rem, 4vw, 4rem);
+}
+.p-clock__time {
+  font-size: clamp(5rem, 22vw, 22rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.p-clock__note {
+  font-size: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+
+.p-question {
+  display: grid;
+  gap: clamp(16px, 3vh, 40px);
+  align-content: start;
+  padding-block-start: var(--s-5);
+  font-size: clamp(1.125rem, 2.2vw, 2rem);
+}
+.p-question header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  padding-block-end: var(--s-2);
+}
+.p-question__time {
+  font-size: 2em;
+}
+.p-question__prompt {
+  font-size: clamp(1.75rem, 4vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.p-question .picture img {
+  max-height: 36vh;
+  width: auto;
+}
+.p-question .bars .bubble {
+  --size: 1.8em;
+}
+.p-question .bars__track {
+  height: 0.5em;
+}
+.p-question .leaders {
+  width: 100%;
+  font-size: 1.3em;
+}
