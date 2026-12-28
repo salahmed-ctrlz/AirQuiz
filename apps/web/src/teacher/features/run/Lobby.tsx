@@ -2,17 +2,17 @@ import { ApiFailure } from '@shared/api/client';
 import type { Issue } from '@shared/api/types/Issue';
 import type { SessionDetail } from '@shared/api/types/SessionDetail';
 import { Dialog } from '@shared/ui/Dialog';
-import { IconClose, IconScreen } from '@shared/ui/icons';
+import { IconClose } from '@shared/ui/icons';
 import { toast } from '@shared/ui/Toast';
 import { useState } from 'preact/hooks';
 import { api } from '../../app/api';
-import { paths } from '../../app/routes';
 import { t } from '../../i18n';
 import { SettingsForm } from '../sessions/SettingsForm';
 import '../sessions/sessions.css';
 import { act, actOn, report } from './actions';
 import { JoinSign } from './JoinSign';
 import type { SessionStore } from './useSession';
+import { ProjectorLink } from './ProjectorLink';
 
 function SettingsDialog(props: {
   detail: SessionDetail;
@@ -83,10 +83,7 @@ export function Lobby({ detail, store }: { detail: SessionDetail; store: Session
           </button>
         </div>
         <div class="row">
-          <a class="btn" href={paths.projector(session.id)} target="_blank" rel="noopener">
-            <IconScreen />
-            {t('run.projector')}
-          </a>
+          <ProjectorLink sessionId={session.id} />
           <button type="button" class="btn btn--quiet" onClick={() => setEditing(true)}>
             {t('run.settings')}
           </button>

@@ -1,14 +1,13 @@
 import type { SessionDetail } from '@shared/api/types/SessionDetail';
 import { formatDuration } from '@shared/lib/clock';
 import { confirm } from '@shared/ui/Confirm';
-import { IconScreen } from '@shared/ui/icons';
 import { Menu } from '@shared/ui/Menu';
-import { paths } from '../../app/routes';
 import { t } from '../../i18n';
 import { act } from './actions';
 import { SheetPanel } from './SheetPanel';
 import { useExamRemaining } from './useRemaining';
 import type { SessionStore } from './useSession';
+import { ProjectorLink } from './ProjectorLink';
 
 export function peopleStillWorking(detail: SessionDetail): number {
   return detail.rows.filter((r) => r.status === 'working' || r.status === 'waiting').length;
@@ -77,10 +76,7 @@ export function ExamBoard({ detail, store }: { detail: SessionDetail; store: Ses
           >
             {paused ? t('run.resume') : t('run.pause')}
           </button>
-          <a class="btn" href={paths.projector(session.id)} target="_blank" rel="noopener">
-            <IconScreen />
-            {t('run.projector')}
-          </a>
+          <ProjectorLink sessionId={session.id} />
           <button type="button" class="btn btn--danger" onClick={() => confirmEnd(detail, store)}>
             {t('run.end')}
           </button>

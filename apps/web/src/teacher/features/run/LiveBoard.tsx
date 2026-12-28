@@ -1,8 +1,6 @@
 import type { SessionDetail } from '@shared/api/types/SessionDetail';
 import { Picture } from '@shared/ui/Picture';
 import { QuestionText } from '@shared/ui/QuestionText';
-import { IconScreen } from '@shared/ui/icons';
-import { paths } from '../../app/routes';
 import { t } from '../../i18n';
 import { Bars, barsFor } from './Bars';
 import { confirmEnd } from './ExamBoard';
@@ -10,6 +8,7 @@ import { Leaders } from './Leaders';
 import { useAdvance } from './useAdvance';
 import { useCountdown } from './useRemaining';
 import type { SessionStore } from './useSession';
+import { ProjectorLink } from './ProjectorLink';
 
 export function LiveBoard({ detail, store }: { detail: SessionDetail; store: SessionStore }) {
   const { session } = detail;
@@ -46,10 +45,7 @@ export function LiveBoard({ detail, store }: { detail: SessionDetail; store: Ses
               {t('live.leaderboard')}
             </button>
           )}
-          <a class="btn" href={paths.projector(session.id)} target="_blank" rel="noopener">
-            <IconScreen />
-            {t('run.projector')}
-          </a>
+          <ProjectorLink sessionId={session.id} />
           <button type="button" class="btn btn--danger" onClick={() => confirmEnd(detail, store)}>
             {t('run.end')}
           </button>

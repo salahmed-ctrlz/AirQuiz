@@ -1,3 +1,4 @@
+import type { Answer } from '@shared/api/types/Answer';
 import type { AnswerCount } from '@shared/api/types/AnswerCount';
 import type { Question } from '@shared/api/types/Question';
 import type { QuestionStats } from '@shared/api/types/QuestionStats';
@@ -30,17 +31,31 @@ function distribution(mock: MockSession, question: Question): AnswerCount[] {
       }
       continue;
     }
-    const label = answerText(question, answer);
-    const found = counts.get(label) ?? {
-      key: label,
-      label,
-      count: 0,
-      correct: grade.verdict === 'correct',
-    };
+    const { key, label } = bucket(question, answer, grade.verdict === 'correct');
+    const found = counts.get(key) ?? { key, label, count: 0, correct: grade.verdict === 'correct' };
     found.count++;
-    counts.set(label, found);
+    counts.set(key, found);
   }
-  return [...counts.values()].slice(0, 6);
+  return capped([...counts.values()]);
+}
+
+/** Outcomes with no option to count under, keyed the way the server keys them. */
+function bucket(question: Question, answer: Answer, correct: boolean) {
+  if (answer.type === 'bool') return { key: String(answer.value), label: String(answer.value) };
+  if (question.type === 'ordering' || question.type === 'matching') {
+    const key = correct ? 'correct' : 'incorrect';
+    return { key, label: key };
+  }
+  const label = answerText(question, answer);
+  return { key: label, label };
+}
+
+/** Typed answers: the twenty most common, then one row for all the others. */
+function capped(counts: AnswerCount[]): AnswerCount[] {
+  if (counts.length <= 20) return counts;
+  const sorted = counts.sort((a, b) => b.count - a.count);
+  const rest = sorted.slice(20).reduce((sum, c) => sum + c.count, 0);
+  return [...sorted.slice(0, 20), { key: '', label: '', count: rest, correct: false }];
 }
 
 function stats(mock: MockSession, question: Question, ranked: string[]): QuestionStats {
@@ -69,6 +84,7 @@ function stats(mock: MockSession, question: Question, ranked: string[]): Questio
 }
 
 export function buildReport(mock: MockSession): SessionReport {
+  // Removed people stay listed but are not counted.
   const rows = mock.rows.filter((r) => r.status !== 'removed');
   const percents = rows.map((r) => share(r.points, r.max_points)).sort((a, b) => a - b);
   const average = mean(percents);
@@ -98,7 +114,7 @@ export function buildReport(mock: MockSession): SessionReport {
       histogram,
     },
     questions: mock.questions.map((q) => stats(mock, q, ranked)),
-    rows,
+    rows: [...mock.rows],
     responses: [...mock.responses],
   };
 }

@@ -6,6 +6,7 @@ import { QuestionText } from '@shared/ui/QuestionText';
 import { useEffect, useState } from 'preact/hooks';
 import { Failed, Loading } from '../../app/Page';
 import { joinAddress, joinLink, network, shortAddress } from '../../app/network';
+import { paths } from '../../app/routes';
 import { t } from '../../i18n';
 import { Bars, barsFor } from '../run/Bars';
 import '../run/run.css';
@@ -130,6 +131,11 @@ export default function Projector({ id }: { id: string }) {
           <Mark size={28} />
           AirQuiz
         </span>
+        {!window.opener && (
+          <a class="btn projector__full" href={paths.session(id)}>
+            {t('common.back')}
+          </a>
+        )}
         {!full && document.fullscreenEnabled && (
           <button
             type="button"

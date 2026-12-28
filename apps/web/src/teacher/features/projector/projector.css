@@ -113,3 +113,9 @@
   width: 100%;
   font-size: 1.3em;
 }
+.projector__mark {
+  margin-inline-end: auto;
+}
+.projector__head {
+  gap: var(--s-2);
+}
