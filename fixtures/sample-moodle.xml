@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Science</text></category>
+  </question>
+  <question type="multichoice">
+    <name><text>Planet</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Which planet is shown?</p><p><img src="@@PLUGINFILE@@/my%20planet.png" alt="A red planet"></p>]]></text>
+      <file name="my planet.png" path="/" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgAAAAAAUAAQ0KLbQAAAAASUVORK5CYII=</file>
+    </questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Mars is red &amp; dusty.</p>]]></text></generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <single>true</single>
+    <answer fraction="100"><text>Mars</text></answer>
+    <answer fraction="0"><text>Venus</text></answer>
+  </question>
+  <question type="multichoice">
+    <questiontext format="html"><text>Pick the gases.</text></questiontext>
+    <single>false</single>
+    <answer fraction="50"><text>Oxygen</text></answer>
+    <answer fraction="50"><text>Nitrogen</text></answer>
+    <answer fraction="0"><text>Iron</text></answer>
+  </question>
+  <question type="truefalse">
+    <questiontext><text>2 &lt; 3</text></questiontext>
+    <answer fraction="0"><text>false</text></answer>
+    <answer fraction="100"><text>true</text></answer>
+  </question>
+  <question type="shortanswer">
+    <questiontext><text>Chemical symbol of gold?</text></questiontext>
+    <usecase>1</usecase>
+    <answer fraction="100"><text>Au</text></answer>
+  </question>
+  <question type="numerical">
+    <questiontext><text>Speed of light in km/s?</text></questiontext>
+    <answer fraction="100"><text>299792</text><tolerance>10</tolerance></answer>
+  </question>
+  <question type="matching">
+    <questiontext><text>Match symbol and element.</text></questiontext>
+    <subquestion><text>Fe</text><answer><text>Iron</text></answer></subquestion>
+    <subquestion><text>Cu</text><answer><text>Copper</text></answer></subquestion>
+    <subquestion><text></text><answer><text>Lead</text></answer></subquestion>
+  </question>
+  <question type="essay">
+    <questiontext><text>Describe an experiment.</text></questiontext>
+    <graderinfo format="html"><text>Look for a control.</text></graderinfo>
+  </question>
+  <question type="ordering">
+    <questiontext><text>Order the steps.</text></questiontext>
+    <answer fraction="1"><text>Observe</text></answer>
+    <answer fraction="2"><text>Test</text></answer>
+  </question>
+  <question type="cloze">
+    <questiontext><text>{1:SHORTANSWER:=x}</text></questiontext>
+  </question>
+</quiz>
