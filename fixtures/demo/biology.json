@@ -1,0 +1,240 @@
+{
+  "airquiz": 2,
+  "quiz": {
+    "id": "",
+    "title": "Year 10 biology: cells and organs",
+    "description": "Cells, organs and transport. About 15 minutes.",
+    "tags": [
+      "biology",
+      "year 10"
+    ],
+    "questions": [
+      {
+        "id": "x4j4jgfk",
+        "prompt": "Which part of the cell holds most of its DNA?",
+        "points": 1,
+        "explanation": "Nearly all of a cell's DNA is in the nucleus. Mitochondria hold a little of their own.",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "hkd2psec",
+            "text": "The nucleus"
+          },
+          {
+            "id": "capu8k43",
+            "text": "The membrane"
+          },
+          {
+            "id": "bhtunj3f",
+            "text": "A ribosome"
+          },
+          {
+            "id": "5djg98a5",
+            "text": "The cytoplasm"
+          }
+        ],
+        "correct": "hkd2psec"
+      },
+      {
+        "id": "gqqwkqrf",
+        "prompt": "Which of these are found in plant cells but **not** in animal cells?",
+        "points": 2,
+        "explanation": "Animal cells have no cell wall and no chloroplasts.",
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "kx629667",
+            "text": "Cell wall"
+          },
+          {
+            "id": "nc6wmypt",
+            "text": "Chloroplasts"
+          },
+          {
+            "id": "hfhsjc98",
+            "text": "Nucleus"
+          },
+          {
+            "id": "569u5ka8",
+            "text": "Mitochondria"
+          },
+          {
+            "id": "kvz7k63t",
+            "text": "Cell membrane"
+          }
+        ],
+        "correct": [
+          "kx629667",
+          "nc6wmypt"
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "hkj54bcb",
+        "prompt": "Mature human red blood cells have a nucleus.",
+        "points": 1,
+        "explanation": "They lose it as they mature, which leaves more room for haemoglobin.",
+        "type": "true_false",
+        "correct": false
+      },
+      {
+        "id": "rxjtuxsz",
+        "prompt": "Which gas do plants take in for photosynthesis?",
+        "points": 1,
+        "explanation": "Plants use carbon dioxide and water to make sugar, and release oxygen.",
+        "type": "short_answer",
+        "accepted": [
+          "carbon dioxide",
+          "CO2"
+        ]
+      },
+      {
+        "id": "meygcq8g",
+        "prompt": "A cell is 0.05 mm wide. It is magnified 400 times. How wide is the image, in millimetres?",
+        "points": 2,
+        "explanation": "0.05 × 400 = 20 mm.",
+        "type": "numeric",
+        "value": 20,
+        "tolerance": 0.5,
+        "unit": "mm"
+      },
+      {
+        "id": "abnzc799",
+        "prompt": "Put the stages of mitosis in order.",
+        "points": 2,
+        "explanation": "",
+        "type": "ordering",
+        "items": [
+          {
+            "id": "xxrjfnq2",
+            "text": "Prophase"
+          },
+          {
+            "id": "vmxug7md",
+            "text": "Metaphase"
+          },
+          {
+            "id": "5bzhj3vw",
+            "text": "Anaphase"
+          },
+          {
+            "id": "6hdm8fkr",
+            "text": "Telophase"
+          }
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "svhmbd5t",
+        "prompt": "Match each organelle with its job.",
+        "points": 2,
+        "explanation": "",
+        "type": "matching",
+        "pairs": [
+          {
+            "left": {
+              "id": "k2y9mamk",
+              "text": "Mitochondrion"
+            },
+            "right": {
+              "id": "m9e3xq69",
+              "text": "Releases energy"
+            }
+          },
+          {
+            "left": {
+              "id": "6wy5ckwg",
+              "text": "Ribosome"
+            },
+            "right": {
+              "id": "7rkejpw9",
+              "text": "Makes proteins"
+            }
+          },
+          {
+            "left": {
+              "id": "fmvanbrf",
+              "text": "Chloroplast"
+            },
+            "right": {
+              "id": "n44nkvdr",
+              "text": "Captures light"
+            }
+          },
+          {
+            "left": {
+              "id": "gq8gdbbb",
+              "text": "Cell membrane"
+            },
+            "right": {
+              "id": "2fwyewbu",
+              "text": "Controls what enters and leaves"
+            }
+          }
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "q6jemb78",
+        "prompt": "Which organ filters urea from the blood?",
+        "points": 1,
+        "explanation": "The liver makes urea; the kidneys filter it out.",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "k3qxgsgh",
+            "text": "The kidney"
+          },
+          {
+            "id": "rqsbhqrh",
+            "text": "The liver"
+          },
+          {
+            "id": "x7q5gsgb",
+            "text": "The spleen"
+          },
+          {
+            "id": "bjjhtg3h",
+            "text": "The lung"
+          }
+        ],
+        "correct": "k3qxgsgh"
+      },
+      {
+        "id": "xm5qtgx4",
+        "prompt": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+        "points": 1,
+        "explanation": "It is the only vein that carries oxygen-rich blood in an adult.",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "mvdvp97x",
+            "text": "Pulmonary vein"
+          },
+          {
+            "id": "x64z2bsp",
+            "text": "Pulmonary artery"
+          },
+          {
+            "id": "cqg86v79",
+            "text": "Vena cava"
+          },
+          {
+            "id": "8fmkys47",
+            "text": "Aorta"
+          }
+        ],
+        "correct": "mvdvp97x"
+      },
+      {
+        "id": "y4jm8p9s",
+        "prompt": "Explain how the shape of a red blood cell helps it do its job.",
+        "points": 3,
+        "explanation": "",
+        "type": "open_text",
+        "max_chars": 600,
+        "guidance": "Large surface area for its volume; flexible in capillaries; no nucleus leaves room for haemoglobin."
+      }
+    ]
+  }
+}

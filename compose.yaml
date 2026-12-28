@@ -1,0 +1,15 @@
+# docker compose up -d, then read the setup token: docker compose logs airquiz
+services:
+  airquiz:
+    image: ghcr.io/salahmed-ctrlz/airquiz:2
+    build: .
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    volumes: ["airquiz:/data"]
+    environment:
+      # The address people type, with https:// once a proxy is in front.
+      AIRQUIZ_PUBLIC_URL: ${AIRQUIZ_PUBLIC_URL:-}
+      # Only behind a reverse proxy that overwrites X-Forwarded-For.
+      AIRQUIZ_TRUST_PROXY: ${AIRQUIZ_TRUST_PROXY:-false}
+volumes:
+  airquiz:

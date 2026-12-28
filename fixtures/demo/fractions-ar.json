@@ -1,0 +1,109 @@
+{
+  "airquiz": 2,
+  "quiz": {
+    "id": "",
+    "title": "الرياضيات: الكسور",
+    "description": "مراجعة قصيرة للكسور.",
+    "tags": [
+      "رياضيات"
+    ],
+    "questions": [
+      {
+        "id": "n6ffzems",
+        "prompt": "ما هو ناتج 1/2 + 1/4 ؟",
+        "points": 1,
+        "explanation": "",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "9pdcd8w4",
+            "text": "3/4"
+          },
+          {
+            "id": "7ntqq6z3",
+            "text": "2/6"
+          },
+          {
+            "id": "rcx79gxk",
+            "text": "1/6"
+          },
+          {
+            "id": "85sqd4uf",
+            "text": "2/4"
+          }
+        ],
+        "correct": "9pdcd8w4"
+      },
+      {
+        "id": "6mju7azf",
+        "prompt": "الكسر 2/4 يساوي الكسر 1/2.",
+        "points": 1,
+        "explanation": "",
+        "type": "true_false",
+        "correct": true
+      },
+      {
+        "id": "axkduds4",
+        "prompt": "كم يساوي ثلث العدد 27 ؟",
+        "points": 1,
+        "explanation": "",
+        "type": "numeric",
+        "value": 9,
+        "tolerance": 0,
+        "unit": ""
+      },
+      {
+        "id": "t4rwwrpe",
+        "prompt": "رتّب الكسور من الأصغر إلى الأكبر.",
+        "points": 2,
+        "explanation": "",
+        "type": "ordering",
+        "items": [
+          {
+            "id": "zwstcthq",
+            "text": "1/5"
+          },
+          {
+            "id": "6knh3f6x",
+            "text": "1/3"
+          },
+          {
+            "id": "aybw8mu8",
+            "text": "1/2"
+          },
+          {
+            "id": "8r48vk86",
+            "text": "3/4"
+          }
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "fmxnmfk7",
+        "prompt": "ما هو الكسر الذي يساوي 0.2 ؟",
+        "points": 1,
+        "explanation": "",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "j3wnymeq",
+            "text": "1/5"
+          },
+          {
+            "id": "cwey4wfk",
+            "text": "1/2"
+          },
+          {
+            "id": "79ngv4ny",
+            "text": "2/5"
+          },
+          {
+            "id": "w7ccpx87",
+            "text": "1/20"
+          }
+        ],
+        "correct": "j3wnymeq"
+      }
+    ]
+  }
+}
