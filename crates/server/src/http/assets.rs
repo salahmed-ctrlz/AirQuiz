@@ -45,8 +45,7 @@ pub(crate) fn warm_assets() {
 fn prepare(name: &str, content: Vec<u8>) -> Asset {
     let mime = mime_guess::from_path(name).first_or_octet_stream();
     let text = mime.type_() == mime_guess::mime::TEXT
-        || ["javascript", "json", "svg", "manifest+json", "xml", "wasm"].contains(&mime.subtype().as_str())
-        || name.ends_with(".svg");
+        || ["javascript", "json", "svg", "manifest", "xml", "wasm"].contains(&mime.subtype().as_str());
     let smaller = |packed: std::io::Result<Vec<u8>>| {
         packed.ok().filter(|packed| packed.len() < content.len()).map(Bytes::from)
     };

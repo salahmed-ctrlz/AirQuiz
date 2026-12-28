@@ -67,6 +67,8 @@ pub(crate) struct Room {
     pub(super) removed_since: Vec<String>,
     pub(super) teacher_stale: bool,
     pub(super) flushed_at: Millis,
+    /// The time `tick` last acted on; anything due later still needs a wake-up.
+    pub(super) ticked_at: Millis,
     /// Set when the session was deleted or the data replaced under it.
     pub(super) closed: bool,
     pub(super) outcome: Outcome,
@@ -112,6 +114,7 @@ impl Room {
             removed_since: Vec::new(),
             teacher_stale: false,
             flushed_at: 0,
+            ticked_at: 0,
             closed: false,
             outcome: Outcome::default(),
         };

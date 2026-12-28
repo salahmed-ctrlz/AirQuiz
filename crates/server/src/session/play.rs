@@ -19,8 +19,12 @@ const MAX_AWAY_MS: Millis = 4 * 60 * 60 * 1_000;
 
 impl Room {
     pub fn connect(&mut self, token_hash: [u8; 32], conn: Conn) {
-        let device = self.devices.get(&token_hash).filter(|_| !self.closed).cloned();
-        let Some(device) = device else {
+        if self.closed {
+            // Dropping the socket makes the device try again; the store then
+            // decides whether its token still exists.
+            return;
+        }
+        let Some(device) = self.devices.get(&token_hash).cloned() else {
             conn.send(&PlayServerMessage::Bye { reason: ByeReason::UnknownToken });
             return;
         };
@@ -161,8 +165,8 @@ impl Room {
 
     fn submit(&mut self, id: &str) {
         let now = self.now();
-        let running = self.session.status == SessionStatus::Running;
-        if !running || self.is_live() {
+        if self.session.status != SessionStatus::Running || self.is_live() {
+            self.send_state(id);
             return;
         }
         let Some(person) = self.people.get_mut(id) else { return };

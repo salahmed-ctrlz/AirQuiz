@@ -199,6 +199,9 @@ pub(super) async fn export(
     let file = tokio::task::spawn_blocking(move || report::export(&report, format, offset))
         .await
         .map_err(Failure::internal)?;
+    if file.bytes.is_empty() {
+        return Err(Failure::internal("the report export came out empty"));
+    }
     Ok(download(file))
 }
 

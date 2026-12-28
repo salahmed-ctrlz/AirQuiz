@@ -17,6 +17,18 @@ impl Room {
         self.session.ends_at.map(|ends_at| ends_at + extra)
     }
 
+    /// True when this participant's clock has not run out, or there is none.
+    pub(super) fn has_time_left(&self, person: &Person) -> bool {
+        if self.is_live() {
+            return true;
+        }
+        if self.session.status == SessionStatus::Paused {
+            let extra = Millis::from(person.record.extra_minutes) * 60_000;
+            return self.session.paused_remaining_ms.is_none_or(|left| left + extra > 0);
+        }
+        self.deadline(person).is_none_or(|deadline| deadline > self.now())
+    }
+
     pub(super) fn play_state(&self, person: &Person) -> PlayState {
         let session = &self.session;
         let extra = Millis::from(person.record.extra_minutes) * 60_000;

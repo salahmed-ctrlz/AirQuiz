@@ -81,7 +81,7 @@ impl Room {
         if started && (!settings.allow_late_join || time_up) {
             return Err(Failure::new(ErrorCode::SessionLocked, "This session no longer takes new people."));
         }
-        if self.present().len() >= settings.capacity as usize {
+        if self.people.values().filter(|p| p.is_present()).count() >= settings.capacity as usize {
             return Err(Failure::new(ErrorCode::SessionFull, "This session is full."));
         }
         let id = ids::new_id();

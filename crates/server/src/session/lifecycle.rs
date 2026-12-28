@@ -151,11 +151,12 @@ impl Room {
         let untimed = || Failure::conflict("There is no timer to extend.");
         match (self.session.status, self.is_live()) {
             (SessionStatus::Running, false) => {
-                self.session.ends_at = Some(self.session.ends_at.ok_or_else(untimed)? + by);
+                let ends_at = self.session.ends_at.ok_or_else(untimed)?;
+                self.session.ends_at = Some(ends_at.max(self.now()) + by);
             }
             (SessionStatus::Paused, _) => {
                 let left = self.session.paused_remaining_ms.ok_or_else(untimed)?;
-                self.session.paused_remaining_ms = Some(left + by);
+                self.session.paused_remaining_ms = Some(left.max(0) + by);
             }
             (SessionStatus::Running, true) => {
                 let live = self.session.live.as_mut().ok_or_else(untimed)?;
@@ -174,17 +175,15 @@ impl Room {
 
     /// People the clock submitted continue if they now have time left.
     pub(super) fn revive_timed_out(&mut self) {
-        let now = self.now();
-        let revived: Vec<String> = self
-            .people
-            .values()
-            .filter(|p| p.is_present() && p.record.auto_submitted)
-            .filter(|p| self.deadline(p).is_none_or(|deadline| deadline > now))
-            .map(|p| p.record.id.clone())
-            .collect();
         if self.session.status == SessionStatus::Ended {
             return;
         }
+        let revived: Vec<String> = self
+            .people
+            .values()
+            .filter(|p| p.is_present() && p.record.auto_submitted && self.has_time_left(p))
+            .map(|p| p.record.id.clone())
+            .collect();
         for id in revived {
             self.begin_work(&id);
             self.send_state(&id);
@@ -272,6 +271,7 @@ impl Room {
             return;
         }
         let now = self.now();
+        self.ticked_at = now;
         if self.session.status == SessionStatus::Running {
             if self.is_live() {
                 self.close_due_question(now);
@@ -313,7 +313,6 @@ impl Room {
         if self.closed {
             return None;
         }
-        let now = self.now();
         let mut due = Vec::new();
         if self.session.status == SessionStatus::Running {
             if let Some(closes_at) = self.session.live.as_ref().and_then(|live| live.closes_at) {
@@ -327,7 +326,7 @@ impl Room {
                     .filter_map(|p| Some(self.deadline(p)? + GRACE_MS)),
             );
         }
-        due.retain(|at| *at > now);
+        due.retain(|at| *at > self.ticked_at);
         due.extend(self.teacher_due_at());
         due.into_iter().min()
     }

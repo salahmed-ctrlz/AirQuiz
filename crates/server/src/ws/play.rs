@@ -12,6 +12,7 @@ use tokio_util::sync::CancellationToken;
 
 use super::{RateLimit, SILENCE, send};
 use crate::app::App;
+use crate::error::Result;
 use crate::ids;
 use crate::session::{Conn, Handle, OUTBOX, PlayerKey, encode};
 
@@ -26,10 +27,18 @@ pub(super) fn next_connection_id() -> u64 {
 pub(crate) async fn play(mut socket: WebSocket, app: Arc<App>, closing: CancellationToken) {
     let Some(token) = hello(&mut socket).await else { return };
     let token_hash = ids::token_hash(&token);
-    let Some(room) = find_room(&app, token_hash).await else {
-        let bye = PlayServerMessage::Bye { reason: ByeReason::UnknownToken };
-        send(&mut socket, encode(&bye)).await;
-        return;
+    let room = match find_room(&app, token_hash).await {
+        Ok(Some(room)) => room,
+        Ok(None) => {
+            let bye = PlayServerMessage::Bye { reason: ByeReason::UnknownToken };
+            send(&mut socket, encode(&bye)).await;
+            return;
+        }
+        // Closing without a reason makes the device retry and keep its token.
+        Err(failure) => {
+            tracing::warn!(message = failure.0.message, "could not look up a participant");
+            return;
+        }
     };
     let key = PlayerKey { token_hash, conn_id: next_connection_id() };
     let (tx, outbox) = mpsc::channel(OUTBOX);
@@ -50,9 +59,11 @@ async fn hello(socket: &mut WebSocket) -> Option<String> {
     }
 }
 
-async fn find_room(app: &App, token_hash: [u8; 32]) -> Option<Handle> {
-    let session_id = app.store.read(move |db| db.session_id_by_token(&token_hash)).await.ok()??;
-    app.sessions.get(&session_id).await.ok()?
+async fn find_room(app: &App, token_hash: [u8; 32]) -> Result<Option<Handle>> {
+    match app.store.read(move |db| db.session_id_by_token(&token_hash)).await? {
+        Some(session_id) => app.sessions.get(&session_id).await,
+        None => Ok(None),
+    }
 }
 
 /// Passes messages both ways until either side gives up.

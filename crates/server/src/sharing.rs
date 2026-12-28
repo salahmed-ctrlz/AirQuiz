@@ -108,7 +108,13 @@ impl App {
         // Close first, so that the same port is free again.
         state.active = None;
         state.wanted = None;
-        state.active = Some(self.open(&chosen).await?);
+        match self.open(&chosen).await {
+            Ok(active) => state.active = Some(active),
+            Err(failure) => {
+                self.publish(&state);
+                return Err(failure);
+            }
+        }
         state.wanted = Some(chosen.id.clone());
         let port = state.active.as_ref().map(|a| a.port.to_string()).unwrap_or_default();
         self.store
@@ -212,7 +218,12 @@ impl App {
                 .and_then(|id| state.interfaces.iter().find(|i| &i.id == id && i.usable))
                 .cloned();
             if let Some(interface) = back {
-                state.active = Some(self.open(&interface).await?);
+                match self.open(&interface).await {
+                    Ok(active) => state.active = Some(active),
+                    Err(failure) => {
+                        tracing::warn!(message = failure.0.message, "could not share again");
+                    }
+                }
             }
         }
         self.publish(&state);

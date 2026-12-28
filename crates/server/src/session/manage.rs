@@ -118,12 +118,7 @@ impl Room {
         if self.session.status == SessionStatus::Ended {
             return Err(Failure::conflict("Reopen the session first."));
         }
-        let time_left = self
-            .people
-            .get(id)
-            .and_then(|person| self.deadline(person))
-            .is_none_or(|deadline| deadline > self.now());
-        if !time_left {
+        if !self.people.get(id).is_some_and(|person| self.has_time_left(person)) {
             return Err(Failure::conflict("Their time is over. Add time first."));
         }
         self.begin_work(id);
