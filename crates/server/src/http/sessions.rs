@@ -98,7 +98,11 @@ pub(super) async fn read(
     Path(id): Path<String>,
 ) -> Result<Json<SessionDetail>> {
     let room = owned(&app, &user, &id).await?;
-    Ok(Json(room.call(|room| room.detail()).await?))
+    let detail = room.call(|room| {
+        room.tick();
+        room.detail()
+    });
+    Ok(Json(detail.await?))
 }
 
 pub(super) async fn delete(
@@ -162,7 +166,12 @@ pub(super) async fn grade(
 }
 
 async fn build_report(app: &Arc<App>, user: &User, id: &str) -> Result<SessionReport> {
-    owned(app, user, id).await?.call(|room| room.report()).await
+    let room = owned(app, user, id).await?;
+    let report = room.call(|room| {
+        room.tick();
+        room.report()
+    });
+    report.await
 }
 
 pub(super) async fn report(

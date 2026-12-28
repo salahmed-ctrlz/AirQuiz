@@ -38,3 +38,4 @@ tokio-util = { version = "0.7", features = ["io"] }
 reqwest = { version = "0.13", default-features = false, features = ["json"] }
 tempfile = "3"
 tokio-tungstenite = "0.30"
+tracing-subscriber.workspace = true
