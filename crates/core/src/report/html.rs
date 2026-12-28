@@ -52,7 +52,7 @@ fn summary(out: &mut String, report: &SessionReport) {
         ("Median", percent_text(s.median_percent)),
         ("Lowest", percent_text(s.min_percent)),
         ("Highest", percent_text(s.max_percent)),
-        ("Standard deviation", s.std_dev.map_or_else(|| "-".to_string(), |v| format!("{v:.1} points"))),
+        ("Standard deviation", s.std_dev.map_or_else(|| "-".to_string(), |v| format!("{v:.1}%"))),
     ];
     if let (Some(passed), Some(mark)) = (s.passed, report.session.settings.pass_percent) {
         lines.push(("Passed", format!("{passed} (pass mark {mark}%)")));
@@ -93,7 +93,8 @@ fn histogram(out: &mut String, bins: &[u32]) {
             HEIGHT + 18,
         );
     }
-    let _ = writeln!(out, "<line x1=\"0\" x2=\"{}\" y1=\"{HEIGHT}\" y2=\"{HEIGHT}\"/></svg>", 600);
+    let end = WIDTH * bins.len() as u32;
+    let _ = writeln!(out, "<line x1=\"0\" x2=\"{end}\" y1=\"{HEIGHT}\" y2=\"{HEIGHT}\"/></svg>");
 }
 
 fn results(out: &mut String, report: &SessionReport) {
@@ -131,8 +132,11 @@ fn results(out: &mut String, report: &SessionReport) {
         }
         out.push_str("</td></tr>\n");
     }
-    out.push_str("</tbody>\n</table>\n<p class=\"key\">Answers are in each participant's own question order.");
-    for verdict in [Verdict::Correct, Verdict::Partial, Verdict::Incorrect, Verdict::Pending, Verdict::Blank] {
+    out.push_str(
+        "</tbody>\n</table>\n<p class=\"key\">Answers are in each participant's own question order.",
+    );
+    for verdict in [Verdict::Correct, Verdict::Partial, Verdict::Incorrect, Verdict::Pending, Verdict::Blank]
+    {
         out.push_str(" <span>");
         mark(out, verdict);
         out.push_str(if verdict == Verdict::Pending { "Not marked" } else { sheet::verdict(verdict) });

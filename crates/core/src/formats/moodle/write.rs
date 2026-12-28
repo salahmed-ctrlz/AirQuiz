@@ -4,8 +4,9 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 
 use crate::formats::html::escape;
+use crate::formats::sink;
 use crate::formats::sink::{OPEN_TEXT_CHARS, Sink};
-use crate::formats::{media, sink};
+use crate::image;
 use crate::model::*;
 
 struct Writer<'a> {
@@ -16,12 +17,19 @@ struct Writer<'a> {
 
 impl Writer<'_> {
     /// `<tag format="html"><text>…</text><file/></tag>`, with extra XML inside.
-    fn block(&mut self, tag: &str, attributes: &str, text: &str, image: Option<&ImageRef>, extra: &str) -> String {
+    fn block(
+        &mut self,
+        tag: &str,
+        attributes: &str,
+        text: &str,
+        image: Option<&ImageRef>,
+        extra: &str,
+    ) -> String {
         let mut content = format!("<p>{}</p>", escape(text).replace('\n', "<br>"));
         let mut file = String::new();
         if let Some(image) = image {
-            let found = (self.load_image)(&image.id)
-                .and_then(|bytes| Some((media::extension(&bytes)?, bytes)));
+            let found =
+                (self.load_image)(&image.id).and_then(|bytes| Some((image::probe(&bytes)?.extension, bytes)));
             match found {
                 Some((extension, bytes)) => {
                     let name = format!("{}.{extension}", sink::new_id());
@@ -57,7 +65,10 @@ impl Writer<'_> {
                     .iter()
                     .map(|o| self.answer(if &o.id == correct { "100" } else { "0" }, o, ""))
                     .collect();
-                ("multichoice", format!("<single>true</single><shuffleanswers>true</shuffleanswers>\n{answers}"))
+                (
+                    "multichoice",
+                    format!("<single>true</single><shuffleanswers>true</shuffleanswers>\n{answers}"),
+                )
             }
             MultipleChoice { options, correct, partial_credit } => {
                 let share = format!("{:.5}", 100.0 / correct.len().max(1) as f64);
@@ -66,7 +77,10 @@ impl Writer<'_> {
                     .iter()
                     .map(|o| self.answer(if correct.contains(&o.id) { &share } else { wrong }, o, ""))
                     .collect();
-                ("multichoice", format!("<single>false</single><shuffleanswers>true</shuffleanswers>\n{answers}"))
+                (
+                    "multichoice",
+                    format!("<single>false</single><shuffleanswers>true</shuffleanswers>\n{answers}"),
+                )
             }
             TrueFalse { correct } => {
                 let (yes, no) = if *correct { ("100", "0") } else { ("0", "100") };
@@ -80,7 +94,8 @@ impl Writer<'_> {
                 ("shortanswer", format!("<usecase>{}</usecase>\n{answers}", u8::from(*case_sensitive)))
             }
             Numeric { value, tolerance, unit } => {
-                let mut body = plain("100", &value.to_string(), &format!("<tolerance>{tolerance}</tolerance>"));
+                let mut body =
+                    plain("100", &value.to_string(), &format!("<tolerance>{tolerance}</tolerance>"));
                 if !unit.is_empty() {
                     body.push_str(&format!(
                         "<units><unit><multiplier>1</multiplier><unit_name>{}</unit_name></unit></units>\n",
@@ -144,11 +159,8 @@ pub(in crate::formats) fn write(
         }
         let text = writer.block("questiontext", "", &question.prompt, question.image.as_ref(), "");
         let feedback = writer.block("generalfeedback", "", &question.explanation, None, "");
-        let tags: String = question
-            .tags
-            .iter()
-            .map(|t| format!("<tag><text>{}</text></tag>", escape(t)))
-            .collect();
+        let tags: String =
+            question.tags.iter().map(|t| format!("<tag><text>{}</text></tag>", escape(t))).collect();
         let tags = if tags.is_empty() { tags } else { format!("<tags>{tags}</tags>\n") };
         out.push_str(&format!(
             "<question type=\"{moodle_type}\">\n<name><text>Question {at}</text></name>\n{text}{feedback}\

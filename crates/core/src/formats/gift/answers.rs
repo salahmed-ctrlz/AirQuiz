@@ -120,14 +120,10 @@ fn choice(items: &[Item]) -> Parsed {
     let weighted = right.iter().any(|&i| items[i].weight.is_some_and(|w| w < 100.0));
     let feedback = right.first().map(|&i| items[i].feedback.clone()).unwrap_or_default();
     let kind = match right.as_slice() {
-        [only] if !weighted => {
-            QuestionKind::SingleChoice { correct: options[*only].id.clone(), options }
-        }
+        [only] if !weighted => QuestionKind::SingleChoice { correct: options[*only].id.clone(), options },
         _ => {
-            let all_or_nothing = items
-                .iter()
-                .filter(|i| !is_right(i))
-                .all(|i| i.weight.is_some_and(|w| w <= -100.0));
+            let all_or_nothing =
+                items.iter().filter(|i| !is_right(i)).all(|i| i.weight.is_some_and(|w| w <= -100.0));
             QuestionKind::MultipleChoice {
                 correct: right.iter().map(|&i| options[i].id.clone()).collect(),
                 partial_credit: weighted && !all_or_nothing,

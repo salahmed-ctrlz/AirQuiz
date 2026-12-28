@@ -11,8 +11,18 @@ pub(super) fn write(report: &SessionReport, offset: i32) -> Vec<u8> {
     let mut header = vec!["Name".to_string()];
     header.extend(fields.iter().map(|f| guard(&f.label)));
     header.extend(
-        ["Status", "Points", "Max points", "Percent", "Passed", "Answered", "Focus losses", "Joined", "Submitted"]
-            .map(String::from),
+        [
+            "Status",
+            "Points",
+            "Max points",
+            "Percent",
+            "Passed",
+            "Answered",
+            "Focus losses",
+            "Joined",
+            "Submitted",
+        ]
+        .map(String::from),
     );
     header.extend(report.questions.iter().zip(1..).map(|(q, number)| {
         let prompt: String = q.question.prompt.chars().take(HEADER_PROMPT_CHARS).collect();
@@ -36,16 +46,10 @@ pub(super) fn write(report: &SessionReport, offset: i32) -> Vec<u8> {
             time::format(p.joined_at, offset),
             p.submitted_at.map(|at| time::format(at, offset)).unwrap_or_default(),
         ]);
-        line.extend(report.questions.iter().map(|q| {
-            let id = q.question.id.as_str();
-            if !row.cells.iter().any(|c| c.question_id == id) {
-                return String::new();
-            }
-            match responses.get(&(p.id.as_str(), id)).map(|r| r.grade) {
-                Some(grade) if grade.verdict == crate::model::Verdict::Pending => "pending".to_string(),
-                Some(grade) => rounded(grade.points),
-                None => "0".to_string(),
-            }
+        line.extend(report.questions.iter().map(|q| match sheet::mark(row, &q.question, &responses) {
+            sheet::Mark::Empty => String::new(),
+            sheet::Mark::Pending => "pending".to_string(),
+            sheet::Mark::Points(points) => rounded(points),
         }));
         lines.push(line);
     }

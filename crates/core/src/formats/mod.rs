@@ -12,7 +12,6 @@ pub(crate) mod fold;
 mod gift;
 pub(crate) mod html;
 mod json;
-mod media;
 mod moodle;
 mod sink;
 mod table;

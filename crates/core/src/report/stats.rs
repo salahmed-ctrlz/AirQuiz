@@ -11,7 +11,7 @@ const MIN_FOR_DISCRIMINATION: usize = 10;
 const GROUP_SHARE: f64 = 0.27;
 
 pub(super) fn percent(points: f64, max_points: f64) -> Option<f64> {
-    (max_points > 0.0).then(|| points / max_points * 100.0)
+    (max_points > 0.0).then_some(points / max_points * 100.0)
 }
 
 /// Tolerates rounding, so 49.9999999 meets a pass mark of 50.

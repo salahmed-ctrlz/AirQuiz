@@ -4,8 +4,8 @@
 use csv::ReaderBuilder;
 
 use super::Layout;
-use crate::formats::sink::{MAX_QUESTIONS, Sink};
 use crate::formats::FormatError;
+use crate::formats::sink::{MAX_QUESTIONS, Sink};
 use crate::model::Quiz;
 
 fn reader(text: &str, delimiter: u8) -> csv::Reader<&[u8]> {
@@ -23,8 +23,9 @@ fn body(text: &str) -> &str {
 }
 
 fn delimiter(text: &str) -> Option<u8> {
-    [b',', b';', b'\t']
-        .into_iter()
+    b",;\t"
+        .iter()
+        .copied()
         .filter_map(|d| {
             let header = reader(text, d).records().next()?.ok()?;
             let layout = Layout::from_header(&header.iter().collect::<Vec<_>>())?;
@@ -41,7 +42,7 @@ pub(in crate::formats) fn has_header(text: &str) -> bool {
 pub(in crate::formats) fn read(text: &str, title: &str, sink: &mut Sink) -> Result<Quiz, FormatError> {
     let text = body(text);
     let records = reader(text, delimiter(text).unwrap_or(b',')).into_records();
-    // One more than the cap, plus the header, so the cut is reported.
+    // Bounded, but read past the question cap so that the cut is reported.
     let rows = records.take(MAX_QUESTIONS * 2).map_while(Result::ok);
     super::build(rows.map(|r| r.iter().map(String::from).collect()), title, sink)
 }

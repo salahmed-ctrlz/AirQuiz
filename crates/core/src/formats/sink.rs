@@ -3,7 +3,7 @@
 
 use std::collections::HashSet;
 
-use super::media;
+use crate::image;
 use crate::model::*;
 use crate::protocol::ImportWarning;
 
@@ -28,12 +28,11 @@ impl Sink {
     }
 
     /// Keeps an imported image and returns the reference to put in the quiz.
-    /// Width and height are left at 0 for the caller to fill.
     pub fn add_image(&mut self, at: u32, bytes: Vec<u8>, alt: &str) -> Option<ImageRef> {
-        if media::extension(&bytes).is_none() {
-            self.warn(at, "image left out: not a PNG, JPEG, GIF or WebP picture");
+        let Some(probe) = image::probe(&bytes) else {
+            self.warn(at, "image left out: not a usable PNG, JPEG, GIF or WebP picture");
             return None;
-        }
+        };
         if bytes.len() > MAX_IMAGE_BYTES || self.media_bytes + bytes.len() > MAX_MEDIA_BYTES {
             self.warn(at, "image left out: too large");
             return None;
@@ -41,7 +40,7 @@ impl Sink {
         self.media_bytes += bytes.len();
         let id = format!("media-{}", self.media.len() + 1);
         self.media.push((id.clone(), bytes));
-        Some(ImageRef { id, alt: alt.to_string(), width: 0, height: 0 })
+        Some(ImageRef { id, alt: alt.to_string(), width: probe.width, height: probe.height })
     }
 
     /// Adds the question if it can be answered and marked, otherwise says why not.
@@ -82,12 +81,15 @@ fn problem(q: &Question) -> Option<&'static str> {
     };
     let known = |options: &[Choice], id: &str| options.iter().any(|o| o.id == id);
     match &q.kind {
-        SingleChoice { options, correct } => few_or_blank(options)
-            .or_else(|| (!known(options, correct)).then_some("it has no correct answer")),
+        SingleChoice { options, correct } => {
+            few_or_blank(options).or_else(|| (!known(options, correct)).then_some("it has no correct answer"))
+        }
         MultipleChoice { options, correct, .. } => few_or_blank(options).or_else(|| {
             let distinct: HashSet<_> = correct.iter().collect();
-            (correct.is_empty() || distinct.len() != correct.len() || !correct.iter().all(|c| known(options, c)))
-                .then_some("it has no correct answer")
+            (correct.is_empty()
+                || distinct.len() != correct.len()
+                || !correct.iter().all(|c| known(options, c)))
+            .then_some("it has no correct answer")
         }),
         Poll { options, .. } => few_or_blank(options),
         Ordering { items, .. } => few_or_blank(items),

@@ -22,10 +22,11 @@ pub fn build(
     rows: Vec<SheetRow>,
     responses: Vec<Response>,
 ) -> SessionReport {
-    let class = stats::Class::new(&rows, &responses);
-    let summary = class.summary(session.settings.pass_percent);
-    let questions = questions.iter().map(|q| class.question(q)).collect();
-    drop(class);
+    let (summary, questions) = {
+        let class = stats::Class::new(&rows, &responses);
+        let questions = questions.iter().map(|q| class.question(q)).collect();
+        (class.summary(session.settings.pass_percent), questions)
+    };
     SessionReport { session, organisation, summary, questions, rows, responses }
 }
 

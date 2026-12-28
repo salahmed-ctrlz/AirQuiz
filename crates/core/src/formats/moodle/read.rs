@@ -19,8 +19,7 @@ fn rich(node: Option<&Element>, at: u32, sink: &mut Sink) -> Rich {
     let Some(node) = node else { return Rich { text: String::new(), image: None } };
     let raw = node.value("text");
     let plain_format = matches!(node.attribute("format"), Some("plain_text" | "markdown"));
-    let (text, mut pictures) =
-        if plain_format { (raw.to_string(), Vec::new()) } else { html::to_text(raw) };
+    let (text, mut pictures) = if plain_format { (raw.to_string(), Vec::new()) } else { html::to_text(raw) };
 
     let files: Vec<&Element> = node.all("file").collect();
     // A file nothing refers to is still a picture the author attached.
@@ -112,23 +111,13 @@ fn choice_kind(question: &Element, answers: &[Answer]) -> QuestionKind {
         let correct = best.map(|(_, o)| o.id.clone()).unwrap_or_default();
         return QuestionKind::SingleChoice { options, correct };
     }
-    let correct = answers
-        .iter()
-        .zip(&options)
-        .filter(|(a, _)| a.fraction > 0.0)
-        .map(|(_, o)| o.id.clone())
-        .collect();
-    let all_or_nothing =
-        answers.iter().filter(|a| a.fraction <= 0.0).all(|a| a.fraction <= -100.0);
+    let correct =
+        answers.iter().zip(&options).filter(|(a, _)| a.fraction > 0.0).map(|(_, o)| o.id.clone()).collect();
+    let all_or_nothing = answers.iter().filter(|a| a.fraction <= 0.0).all(|a| a.fraction <= -100.0);
     QuestionKind::MultipleChoice { options, correct, partial_credit: !all_or_nothing }
 }
 
-fn kind(
-    question: &Element,
-    moodle_type: &str,
-    at: u32,
-    sink: &mut Sink,
-) -> Result<QuestionKind, String> {
+fn kind(question: &Element, moodle_type: &str, at: u32, sink: &mut Sink) -> Result<QuestionKind, String> {
     Ok(match moodle_type {
         "multichoice" => choice_kind(question, &answers(question, at, sink)),
         "truefalse" => {
@@ -158,10 +147,8 @@ fn kind(
                 .find(|a| a.fraction >= 100.0)
                 .ok_or("there is no full-credit number")?;
             let value = right.content.text.trim().parse().map_err(|_| "the number is not understood")?;
-            let unit = question
-                .child("units")
-                .and_then(|u| u.child("unit"))
-                .map_or("", |u| u.value("unit_name"));
+            let unit =
+                question.child("units").and_then(|u| u.child("unit")).map_or("", |u| u.value("unit_name"));
             QuestionKind::Numeric { value, tolerance: right.tolerance, unit: unit.to_string() }
         }
         "matching" => {

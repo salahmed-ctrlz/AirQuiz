@@ -22,9 +22,8 @@ fn escape(text: &str) -> String {
 
 /// An option starting with `%` would be read as a weight, so give it one.
 fn answer(marker: char, weight: Option<String>, text: &str) -> String {
-    let weight = weight.or_else(|| {
-        text.starts_with('%').then(|| if marker == '=' { "100" } else { "0" }.to_string())
-    });
+    let weight =
+        weight.or_else(|| text.starts_with('%').then(|| if marker == '=' { "100" } else { "0" }.to_string()));
     let weight = weight.map(|w| format!("%{w}%")).unwrap_or_default();
     format!("\t{marker}{weight}{}\n", escape(text))
 }
@@ -34,9 +33,8 @@ fn body(kind: &QuestionKind) -> Result<(String, bool), &'static str> {
     use QuestionKind::*;
     Ok(match kind {
         SingleChoice { options, correct } => {
-            let lines = options.iter().map(|o| {
-                answer(if &o.id == correct { '=' } else { '~' }, None, &o.text)
-            });
+            let lines =
+                options.iter().map(|o| answer(if &o.id == correct { '=' } else { '~' }, None, &o.text));
             (format!("\n{}", lines.collect::<String>()), false)
         }
         MultipleChoice { options, correct, partial_credit } => {

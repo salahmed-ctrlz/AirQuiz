@@ -1,8 +1,9 @@
 //! One spreadsheet row to one question.
 
 use super::Row;
-use crate::formats::fold::{fold, squash};
+use crate::formats::fold::{fold, is_any};
 use crate::formats::sink::{self, Sink};
+use crate::grading::normalise_answer;
 use crate::model::*;
 
 #[derive(Clone, Copy)]
@@ -18,31 +19,35 @@ enum Kind {
     Poll,
 }
 
+const KINDS: [(Kind, &[&str]); 9] = [
+    (Kind::Single, &["single", "single choice", "choice", "mcq", "qcm", "qcu", "unique", "اختيار"]),
+    (Kind::Multiple, &["multiple", "multiple choice", "multi", "multiple answers", "متعدد"]),
+    (
+        Kind::TrueFalse,
+        &["truefalse", "true false", "tf", "boolean", "vrai faux", "verdadero falso", "صح خطأ"],
+    ),
+    (Kind::Short, &["short", "short answer", "text", "réponse courte", "respuesta corta"]),
+    (Kind::Numeric, &["numeric", "number", "numerical", "numérique", "numérico", "رقمي"]),
+    (Kind::Ordering, &["ordering", "order", "sequence", "ordre", "ترتيب"]),
+    (Kind::Matching, &["matching", "match", "pairs", "appariement", "توصيل"]),
+    (Kind::Open, &["open", "open text", "essay", "long", "rédaction", "مقالي"]),
+    (Kind::Poll, &["poll", "survey", "sondage", "encuesta", "استطلاع"]),
+];
+
 fn kind_named(name: &str) -> Option<Kind> {
-    Some(match fold(&name.replace(['_', '-', '/'], " ")).as_str() {
-        "single" | "single choice" | "choice" | "mcq" | "qcm" | "qcu" | "unique" | "اختيار" => Kind::Single,
-        "multiple" | "multiple choice" | "multi" | "multiple answers" | "متعدد" => Kind::Multiple,
-        "truefalse" | "true false" | "tf" | "boolean" | "vrai faux" | "verdadero falso" | "صح خطا" => {
-            Kind::TrueFalse
-        }
-        "short" | "short answer" | "text" | "reponse courte" | "respuesta corta" => Kind::Short,
-        "numeric" | "number" | "numerical" | "numerique" | "numerico" | "رقمي" => Kind::Numeric,
-        "ordering" | "order" | "sequence" | "ordre" | "ترتيب" => Kind::Ordering,
-        "matching" | "match" | "pairs" | "appariement" | "توصيل" => Kind::Matching,
-        "open" | "open text" | "essay" | "long" | "redaction" | "مقالي" => Kind::Open,
-        "poll" | "survey" | "sondage" | "encuesta" | "استطلاع" => Kind::Poll,
-        _ => return None,
-    })
+    let name = name.replace(['_', '-', '/'], " ");
+    KINDS.iter().find(|(_, names)| is_any(&name, names)).map(|&(kind, _)| kind)
 }
 
 fn truth(text: &str) -> Option<bool> {
-    match fold(text).as_str() {
-        "true" | "t" | "yes" | "vrai" | "v" | "oui" | "verdadero" | "si" | "صح" | "صحيح" | "نعم" => {
-            Some(true)
-        }
-        "false" | "f" | "no" | "faux" | "non" | "falso" | "خطا" | "خاطئ" | "لا" => Some(false),
-        _ => None,
-    }
+    const YES: &[&str] = &["true", "t", "yes", "vrai", "v", "oui", "verdadero", "sí", "صح", "صحيح", "نعم"];
+    const NO: &[&str] = &["false", "f", "no", "faux", "non", "falso", "خطأ", "خاطئ", "لا"];
+    if is_any(text, YES) { Some(true) } else { is_any(text, NO).then_some(false) }
+}
+
+/// Case and spacing do not matter when the cell repeats an option.
+fn same_text(a: &str, b: &str) -> bool {
+    normalise_answer(a, false, true) == normalise_answer(b, false, true)
 }
 
 /// Accepts a decimal comma, as French spreadsheets write it.
@@ -54,7 +59,7 @@ pub(super) fn number(text: &str) -> Option<f64> {
 
 /// Which options the `correct` cell names: the exact text, letters, or numbers.
 fn picks(correct: &str, options: &[String]) -> Option<Vec<usize>> {
-    let by_text = |wanted: &str| options.iter().position(|o| squash(o) == squash(wanted));
+    let by_text = |wanted: &str| options.iter().position(|o| same_text(o, wanted));
     if let Some(index) = by_text(correct) {
         return Some(vec![index]);
     }
@@ -155,10 +160,7 @@ fn kind(row: &Row, wanted: Kind) -> Result<QuestionKind, &'static str> {
                 guidance: row.correct.clone(),
             }
         }
-        Kind::Poll => QuestionKind::Poll {
-            options: choices(),
-            multiple: fold(&row.correct) == "multiple",
-        },
+        Kind::Poll => QuestionKind::Poll { options: choices(), multiple: fold(&row.correct) == "multiple" },
     })
 }
 
@@ -182,6 +184,7 @@ pub(super) fn question(row: Row, at: u32, sink: &mut Sink) -> Result<Question, &
         }
     }
     question.explanation = row.explanation;
-    question.tags = row.tags.split([';', ',', '،']).map(str::trim).filter(|t| !t.is_empty()).map(String::from).collect();
+    question.tags =
+        row.tags.split([';', ',', '،']).map(str::trim).filter(|t| !t.is_empty()).map(String::from).collect();
     Ok(question)
 }

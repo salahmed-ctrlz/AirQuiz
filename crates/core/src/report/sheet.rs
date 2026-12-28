@@ -3,19 +3,44 @@
 use std::collections::HashMap;
 
 use super::stats;
-use crate::formats::fold::squash;
+use crate::formats::fold::fold;
 use crate::model::*;
 use crate::protocol::*;
 
 /// Participants by name, the order a register is read in.
 pub(super) fn rows(report: &SessionReport) -> Vec<&SheetRow> {
     let mut rows: Vec<&SheetRow> = report.rows.iter().collect();
-    rows.sort_by_cached_key(|r| (squash(&r.participant.name), r.participant.id.clone()));
+    rows.sort_by_cached_key(|r| (fold(&r.participant.name), r.participant.id.clone()));
     rows
 }
 
 pub(super) fn responses(report: &SessionReport) -> HashMap<(&str, &str), &Response> {
     report.responses.iter().map(|r| ((r.participant_id.as_str(), r.question_id.as_str()), r)).collect()
+}
+
+/// What one participant's cell for one question shows.
+pub(super) enum Mark {
+    /// Not on their paper, or a poll.
+    Empty,
+    Pending,
+    Points(f64),
+}
+
+pub(super) fn mark(
+    row: &SheetRow,
+    question: &Question,
+    responses: &HashMap<(&str, &str), &Response>,
+) -> Mark {
+    let id = question.id.as_str();
+    let assigned = row.cells.iter().any(|c| c.question_id == id);
+    if !assigned || matches!(question.kind, QuestionKind::Poll { .. }) {
+        return Mark::Empty;
+    }
+    match responses.get(&(row.participant.id.as_str(), id)).map(|r| r.grade) {
+        Some(grade) if grade.verdict == Verdict::Pending => Mark::Pending,
+        Some(grade) => Mark::Points(grade.points),
+        None => Mark::Points(0.0),
+    }
 }
 
 pub(super) fn status(participant: &Participant) -> &'static str {
@@ -65,9 +90,7 @@ fn label<'a>(choices: impl IntoIterator<Item = &'a Choice>, id: &str) -> String 
         .into_iter()
         .zip(1..)
         .find(|(c, _)| c.id == id)
-        .map(|(c, position)| {
-            if c.text.is_empty() { format!("Option {position}") } else { c.text.clone() }
-        })
+        .map(|(c, position)| if c.text.is_empty() { format!("Option {position}") } else { c.text.clone() })
         .unwrap_or_default()
 }
 

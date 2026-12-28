@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use crate::formats::fold::{squash, unaccent};
+use crate::grading::normalise_answer;
 use crate::model::*;
 use crate::protocol::AnswerCount;
 
@@ -30,14 +30,7 @@ pub fn distribution(question: &Question, answers: &[&Answer]) -> Vec<AnswerCount
             })
             .collect(),
         ShortAnswer { accepted, case_sensitive, accent_sensitive } => {
-            let normalise = |text: &str| {
-                let text = if *accent_sensitive { text.to_string() } else { unaccent(text) };
-                if *case_sensitive {
-                    text.split_whitespace().collect::<Vec<_>>().join(" ")
-                } else {
-                    squash(&text)
-                }
-            };
+            let normalise = |text: &str| normalise_answer(text, *case_sensitive, *accent_sensitive);
             let accepted: Vec<String> = accepted.iter().map(|a| normalise(a)).collect();
             grouped(answers.iter().filter_map(|answer| {
                 let Answer::Text { value } = answer else { return None };
@@ -90,11 +83,8 @@ fn choices(options: &[Choice], answers: &[&Answer], correct: impl Fn(&String) ->
                 })
                 .count();
             // A picture-only option still needs a name in tables.
-            let label = if option.text.is_empty() {
-                format!("Option {position}")
-            } else {
-                option.text.clone()
-            };
+            let label =
+                if option.text.is_empty() { format!("Option {position}") } else { option.text.clone() };
             row(option.id.clone(), label, count as u32, correct(&option.id))
         })
         .collect()

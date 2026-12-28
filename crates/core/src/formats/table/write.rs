@@ -29,9 +29,7 @@ fn cells(kind: &QuestionKind) -> Option<Cells> {
     };
     let out = |kind, options, correct, lossy| Some(Cells { kind, options, correct, lossy });
     match kind {
-        SingleChoice { options, correct } => {
-            out("single", texts(options), letter(options, correct)?, false)
-        }
+        SingleChoice { options, correct } => out("single", texts(options), letter(options, correct)?, false),
         MultipleChoice { options, correct, partial_credit } => {
             let letters: Option<Vec<_>> = correct.iter().map(|id| letter(options, id)).collect();
             out("multiple", texts(options), letters?.join(";"), *partial_credit)
@@ -42,14 +40,11 @@ fn cells(kind: &QuestionKind) -> Option<Cells> {
             out("short", Vec::new(), accepted.join(";"), *case_sensitive || *accent_sensitive || split)
         }
         Numeric { value, tolerance, unit } => {
-            let correct =
-                if *tolerance == 0.0 { value.to_string() } else { format!("{value}±{tolerance}") };
+            let correct = if *tolerance == 0.0 { value.to_string() } else { format!("{value}±{tolerance}") };
             let unit = if unit.is_empty() { Vec::new() } else { vec![unit.clone()] };
             out("numeric", unit, correct, false)
         }
-        Ordering { items, partial_credit } => {
-            out("ordering", texts(items), String::new(), *partial_credit)
-        }
+        Ordering { items, partial_credit } => out("ordering", texts(items), String::new(), *partial_credit),
         Matching { pairs, partial_credit } => {
             let ambiguous = pairs.iter().any(|p| p.left.text.contains("->"));
             let options = pairs.iter().map(|p| format!("{} -> {}", p.left.text, p.right.text)).collect();
@@ -75,9 +70,7 @@ fn has_pictures(question: &Question) -> bool {
                 any(options)
             }
             Ordering { items, .. } => any(items),
-            Matching { pairs, .. } => {
-                pairs.iter().any(|p| p.left.image.is_some() || p.right.image.is_some())
-            }
+            Matching { pairs, .. } => pairs.iter().any(|p| p.left.image.is_some() || p.right.image.is_some()),
             _ => false,
         }
 }

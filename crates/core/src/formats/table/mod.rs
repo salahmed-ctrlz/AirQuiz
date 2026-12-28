@@ -6,9 +6,9 @@ mod row;
 pub(crate) mod write;
 pub(super) mod xlsx;
 
-use super::fold::fold;
-use super::sink::{self, Sink};
 use super::FormatError;
+use super::fold::{fold, is_any};
+use super::sink::{self, Sink};
 use crate::model::*;
 
 pub(super) const MAX_OPTIONS: usize = 10;
@@ -25,35 +25,82 @@ enum Column {
     Time,
 }
 
-/// English, French, Spanish and Arabic header names, compared without accents.
+/// English, French, Spanish and Arabic header names.
+const HEADERS: [(Column, &[&str]); 7] = [
+    (Column::Type, &["type", "question type", "tipo", "type de question", "النوع", "نوع", "نوع السؤال"]),
+    (
+        Column::Question,
+        &[
+            "question",
+            "questions",
+            "question text",
+            "prompt",
+            "text",
+            "intitulé",
+            "énoncé",
+            "pregunta",
+            "السؤال",
+            "سؤال",
+            "نص السؤال",
+        ],
+    ),
+    (
+        Column::Correct,
+        &[
+            "correct",
+            "answer",
+            "correct answer",
+            "correct answers",
+            "answers",
+            "réponse",
+            "bonne réponse",
+            "réponse correcte",
+            "respuesta",
+            "respuesta correcta",
+            "correcta",
+            "الإجابة",
+            "الإجابة الصحيحة",
+            "الجواب",
+            "الجواب الصحيح",
+        ],
+    ),
+    (
+        Column::Points,
+        &[
+            "points",
+            "point",
+            "score",
+            "marks",
+            "barème",
+            "note",
+            "puntos",
+            "النقاط",
+            "نقاط",
+            "الدرجة",
+            "العلامة",
+        ],
+    ),
+    (
+        Column::Explanation,
+        &["explanation", "feedback", "explication", "explicación", "الشرح", "شرح", "التفسير"],
+    ),
+    (Column::Tags, &["tags", "tag", "category", "catégorie", "mots clés", "etiquetas", "الوسوم", "وسوم"]),
+    (Column::Time, &["time", "time limit", "seconds", "durée", "temps", "tiempo", "الوقت", "الزمن"]),
+];
+
 fn column(header: &str) -> Option<Column> {
-    let name = fold(&header.replace(['_', '-', '*', ':'], " "));
-    let exact = match name.as_str() {
-        "type" | "question type" | "tipo" | "type de question" | "النوع" | "نوع" | "نوع السؤال" => {
-            Column::Type
-        }
-        "question" | "questions" | "question text" | "prompt" | "text" | "intitule" | "enonce"
-        | "pregunta" | "السؤال" | "سؤال" | "نص السؤال" => Column::Question,
-        "correct" | "answer" | "correct answer" | "correct answers" | "answers" | "reponse"
-        | "bonne reponse" | "reponse correcte" | "respuesta" | "respuesta correcta" | "correcta"
-        | "الاجابة" | "الاجابة الصحيحة" | "الجواب" | "الجواب الصحيح" => Column::Correct,
-        "points" | "point" | "score" | "marks" | "bareme" | "note" | "puntos" | "النقاط" | "نقاط"
-        | "الدرجة" | "العلامة" => Column::Points,
-        "explanation" | "feedback" | "explication" | "explicacion" | "الشرح" | "شرح" | "التفسير" => {
-            Column::Explanation
-        }
-        "tags" | "tag" | "category" | "categorie" | "mots cles" | "etiquetas" | "الوسوم" | "وسوم" => {
-            Column::Tags
-        }
-        "time" | "time limit" | "seconds" | "duree" | "temps" | "tiempo" | "الوقت" | "الزمن" => Column::Time,
-        _ => return option_column(&name),
-    };
-    Some(exact)
+    let name = header.replace(['_', '-', '*', ':'], " ");
+    let named = HEADERS.iter().find(|(_, names)| is_any(&name, names));
+    named.map(|&(column, _)| column).or_else(|| option_column(&fold(&name)))
 }
 
 fn option_column(name: &str) -> Option<Column> {
-    const WORDS: [&str; 6] = ["option", "choice", "choix", "opcion", "الخيار", "خيار"];
-    let number = WORDS.iter().find_map(|w| name.strip_prefix(w))?.trim();
+    const WORDS: [&str; 5] = ["option", "choice", "choix", "opción", "الخيار"];
+    let number = WORDS
+        .iter()
+        .map(|w| fold(w))
+        .chain(["خيار".to_string()])
+        .find_map(|w| name.strip_prefix(&w).map(str::trim))?;
     let number: usize = number.parse().ok()?;
     (1..=MAX_OPTIONS).contains(&number).then(|| Column::Option(number - 1))
 }
@@ -87,11 +134,7 @@ struct Row {
 }
 
 /// Turns rows (header first) into questions. `at` in warnings counts questions.
-fn build(
-    rows: impl Iterator<Item = Vec<String>>,
-    title: &str,
-    sink: &mut Sink,
-) -> Result<Quiz, FormatError> {
+fn build(rows: impl Iterator<Item = Vec<String>>, title: &str, sink: &mut Sink) -> Result<Quiz, FormatError> {
     let mut rows = rows.filter(|r| r.iter().any(|c| !c.trim().is_empty()));
     let header = rows.next().ok_or(FormatError::Empty)?;
     let layout = Layout::from_header(&header).ok_or_else(|| {

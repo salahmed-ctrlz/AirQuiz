@@ -3,7 +3,8 @@
 use std::collections::{BTreeMap, HashMap};
 
 use super::sink::{self, Sink};
-use super::{FormatError, archive, decode, json, media};
+use super::{FormatError, archive, decode, json};
+use crate::image;
 use crate::model::*;
 
 const MAX_JSON_BYTES: u64 = 10 * 1024 * 1024;
@@ -49,7 +50,7 @@ pub(super) fn write(
             if pictures.contains_key(&image.id) {
                 continue;
             }
-            match load_image(&image.id).filter(|b| media::extension(b).is_some()) {
+            match load_image(&image.id).filter(|b| image::probe(b).is_some()) {
                 Some(bytes) => {
                     pictures.insert(image.id.clone(), bytes);
                 }

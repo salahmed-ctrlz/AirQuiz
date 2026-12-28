@@ -49,9 +49,8 @@ pub(super) fn read(text: &str, title: &str, sink: &mut Sink) -> Result<Quiz, For
             number += 1;
             continue;
         }
-        let option = option_line(line).filter(|(letter, _)| {
-            !block.prompt.is_empty() && Some(*letter) == block.next_letter()
-        });
+        let option = option_line(line)
+            .filter(|(letter, _)| !block.prompt.is_empty() && Some(*letter) == block.next_letter());
         match option {
             Some((_, text)) => block.options.push(text.to_string()),
             None => {

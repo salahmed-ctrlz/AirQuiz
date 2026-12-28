@@ -1,8 +1,6 @@
 //! Three plain sheets: Results, Questions and Answers.
 
-use rust_xlsxwriter::{
-    DocProperties, ExcelDateTime, Format, FormatBorder, Workbook, Worksheet, XlsxError,
-};
+use rust_xlsxwriter::{DocProperties, ExcelDateTime, Format, FormatBorder, Workbook, Worksheet, XlsxError};
 
 use super::{sheet, stats, time};
 use crate::formats::table_guard;
@@ -135,16 +133,10 @@ fn results(report: &SessionReport) -> Table {
                 Date(p.joined_at),
                 p.submitted_at.map_or(Empty, Date),
             ]);
-            cells.extend(report.questions.iter().map(|q| {
-                let id = q.question.id.as_str();
-                if !row.cells.iter().any(|c| c.question_id == id) {
-                    return Empty;
-                }
-                match responses.get(&(p.id.as_str(), id)).map(|r| r.grade) {
-                    Some(grade) if grade.verdict == Verdict::Pending => Text("pending".into()),
-                    Some(grade) => Number(grade.points),
-                    None => Number(0.0),
-                }
+            cells.extend(report.questions.iter().map(|q| match sheet::mark(row, &q.question, &responses) {
+                sheet::Mark::Empty => Empty,
+                sheet::Mark::Pending => Text("pending".into()),
+                sheet::Mark::Points(points) => Number(points),
             }));
             cells
         })
