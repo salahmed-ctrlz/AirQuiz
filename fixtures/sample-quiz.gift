@@ -1,0 +1,38 @@
+// GIFT sample
+$CATEGORY: $course$/top/Geography
+
+::Capital::What is the capital of Algeria? {
+  =Algiers #Yes.
+  ~Oran #No.
+  ~Constantine
+  ~Annaba
+  ####Algiers is the capital.
+}
+
+::Primes::Which of these are prime? {
+  ~%50%2
+  ~%-100%4
+  ~%50%7
+  ~%-100%9
+}
+
+The Nile flows through Egypt. {TRUE}
+
+Which gas do plants absorb? {=carbon dioxide =CO2}
+
+When was the French Revolution? {#1789:0}
+
+Pick a number between one and five. {#1..5}
+
+Match each country to its capital. {
+  =France -> Paris
+  =Spain -> Madrid
+}
+
+Describe the water cycle. {}
+
+In the equation x \= 2, what is x\: a \{set\} or a number? {=a number ~a \{set\}}
+
+Mahatma Gandhi's birthday is {~1 January =2 October ~3 May} each year.
+
+[html]<p>Which tag starts a <b>paragraph</b>?</p> {=p ~div}
