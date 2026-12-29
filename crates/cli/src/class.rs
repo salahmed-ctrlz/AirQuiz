@@ -11,6 +11,8 @@ use rand::RngExt;
 use rand::seq::SliceRandom;
 use tokio::net::TcpStream;
 use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+use tokio_tungstenite::tungstenite::http::header::{HeaderValue, ORIGIN};
 use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
 
 const PATIENCE: Duration = Duration::from_secs(30);
@@ -32,8 +34,10 @@ impl Phone {
         let response = http.post(format!("{base}/api/join/{code}")).json(&request).send().await?;
         let joined: JoinResponse = crate::client::checked(response).await?.json().await?;
 
-        let url = format!("{}/ws/play", base.replacen("http", "ws", 1));
-        let (socket, _) = tokio_tungstenite::connect_async(url).await?;
+        // The server only accepts sockets that come from its own pages.
+        let mut request = format!("{}/ws/play", base.replacen("http", "ws", 1)).into_client_request()?;
+        request.headers_mut().insert(ORIGIN, HeaderValue::from_str(base)?);
+        let (socket, _) = tokio_tungstenite::connect_async(request).await?;
         let mut phone = Self { socket, seq: 0 };
         phone.send(&PlayClientMessage::Hello { token: joined.token }).await?;
         phone.wait_for(|message| matches!(message, PlayServerMessage::Welcome { .. }).then_some(())).await?;
