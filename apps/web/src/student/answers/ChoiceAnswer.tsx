@@ -1,8 +1,8 @@
 import type { Answer } from '@shared/api/types/Answer';
 import type { Choice } from '@shared/api/types/Choice';
+import { letterFor } from '@shared/lib/letters';
 import { Bubble } from '@shared/ui/Bubble';
 import { t } from '../i18n';
-import { letter } from './letters';
 import { OptionContent, OptionZoom } from './OptionContent';
 import type { AnswerProps } from './types';
 
@@ -56,7 +56,7 @@ export function ChoiceAnswer({ question, answer, disabled, onChange }: Props) {
                   onChange={(e) => choose(option.id, e.currentTarget.checked)}
                 />
                 <span class="option__face">
-                  <Bubble state={on ? 'filled' : 'empty'}>{letter(i)}</Bubble>
+                  <Bubble state={on ? 'filled' : 'empty'}>{letterFor(i, question.prompt)}</Bubble>
                   <OptionContent choice={option} />
                 </span>
               </label>

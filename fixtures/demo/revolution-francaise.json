@@ -1,0 +1,96 @@
+{
+  "airquiz": 2,
+  "quiz": {
+    "id": "",
+    "title": "La Révolution française",
+    "description": "Les grandes dates, de 1789 à 1799.",
+    "tags": [
+      "histoire",
+      "4e"
+    ],
+    "questions": [
+      {
+        "id": "g8faw7jd",
+        "prompt": "Quel événement a lieu le 14 juillet 1789 ?",
+        "points": 1,
+        "explanation": "",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "c6j9xygb",
+            "text": "La prise de la Bastille"
+          },
+          {
+            "id": "p7we39jy",
+            "text": "L'exécution de Louis XVI"
+          },
+          {
+            "id": "6b6fzxrv",
+            "text": "Le serment du Jeu de paume"
+          },
+          {
+            "id": "s2p8pg4a",
+            "text": "Le sacre de Napoléon"
+          }
+        ],
+        "correct": "c6j9xygb"
+      },
+      {
+        "id": "p434p7hu",
+        "prompt": "En quelle année Louis XVI est-il exécuté ?",
+        "points": 1,
+        "explanation": "",
+        "type": "numeric",
+        "value": 1793,
+        "tolerance": 0,
+        "unit": ""
+      },
+      {
+        "id": "b79gfywm",
+        "prompt": "La Déclaration des droits de l'homme et du citoyen est adoptée en août 1789.",
+        "points": 1,
+        "explanation": "",
+        "type": "true_false",
+        "correct": true
+      },
+      {
+        "id": "n5cc9urp",
+        "prompt": "Classez ces régimes du plus ancien au plus récent.",
+        "points": 2,
+        "explanation": "",
+        "type": "ordering",
+        "items": [
+          {
+            "id": "57u34s8t",
+            "text": "Monarchie absolue"
+          },
+          {
+            "id": "racbzwds",
+            "text": "Monarchie constitutionnelle"
+          },
+          {
+            "id": "u6jw3ebn",
+            "text": "Première République"
+          },
+          {
+            "id": "c37t7ak5",
+            "text": "Consulat"
+          }
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "g4kph3s6",
+        "prompt": "Comment appelle-t-on le livre où les Français écrivent leurs plaintes en 1789 ?",
+        "points": 1,
+        "explanation": "",
+        "type": "short_answer",
+        "accepted": [
+          "cahier de doléances",
+          "cahiers de doléances",
+          "le cahier de doléances"
+        ]
+      }
+    ]
+  }
+}

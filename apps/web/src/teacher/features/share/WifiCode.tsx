@@ -38,7 +38,10 @@ export function WifiCode({ network }: { network: string }) {
         </Field>
         {name && (
           <figure class="wifi-code">
-            <Qr data={wifiQrText(name, password)} label={t('share.wifiQrLabel', { network: name })} />
+            <Qr
+              data={wifiQrText(name, password)}
+              label={t('share.wifiQrLabel', { network: name })}
+            />
             <figcaption>{t('share.wifiStep', { network: name })}</figcaption>
           </figure>
         )}

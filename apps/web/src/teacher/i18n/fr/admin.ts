@@ -29,7 +29,8 @@ export default {
   'discrimination.good': 'Distingue bien les élèves forts des élèves faibles.',
   'discrimination.some': 'Distingue un peu les élèves forts des élèves faibles.',
   'discrimination.poor': 'Élèves forts et faibles ont réussi à peu près autant.',
-  'discrimination.negative': 'Les élèves forts ont moins bien réussi que les faibles. Vérifiez la bonne réponse et la formulation.',
+  'discrimination.negative':
+    'Les élèves forts ont moins bien réussi que les faibles. Vérifiez la bonne réponse et la formulation.',
   'analysis.answered': '{answered} réponses sur {assigned}',
   'analysis.answers': 'Réponses données',
   'analysis.correct': 'juste',
@@ -51,7 +52,8 @@ export default {
   'mark.half': 'La moitié',
   'mark.previous': 'Précédente',
   'mark.next': 'Passer',
-  'mark.keys': 'Touches : F tous les points, H la moitié, 0 à 9 points, C commentaire, flèches pour naviguer. Une touche enregistre et passe à la suivante.',
+  'mark.keys':
+    'Touches : F tous les points, H la moitié, 0 à 9 points, C commentaire, flèches pour naviguer. Une touche enregistre et passe à la suivante.',
   'mark.guidance': 'Vos notes de correction',
   'mark.saved': 'Noté {points} sur {max}',
   'mark.marked': 'Noté par vous',
@@ -69,22 +71,26 @@ export default {
   'settings.defaults': 'Réglages par défaut des nouvelles séances',
   'settings.saved': 'Réglages enregistrés',
   'settings.password': 'Mot de passe pour les autres appareils',
-  'settings.passwordLocal': 'Définissez-en un pour gérer AirQuiz depuis votre téléphone ou un autre ordinateur. Sur cet ordinateur il n’est jamais demandé. Le nom d’utilisateur est teacher.',
+  'settings.passwordLocal':
+    'Définissez-en un pour gérer AirQuiz depuis votre téléphone ou un autre ordinateur. Sur cet ordinateur il n’est jamais demandé. Le nom d’utilisateur est teacher.',
   'settings.passwordHosted': 'Changez le mot de passe avec lequel vous vous connectez.',
   'settings.currentPassword': 'Mot de passe actuel',
   'settings.setPassword': 'Définir le mot de passe',
   'settings.passwordSaved': 'Mot de passe changé',
   'settings.data': 'Vos données',
   'settings.backup': 'Télécharger une sauvegarde',
-  'settings.backupHint': 'Un seul fichier avec tous les quiz, séances, résultats et images. Gardez-le ailleurs que sur cet ordinateur.',
+  'settings.backupHint':
+    'Un seul fichier avec tous les quiz, séances, résultats et images. Gardez-le ailleurs que sur cet ordinateur.',
   'settings.restore': 'Restaurer une sauvegarde',
   'settings.restoreTitle': 'Tout remplacer par cette sauvegarde ?',
-  'settings.restoreBody': 'Tous les quiz, séances et résultats de cet ordinateur sont remplacés par le contenu de « {name} ». Tout ce qui a été fait depuis est perdu.',
+  'settings.restoreBody':
+    'Tous les quiz, séances et résultats de cet ordinateur sont remplacés par le contenu de « {name} ». Tout ce qui a été fait depuis est perdu.',
   'settings.restoreAction': 'Tout remplacer',
   'settings.restored': 'Sauvegarde restaurée',
   'settings.quit': 'Quitter AirQuiz',
   'settings.quitTitle': 'Quitter AirQuiz ?',
-  'settings.quitBody': 'Le partage s’arrête et les élèves sont déconnectés. Les réponses enregistrées et les quiz sont conservés.',
+  'settings.quitBody':
+    'Le partage s’arrête et les élèves sont déconnectés. Les réponses enregistrées et les quiz sont conservés.',
   'settings.quitAction': 'Quitter',
   'settings.hasQuit': 'AirQuiz est arrêté. Vous pouvez fermer cette fenêtre.',
   'settings.signOut': 'Se déconnecter',
@@ -102,13 +108,16 @@ export default {
   'users.resetPassword': 'Définir un nouveau mot de passe',
   'users.delete': 'Supprimer',
   'users.deleteTitle': 'Supprimer {name} ?',
-  'users.deleteBody': 'Son compte, ses quiz, séances et résultats sont supprimés. C’est irréversible.',
+  'users.deleteBody':
+    'Son compte, ses quiz, séances et résultats sont supprimés. C’est irréversible.',
   'about.title': 'À propos d’AirQuiz',
-  'about.what': 'Quiz et examens de classe en direct, sur votre ordinateur ou votre serveur. Les élèves rejoignent depuis le navigateur de leur téléphone.',
+  'about.what':
+    'Quiz et examens de classe en direct, sur votre ordinateur ou votre serveur. Les élèves rejoignent depuis le navigateur de leur téléphone.',
   'about.version': 'Version {version}',
   'about.author': 'Créé par Salah Eddine Medkour.',
   'about.licence': 'Libre et gratuit sous licence MIT.',
   'about.licenceTitle': 'Licence MIT',
-  'about.fonts': 'Polices : Atkinson Hyperlegible Next du Braille Institute et IBM Plex Sans Arabic, sous SIL Open Font License.',
+  'about.fonts':
+    'Polices : Atkinson Hyperlegible Next du Braille Institute et IBM Plex Sans Arabic, sous SIL Open Font License.',
   'analysis.other': 'Autres réponses',
 } as const;

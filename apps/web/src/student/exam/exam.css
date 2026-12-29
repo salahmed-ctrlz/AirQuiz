@@ -139,18 +139,16 @@
 .controls__buttons > .btn {
   flex: 1;
   min-height: 48px;
-}
-.controls__buttons > .btn {
   gap: 0;
 }
-.controls__buttons > .btn:not(.btn--primary) > .icon {
-  margin-inline-end: var(--s-2);
+.controls__buttons > .btn + .btn {
+  margin-inline-start: var(--s-2);
 }
 .controls__buttons > .btn--primary > .icon {
   margin-inline-start: var(--s-2);
 }
-.controls__buttons > .btn + .btn {
-  margin-inline-start: var(--s-2);
+.controls__buttons > .btn:not(.btn--primary) > .icon {
+  margin-inline-end: var(--s-2);
 }
 .controls .sheet--strip {
   margin-bottom: var(--s-1);

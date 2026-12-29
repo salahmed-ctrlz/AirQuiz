@@ -10,7 +10,9 @@ use crate::{Db, Error, MediaFiles, Pending, Result, schema};
 
 const READERS: usize = 4;
 const BUSY_TIMEOUT: Duration = Duration::from_secs(10);
-pub(crate) const DATABASE_FILE: &str = "airquiz.db";
+/// v1 kept its data in `airquiz.db`. A different name means v2 can never open or
+/// change it, even when both share a folder.
+pub(crate) const DATABASE_FILE: &str = "airquiz-v2.db";
 
 #[derive(Clone)]
 pub struct Store {

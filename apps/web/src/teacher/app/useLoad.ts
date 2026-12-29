@@ -10,7 +10,6 @@ export function useLoad<T>(load: () => Promise<T>, key: string) {
   const [result, setResult] = useState<Load<T>>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `load` is rebuilt every render.
   useEffect(() => {
     let current = true;
     setResult((previous) => (previous.state === 'ready' ? previous : { state: 'loading' }));

@@ -148,9 +148,7 @@ export function Users() {
                               {
                                 label: t(user.disabled ? 'users.enable' : 'users.disable'),
                                 run: () =>
-                                  run(() =>
-                                    api.updateUser(user.id, { disabled: !user.disabled }),
-                                  ),
+                                  run(() => api.updateUser(user.id, { disabled: !user.disabled })),
                               },
                               {
                                 label: t('users.delete'),

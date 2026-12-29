@@ -1,7 +1,7 @@
+import { ApiFailure } from '@shared/api/client';
 import type { ImportResult } from '@shared/api/types/ImportResult';
 import type { ImportWarning } from '@shared/api/types/ImportWarning';
 import type { Quiz } from '@shared/api/types/Quiz';
-import { ApiFailure } from '@shared/api/client';
 import { confirm } from '@shared/ui/Confirm';
 import { Dialog } from '@shared/ui/Dialog';
 import { toast } from '@shared/ui/Toast';
@@ -47,7 +47,6 @@ export function ImportDialog(props: {
     }
   };
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a dropped file is read once.
   useEffect(() => {
     if (props.file) read(props.file);
   }, []);

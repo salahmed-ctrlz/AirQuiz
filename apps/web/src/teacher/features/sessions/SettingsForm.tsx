@@ -116,10 +116,13 @@ export function SettingsForm({ value, onChange, issues, path, questionCount }: P
         </div>
       )}
 
-      <div>
-        {check('shuffle_questions', t('form.shuffleQuestions'))}
-        {check('shuffle_options', t('form.shuffleOptions'))}
-      </div>
+      {/* Live mode keeps the quiz order, so the letters match the projector. */}
+      {value.mode === 'exam' && (
+        <div>
+          {check('shuffle_questions', t('form.shuffleQuestions'))}
+          {check('shuffle_options', t('form.shuffleOptions'))}
+        </div>
+      )}
 
       <JoinFields
         fields={value.join_fields}

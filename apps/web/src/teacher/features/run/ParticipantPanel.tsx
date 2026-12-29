@@ -1,9 +1,9 @@
 import type { SessionDetail } from '@shared/api/types/SessionDetail';
 import type { SheetRow } from '@shared/api/types/SheetRow';
+import { formatDuration } from '@shared/lib/clock';
 import { confirm } from '@shared/ui/Confirm';
 import { Dialog } from '@shared/ui/Dialog';
 import { QuestionText } from '@shared/ui/QuestionText';
-import { formatDuration } from '@shared/lib/clock';
 import { useState } from 'preact/hooks';
 import { api } from '../../app/api';
 import { useLoad } from '../../app/useLoad';
@@ -27,9 +27,7 @@ function Answers({ detail, row, reveal }: Omit<Props, 'onClose'>) {
   );
   const byId = new Map(detail.questions.map((q) => [q.id, q]));
   const given = new Map(
-    load.data?.responses
-      .filter((r) => r.participant_id === row.id)
-      .map((r) => [r.question_id, r]),
+    load.data?.responses.filter((r) => r.participant_id === row.id).map((r) => [r.question_id, r]),
   );
   return (
     <ol class="person__answers">
@@ -74,7 +72,8 @@ export function ParticipantPanel({ detail, row, reveal, onClose }: Props) {
   const rename = async (event: Event) => {
     event.preventDefault();
     const next = (name ?? '').trim();
-    if (next && next !== row.name) await actOn(session.id, row.id, { action: 'rename', name: next });
+    if (next && next !== row.name)
+      await actOn(session.id, row.id, { action: 'rename', name: next });
     setName(null);
   };
   const remove = async () => {
@@ -166,7 +165,6 @@ export function ParticipantPanel({ detail, row, reveal, onClose }: Props) {
               aria-label={t('person.newName')}
               value={name}
               required
-              // biome-ignore lint/a11y/noAutofocus: the field appears because the teacher asked for it
               autoFocus
               onInput={(e) => setName(e.currentTarget.value)}
             />

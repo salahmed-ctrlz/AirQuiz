@@ -103,6 +103,14 @@
   max-height: 36vh;
   width: auto;
 }
+.p-question .bars .picture img {
+  max-height: 11vh;
+}
+.p-question__solution {
+  color: var(--right);
+  font-size: 1.3em;
+  font-weight: 700;
+}
 .p-question .bars .bubble {
   --size: 1.8em;
 }

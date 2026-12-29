@@ -95,9 +95,7 @@ function ServerForm({ initial }: { initial: AppSettings }) {
           <input
             type="checkbox"
             checked={settings.share_on_launch}
-            onChange={(e) =>
-              setSettings({ ...settings, share_on_launch: e.currentTarget.checked })
-            }
+            onChange={(e) => setSettings({ ...settings, share_on_launch: e.currentTarget.checked })}
           />
           {t('settings.shareOnLaunch')}
         </label>

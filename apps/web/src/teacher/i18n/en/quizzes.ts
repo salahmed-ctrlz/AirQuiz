@@ -17,9 +17,11 @@ export default {
   'quizzes.duplicated': 'Copied as “{title}”',
   'quizzes.noMatch': 'No quiz matches “{query}”.',
   'quizzes.empty.title': 'No quizzes yet',
-  'quizzes.empty.body': 'Write your first quiz, or import one from a file. AirQuiz reads its own files, JSON, CSV, GIFT, Aiken and Moodle XML.',
+  'quizzes.empty.body':
+    'Write your first quiz, or import one from a file. AirQuiz reads its own files, Excel, CSV, JSON, GIFT, Aiken and Moodle XML.',
   'quizzes.empty.sample': 'Add the sample quiz',
-  'quizzes.empty.sampleNote': 'Five short questions that show the kinds of question you can ask. Delete it whenever you like.',
+  'quizzes.empty.sampleNote':
+    'Five short questions that show the kinds of question you can ask. Delete it whenever you like.',
   'quizzes.drop': 'Drop the file to import it',
 
   'export.title': 'Export “{title}”',
@@ -29,12 +31,16 @@ export default {
   'export.gift': 'GIFT',
   'export.aiken': 'Aiken',
   'export.moodle': 'Moodle XML',
-  'export.note': 'Only AirQuiz and Moodle XML files keep pictures. JSON, CSV, GIFT and Aiken leave them out, and some formats cannot hold every kind of question.',
+  'export.note':
+    'Only AirQuiz and Moodle XML files keep pictures. JSON, CSV, GIFT and Aiken leave them out, and some formats cannot hold every kind of question.',
 
   'import.title': 'Import a quiz',
   'import.choose': 'Choose a file',
   'import.reading': 'Reading {name}',
-  'import.found': { one: '{count} quiz found in this file', other: '{count} quizzes found in this file' },
+  'import.found': {
+    one: '{count} quiz found in this file',
+    other: '{count} quizzes found in this file',
+  },
   'import.warnings': { one: '{count} thing to check', other: '{count} things to check' },
   'import.noWarnings': 'Nothing needed changing.',
   'import.at': 'Question or line {n}',

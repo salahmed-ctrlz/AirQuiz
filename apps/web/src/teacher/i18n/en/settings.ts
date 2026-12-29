@@ -12,22 +12,26 @@ export default {
   'settings.defaults': 'Defaults for new sessions',
   'settings.saved': 'Settings saved',
   'settings.password': 'Password for other devices',
-  'settings.passwordLocal': 'Set one to manage AirQuiz from your phone or another computer. On this computer you never need it. The username is teacher.',
+  'settings.passwordLocal':
+    'Set one to manage AirQuiz from your phone or another computer. On this computer you never need it. The username is teacher.',
   'settings.passwordHosted': 'Change the password you sign in with.',
   'settings.currentPassword': 'Current password',
   'settings.setPassword': 'Set password',
   'settings.passwordSaved': 'Password changed',
   'settings.data': 'Your data',
   'settings.backup': 'Download a backup',
-  'settings.backupHint': 'One file with every quiz, session, result and picture. Keep it somewhere other than this computer.',
+  'settings.backupHint':
+    'One file with every quiz, session, result and picture. Keep it somewhere other than this computer.',
   'settings.restore': 'Restore a backup',
   'settings.restoreTitle': 'Replace everything with this backup?',
-  'settings.restoreBody': 'Every quiz, session and result on this computer is replaced by the contents of “{name}”. Anything made since that backup is lost.',
+  'settings.restoreBody':
+    'Every quiz, session and result on this computer is replaced by the contents of “{name}”. Anything made since that backup is lost.',
   'settings.restoreAction': 'Replace everything',
   'settings.restored': 'Backup restored',
   'settings.quit': 'Quit AirQuiz',
   'settings.quitTitle': 'Quit AirQuiz?',
-  'settings.quitBody': 'Sharing stops and students are disconnected. Saved answers and quizzes are kept.',
+  'settings.quitBody':
+    'Sharing stops and students are disconnected. Saved answers and quizzes are kept.',
   'settings.quitAction': 'Quit',
   'settings.hasQuit': 'AirQuiz has stopped. You can close this window.',
   'settings.signOut': 'Sign out',
@@ -45,12 +49,15 @@ export default {
   'users.resetPassword': 'Set a new password',
   'users.delete': 'Delete',
   'users.deleteTitle': 'Delete {name}?',
-  'users.deleteBody': 'Their account, quizzes, sessions and results are deleted. It cannot be undone.',
+  'users.deleteBody':
+    'Their account, quizzes, sessions and results are deleted. It cannot be undone.',
   'about.title': 'About AirQuiz',
-  'about.what': 'Live classroom quizzes and exams that run on your own computer or server. Students join from the browser on their phones.',
+  'about.what':
+    'Live classroom quizzes and exams that run on your own computer or server. Students join from the browser on their phones.',
   'about.version': 'Version {version}',
   'about.author': 'Created by Salah Eddine Medkour.',
   'about.licence': 'Free and open source under the MIT licence.',
   'about.licenceTitle': 'MIT licence',
-  'about.fonts': 'Type: Atkinson Hyperlegible Next by the Braille Institute, and IBM Plex Sans Arabic, both under the SIL Open Font License.',
+  'about.fonts':
+    'Type: Atkinson Hyperlegible Next by the Braille Institute, and IBM Plex Sans Arabic, both under the SIL Open Font License.',
 } as const;

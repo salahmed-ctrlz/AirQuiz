@@ -238,6 +238,13 @@ select.input {
   font-weight: 700;
   text-decoration: none;
 }
+/* Names and titles keep their own reading direction but line up with the page. */
+html[dir="ltr"] :is(h1, p, a, span, strong, th, td)[dir="auto"] {
+  text-align: left;
+}
+html[dir="rtl"] :is(h1, p, a, span, strong, th, td)[dir="auto"] {
+  text-align: right;
+}
 .table-link:hover {
   color: var(--blue);
   text-decoration: underline;
@@ -269,6 +276,17 @@ select.input {
     text-align: start;
     color: var(--ink-2);
     font-size: var(--t-14);
+  }
+  .table--stack .table-link {
+    display: block;
+    padding-block: var(--s-2);
+  }
+  .table--stack td.actions .btn {
+    white-space: normal;
+  }
+  .topbar__mark {
+    min-width: 44px;
+    min-height: 44px;
   }
   .table--stack td[data-label]::before {
     content: attr(data-label) ": ";

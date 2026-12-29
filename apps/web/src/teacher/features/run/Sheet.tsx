@@ -65,7 +65,11 @@ interface Props {
   onOpen: (id: string) => void;
 }
 
-/** The class's answer sheet. Only the rows in view exist in the page. */
+/**
+ * The class's answer sheet. Only the rows in view exist in the page, which a real
+ * <table> cannot do, hence the ARIA table. Clicking the dots is a shortcut for the
+ * name button.
+ */
 export function Sheet({ rows, columns, reveal, scores, onOpen }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ top: 0, height: 600 });

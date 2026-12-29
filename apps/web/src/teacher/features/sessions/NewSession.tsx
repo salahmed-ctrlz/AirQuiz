@@ -14,11 +14,7 @@ import { t } from '../../i18n';
 import { SettingsForm } from './SettingsForm';
 import './sessions.css';
 
-function Form(props: {
-  quizzes: QuizSummary[];
-  defaults: SessionSettings;
-  quizId: string | null;
-}) {
+function Form(props: { quizzes: QuizSummary[]; defaults: SessionSettings; quizId: string | null }) {
   const [quizId, setQuizId] = useState(
     props.quizId ?? (props.quizzes.length === 1 ? (props.quizzes[0]?.id ?? '') : ''),
   );

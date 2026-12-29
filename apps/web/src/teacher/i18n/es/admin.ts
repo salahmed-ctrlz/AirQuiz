@@ -29,7 +29,8 @@ export default {
   'discrimination.good': 'Distingue bien a los alumnos fuertes de los flojos.',
   'discrimination.some': 'Distingue un poco a los alumnos fuertes de los flojos.',
   'discrimination.poor': 'Fuertes y flojos rindieron casi igual.',
-  'discrimination.negative': 'Los alumnos fuertes lo hicieron peor. Revise la respuesta correcta y la redacción.',
+  'discrimination.negative':
+    'Los alumnos fuertes lo hicieron peor. Revise la respuesta correcta y la redacción.',
   'analysis.answered': '{answered} de {assigned} respondidas',
   'analysis.answers': 'Respuestas dadas',
   'analysis.correct': 'correcta',
@@ -51,7 +52,8 @@ export default {
   'mark.half': 'La mitad',
   'mark.previous': 'Anterior',
   'mark.next': 'Saltar',
-  'mark.keys': 'Teclas: F todos los puntos, H la mitad, 0 a 9 puntos, C comentario, flechas para moverse. Una tecla guarda y pasa a la siguiente.',
+  'mark.keys':
+    'Teclas: F todos los puntos, H la mitad, 0 a 9 puntos, C comentario, flechas para moverse. Una tecla guarda y pasa a la siguiente.',
   'mark.guidance': 'Sus notas de corrección',
   'mark.saved': 'Calificada con {points} de {max}',
   'mark.marked': 'Calificada por usted',
@@ -69,22 +71,26 @@ export default {
   'settings.defaults': 'Valores por defecto de las sesiones nuevas',
   'settings.saved': 'Ajustes guardados',
   'settings.password': 'Contraseña para otros dispositivos',
-  'settings.passwordLocal': 'Defina una para gestionar AirQuiz desde su teléfono u otro ordenador. En este ordenador no hace falta. El usuario es teacher.',
+  'settings.passwordLocal':
+    'Defina una para gestionar AirQuiz desde su teléfono u otro ordenador. En este ordenador no hace falta. El usuario es teacher.',
   'settings.passwordHosted': 'Cambie la contraseña con la que entra.',
   'settings.currentPassword': 'Contraseña actual',
   'settings.setPassword': 'Definir contraseña',
   'settings.passwordSaved': 'Contraseña cambiada',
   'settings.data': 'Sus datos',
   'settings.backup': 'Descargar una copia de seguridad',
-  'settings.backupHint': 'Un archivo con todos los cuestionarios, sesiones, resultados e imágenes. Guárdelo fuera de este ordenador.',
+  'settings.backupHint':
+    'Un archivo con todos los cuestionarios, sesiones, resultados e imágenes. Guárdelo fuera de este ordenador.',
   'settings.restore': 'Restaurar una copia',
   'settings.restoreTitle': '¿Sustituir todo por esta copia?',
-  'settings.restoreBody': 'Todos los cuestionarios, sesiones y resultados de este ordenador se sustituyen por el contenido de «{name}». Se pierde lo hecho desde esa copia.',
+  'settings.restoreBody':
+    'Todos los cuestionarios, sesiones y resultados de este ordenador se sustituyen por el contenido de «{name}». Se pierde lo hecho desde esa copia.',
   'settings.restoreAction': 'Sustituir todo',
   'settings.restored': 'Copia restaurada',
   'settings.quit': 'Cerrar AirQuiz',
   'settings.quitTitle': '¿Cerrar AirQuiz?',
-  'settings.quitBody': 'Se deja de compartir y los alumnos se desconectan. Las respuestas guardadas y los cuestionarios se conservan.',
+  'settings.quitBody':
+    'Se deja de compartir y los alumnos se desconectan. Las respuestas guardadas y los cuestionarios se conservan.',
   'settings.quitAction': 'Cerrar',
   'settings.hasQuit': 'AirQuiz se ha detenido. Puede cerrar esta ventana.',
   'settings.signOut': 'Cerrar sesión',
@@ -102,13 +108,16 @@ export default {
   'users.resetPassword': 'Poner una contraseña nueva',
   'users.delete': 'Eliminar',
   'users.deleteTitle': '¿Eliminar a {name}?',
-  'users.deleteBody': 'Se eliminan su cuenta, cuestionarios, sesiones y resultados. No se puede deshacer.',
+  'users.deleteBody':
+    'Se eliminan su cuenta, cuestionarios, sesiones y resultados. No se puede deshacer.',
   'about.title': 'Acerca de AirQuiz',
-  'about.what': 'Cuestionarios y exámenes de clase en vivo que funcionan en su propio ordenador o servidor. Los alumnos entran desde el navegador del teléfono.',
+  'about.what':
+    'Cuestionarios y exámenes de clase en vivo que funcionan en su propio ordenador o servidor. Los alumnos entran desde el navegador del teléfono.',
   'about.version': 'Versión {version}',
   'about.author': 'Creado por Salah Eddine Medkour.',
   'about.licence': 'Libre y gratuito con licencia MIT.',
   'about.licenceTitle': 'Licencia MIT',
-  'about.fonts': 'Tipografías: Atkinson Hyperlegible Next, del Braille Institute, e IBM Plex Sans Arabic, ambas con SIL Open Font License.',
+  'about.fonts':
+    'Tipografías: Atkinson Hyperlegible Next, del Braille Institute, e IBM Plex Sans Arabic, ambas con SIL Open Font License.',
   'analysis.other': 'Otras respuestas',
 } as const;

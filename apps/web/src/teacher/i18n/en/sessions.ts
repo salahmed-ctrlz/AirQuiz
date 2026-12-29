@@ -12,7 +12,8 @@ export default {
   'sessions.report': 'Report',
   'sessions.delete': 'Delete',
   'sessions.deleteTitle': 'Delete this session?',
-  'sessions.deleteBody': 'This removes “{title}”, the answers of {count} people and their marks. It cannot be undone.',
+  'sessions.deleteBody':
+    'This removes “{title}”, the answers of {count} people and their marks. It cannot be undone.',
   'sessions.pending': { one: '{count} answer to mark', other: '{count} answers to mark' },
   'mode.exam': 'Exam',
   'mode.live': 'Live',
@@ -37,7 +38,8 @@ export default {
   'form.duration': 'Time limit in minutes',
   'form.durationHint': 'Leave empty for no limit.',
   'form.perPerson': 'Questions for each person',
-  'form.perPersonHint': 'Leave empty to give everyone all {count} questions. Fewer draws a different set for each.',
+  'form.perPersonHint':
+    'Leave empty to give everyone all {count} questions. Fewer draws a different set for each.',
   'form.perPersonHintPlain': 'Leave empty to give everyone every question.',
   'form.shuffleQuestions': 'Shuffle the order of questions',
   'form.shuffleOptions': 'Shuffle the order of options',
@@ -66,7 +68,8 @@ export default {
   'form.lateJoin': 'Let people join after the start',
   'form.allowBack': 'Let students go back to earlier questions',
   'form.trackFocus': 'Count how often students leave the quiz page',
-  'form.trackFocusHint': 'A hint, not proof. Phones also leave the page for calls and notifications.',
+  'form.trackFocusHint':
+    'A hint, not proof. Phones also leave the page for calls and notifications.',
   'form.liveSeconds': 'Seconds for each question',
   'form.speed': 'Faster correct answers score more on the leaderboard',
 } as const;

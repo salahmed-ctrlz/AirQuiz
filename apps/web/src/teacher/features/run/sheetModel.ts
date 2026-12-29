@@ -49,11 +49,7 @@ export function sortRows(rows: SheetRow[], key: SortKey, language: string): Shee
   return [...rows].sort((a, b) => compare[key](a, b) || byName(a, b));
 }
 
-const fold = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase();
+const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export function filterRows(rows: SheetRow[], query: string, filter: Filter): SheetRow[] {
   const needle = fold(query.trim());

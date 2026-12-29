@@ -30,15 +30,18 @@ export default {
   'nav.skip': 'Aller au contenu',
   'notFound.title': 'Il n’y a rien à cette adresse',
   'notFound.home': 'Aller à vos quiz',
-  'error.offline': 'AirQuiz ne répond pas. Vérifiez que le programme fonctionne encore, puis réessayez.',
+  'error.offline':
+    'AirQuiz ne répond pas. Vérifiez que le programme fonctionne encore, puis réessayez.',
   'error.bad_request': 'La demande n’a pas été comprise. Rechargez la page et réessayez.',
   'error.invalid': 'Certaines informations sont à corriger. Voyez les champs signalés.',
   'error.unauthorized': 'Vous avez été déconnecté. Connectez-vous de nouveau.',
   'error.forbidden': 'Votre compte ne permet pas de faire cela.',
-  'error.not_found': 'Cet élément n’existe plus. Il a peut-être été supprimé sur un autre appareil.',
+  'error.not_found':
+    'Cet élément n’existe plus. Il a peut-être été supprimé sur un autre appareil.',
   'error.conflict': 'Quelqu’un d’autre l’a modifié depuis que vous l’avez ouvert.',
   'error.too_large': 'Le fichier est trop volumineux.',
-  'error.unsupported_image': 'AirQuiz ne peut pas utiliser cette image. Essayez PNG, JPEG, WebP ou GIF.',
+  'error.unsupported_image':
+    'AirQuiz ne peut pas utiliser cette image. Essayez PNG, JPEG, WebP ou GIF.',
   'error.too_many_attempts': 'Trop de tentatives. Attendez une minute et réessayez.',
   'error.session_full': 'La séance est complète. Augmentez la limite dans ses réglages.',
   'error.session_locked': 'Ceci ne peut être modifié qu’avant le début de la séance.',
@@ -47,7 +50,8 @@ export default {
   'error.approval_needed': 'Cet appareil attend votre accord.',
   'error.approval_denied': 'L’appareil n’a pas été accepté.',
   'error.network_unavailable': 'Ce réseau n’est plus disponible. Choisissez-en un autre.',
-  'error.internal': 'Un problème est survenu dans AirQuiz. Réessayez, et redémarrez-le si cela se répète.',
+  'error.internal':
+    'Un problème est survenu dans AirQuiz. Réessayez, et redémarrez-le si cela se répète.',
   'issue.required': 'Remplissez ce champ.',
   'issue.too_long': 'C’est trop long.',
   'issue.too_few': 'Il n’y en a pas assez. Ajoutez-en.',
@@ -65,7 +69,8 @@ export default {
   'auth.setupToken': 'Code d’installation',
   'auth.setupTokenHint': 'Le serveur l’affiche dans son journal à son premier démarrage.',
   'auth.createAccount': 'Créer le compte',
-  'auth.localNote': 'Sur un autre appareil que celui qui exécute AirQuiz, connectez-vous avec le mot de passe défini dans Réglages. Le nom d’utilisateur est teacher.',
+  'auth.localNote':
+    'Sur un autre appareil que celui qui exécute AirQuiz, connectez-vous avec le mot de passe défini dans Réglages. Le nom d’utilisateur est teacher.',
   'auth.wrong': 'Le nom d’utilisateur ou le mot de passe est incorrect.',
 
   'share.off': 'Non partagé',
@@ -73,7 +78,8 @@ export default {
   'share.lost': 'Réseau perdu',
   'share.online': 'En ligne',
   'share.title': 'Partager avec la classe',
-  'share.intro': 'Choisissez le réseau de vos élèves. Tant que vous ne partagez pas, seul cet ordinateur peut utiliser AirQuiz.',
+  'share.intro':
+    'Choisissez le réseau de vos élèves. Tant que vous ne partagez pas, seul cet ordinateur peut utiliser AirQuiz.',
   'share.networks': 'Réseau',
   'share.kind.wifi': 'Wi-Fi',
   'share.kind.ethernet': 'Câble réseau',
@@ -84,36 +90,47 @@ export default {
   'share.recommended': 'recommandé',
   'share.other': 'Autres connexions',
   'share.why.vpn': 'Un VPN. Les téléphones de la salle ne peuvent pas l’atteindre.',
-  'share.why.virtual': 'Utilisé par des machines virtuelles ou des outils comme Docker. Les téléphones ne peuvent pas l’atteindre.',
+  'share.why.virtual':
+    'Utilisé par des machines virtuelles ou des outils comme Docker. Les téléphones ne peuvent pas l’atteindre.',
   'share.why.other': 'Les téléphones ne peuvent pas atteindre cette adresse.',
   'share.button': 'Partager sur {network}',
   'share.sharing': 'Partage en cours',
   'share.refresh': 'Chercher de nouveau les réseaux',
-  'share.none': 'Cet ordinateur n’est connecté à aucun réseau. Connectez-le au Wi-Fi, ou activez son point d’accès, puis réessayez.',
-  'share.lostBody': '{network} n’est plus connecté, vos élèves ne peuvent plus vous joindre. Reconnectez-le, ou partagez sur un autre réseau.',
+  'share.none':
+    'Cet ordinateur n’est connecté à aucun réseau. Connectez-le au Wi-Fi, ou activez son point d’accès, puis réessayez.',
+  'share.lostBody':
+    '{network} n’est plus connecté, vos élèves ne peuvent plus vous joindre. Reconnectez-le, ou partagez sur un autre réseau.',
   'share.address': 'Les élèves ouvrent cette adresse',
   'share.alsoAt': 'ou {url}',
   'share.copyAddress': 'Copier l’adresse',
   'share.qrLabel': 'Code QR qui ouvre {url}',
-  'share.seen': { one: '{count} appareil s’est connecté', other: '{count} appareils se sont connectés' },
+  'share.seen': {
+    one: '{count} appareil s’est connecté',
+    other: '{count} appareils se sont connectés',
+  },
   'share.seenNone': 'Aucun appareil ne s’est encore connecté',
   'share.help': 'Les téléphones ne se connectent pas ?',
   'share.help.sameTitle': 'Vérifiez le réseau du téléphone',
   'share.help.same': 'Le téléphone doit être sur {network}, données mobiles désactivées.',
   'share.help.firewallTitle': 'Autorisez AirQuiz dans le pare-feu',
-  'share.help.firewall': 'Si cet ordinateur a demandé si AirQuiz peut accepter des connexions, choisissez Autoriser. Sous Windows, cela se change dans Pare-feu, Autoriser une application.',
+  'share.help.firewall':
+    'Si cet ordinateur a demandé si AirQuiz peut accepter des connexions, choisissez Autoriser. Sous Windows, cela se change dans Pare-feu, Autoriser une application.',
   'share.help.hotspotTitle': 'Utilisez le point d’accès de cet ordinateur',
-  'share.help.hotspot': 'Beaucoup de réseaux scolaires ou invités empêchent les appareils de se voir. Activez le point d’accès de cet ordinateur, connectez-y les téléphones, puis partagez dessus.',
+  'share.help.hotspot':
+    'Beaucoup de réseaux scolaires ou invités empêchent les appareils de se voir. Activez le point d’accès de cet ordinateur, connectez-y les téléphones, puis partagez dessus.',
   'share.wifi': 'Ajouter un code QR pour rejoindre le Wi-Fi',
   'share.wifiName': 'Nom du Wi-Fi',
   'share.wifiPassword': 'Mot de passe du Wi-Fi',
-  'share.wifiPasswordHint': 'Sert seulement à dessiner le code sur cet écran. Il n’est ni envoyé ni enregistré. Laissez vide pour un réseau ouvert.',
+  'share.wifiPasswordHint':
+    'Sert seulement à dessiner le code sur cet écran. Il n’est ni envoyé ni enregistré. Laissez vide pour un réseau ouvert.',
   'share.wifiQrLabel': 'Code QR pour rejoindre {network}',
   'share.wifiStep': 'Scannez pour rejoindre {network}',
   'share.stop': 'Arrêter le partage',
   'share.stopTitle': 'Arrêter le partage ?',
-  'share.stopBody': 'Tous les téléphones connectés sur {network} perdent l’accès jusqu’au prochain partage. Les réponses enregistrées sont conservées.',
-  'share.hostedIntro': 'Cet AirQuiz fonctionne sur un serveur. Les élèves peuvent se connecter depuis tout endroit qui l’atteint.',
+  'share.stopBody':
+    'Tous les téléphones connectés sur {network} perdent l’accès jusqu’au prochain partage. Les réponses enregistrées sont conservées.',
+  'share.hostedIntro':
+    'Cet AirQuiz fonctionne sur un serveur. Les élèves peuvent se connecter depuis tout endroit qui l’atteint.',
   'share.unreachable': 'Impossible de lire les réseaux de cet ordinateur.',
 
   'quizzes.title': 'Quiz',
@@ -134,22 +151,29 @@ export default {
   'quizzes.duplicated': 'Copié sous « {title} »',
   'quizzes.noMatch': 'Aucun quiz ne correspond à « {query} ».',
   'quizzes.empty.title': 'Pas encore de quiz',
-  'quizzes.empty.body': 'Écrivez votre premier quiz, ou importez-en un depuis un fichier. AirQuiz lit ses propres fichiers, JSON, CSV, GIFT, Aiken et Moodle XML.',
+  'quizzes.empty.body':
+    'Écrivez votre premier quiz, ou importez-en un depuis un fichier. AirQuiz lit ses propres fichiers, Excel, CSV, JSON, GIFT, Aiken et Moodle XML.',
   'quizzes.empty.sample': 'Ajouter le quiz d’exemple',
-  'quizzes.empty.sampleNote': 'Cinq questions courtes qui montrent les types possibles. Supprimez-le quand vous voulez.',
+  'quizzes.empty.sampleNote':
+    'Cinq questions courtes qui montrent les types possibles. Supprimez-le quand vous voulez.',
   'quizzes.drop': 'Déposez le fichier pour l’importer',
   'export.title': 'Exporter « {title} »',
-  'export.airquiz': 'Fichier AirQuiz, avec les images. Le mieux pour passer un quiz sur un autre ordinateur.',
+  'export.airquiz':
+    'Fichier AirQuiz, avec les images. Le mieux pour passer un quiz sur un autre ordinateur.',
   'export.json': 'JSON',
   'export.csv': 'CSV, pour un tableur',
   'export.gift': 'GIFT',
   'export.aiken': 'Aiken',
   'export.moodle': 'Moodle XML',
-  'export.note': 'Seuls les fichiers AirQuiz et Moodle XML gardent les images. JSON, CSV, GIFT et Aiken les retirent, et certains formats ne gèrent pas tous les types de question.',
+  'export.note':
+    'Seuls les fichiers AirQuiz et Moodle XML gardent les images. JSON, CSV, GIFT et Aiken les retirent, et certains formats ne gèrent pas tous les types de question.',
   'import.title': 'Importer un quiz',
   'import.choose': 'Choisir un fichier',
   'import.reading': 'Lecture de {name}',
-  'import.found': { one: '{count} quiz trouvé dans ce fichier', other: '{count} quiz trouvés dans ce fichier' },
+  'import.found': {
+    one: '{count} quiz trouvé dans ce fichier',
+    other: '{count} quiz trouvés dans ce fichier',
+  },
   'import.warnings': { one: '{count} point à vérifier', other: '{count} points à vérifier' },
   'import.noWarnings': 'Rien n’a dû être modifié.',
   'import.at': 'Question ou ligne {n}',

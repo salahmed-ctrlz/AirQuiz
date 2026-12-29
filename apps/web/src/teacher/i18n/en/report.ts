@@ -29,7 +29,8 @@ export default {
   'discrimination.good': 'Separates strong and weak students well.',
   'discrimination.some': 'Separates strong and weak students a little.',
   'discrimination.poor': 'Strong and weak students did about the same.',
-  'discrimination.negative': 'Stronger students did worse than weaker ones. Check the correct answer and the wording.',
+  'discrimination.negative':
+    'Stronger students did worse than weaker ones. Check the correct answer and the wording.',
   'analysis.answered': '{answered} of {assigned} answered',
   'analysis.answers': 'Answers given',
   'analysis.correct': 'correct',
@@ -51,7 +52,8 @@ export default {
   'mark.half': 'Half',
   'mark.previous': 'Previous',
   'mark.next': 'Skip',
-  'mark.keys': 'Keys: F full, H half, 0 to 9 points, C comment, arrows to move. A key saves and goes to the next.',
+  'mark.keys':
+    'Keys: F full, H half, 0 to 9 points, C comment, arrows to move. A key saves and goes to the next.',
   'mark.guidance': 'Your marking notes',
   'mark.saved': 'Marked {points} of {max}',
   'mark.marked': 'Marked by you',

@@ -35,6 +35,16 @@
   column-gap: var(--s-3);
   margin-bottom: var(--s-3);
 }
+.bars__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s-2);
+}
+.bars__label .picture img {
+  width: auto;
+  max-height: 56px;
+}
 .bars__count {
   font-weight: 700;
 }

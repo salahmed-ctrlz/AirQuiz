@@ -61,6 +61,15 @@ fn live_mode_asks_everything_in_quiz_order() {
 }
 
 #[test]
+fn live_mode_gives_every_phone_the_same_letters_as_the_projector() {
+    let questions = every_kind();
+    let live = SessionSettings { mode: SessionMode::Live, shuffle_options: true, ..settings(None, true) };
+    for seed in 0..20 {
+        assert_eq!(plan(&questions, &live, &mut rng(seed)).items[0].order, ["o0", "o1", "o2"]);
+    }
+}
+
+#[test]
 fn options_stay_put_when_shuffling_is_off_but_ordering_and_matching_still_move() {
     let questions = every_kind();
     let fixed = SessionSettings { shuffle_options: false, ..settings(None, false) };

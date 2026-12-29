@@ -31,7 +31,12 @@ export function blankKind(kind: KindName): QuestionKind {
     case 'single_choice':
       return { type: kind, options: [newChoice(), newChoice()], correct: '' };
     case 'multiple_choice':
-      return { type: kind, options: [newChoice(), newChoice()], correct: [], partial_credit: false };
+      return {
+        type: kind,
+        options: [newChoice(), newChoice()],
+        correct: [],
+        partial_credit: false,
+      };
     case 'true_false':
       return { type: kind, correct: true };
     case 'short_answer':

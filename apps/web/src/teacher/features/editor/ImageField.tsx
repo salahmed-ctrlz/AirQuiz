@@ -21,10 +21,7 @@ export const firstImage = (list: FileList | null | undefined) =>
   [...(list ?? [])].find((file) => file.type.startsWith('image/'));
 
 /** The thumbnail and description of an attached picture. */
-export function ImageEntry(props: {
-  image: ImageRef;
-  onChange: (image: ImageRef | null) => void;
-}) {
+export function ImageEntry(props: { image: ImageRef; onChange: (image: ImageRef | null) => void }) {
   const { image, onChange } = props;
   return (
     <div class="picture-entry">
@@ -79,6 +76,7 @@ export function ImageField(props: {
   );
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: dropping a file is a shortcut for the button inside.
     <div
       class="picture-field"
       data-over={over ? 'true' : undefined}

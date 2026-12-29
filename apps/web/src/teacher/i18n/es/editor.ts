@@ -9,12 +9,16 @@ export default {
   'editor.save.saved': 'Guardado',
   'editor.save.pending': 'Sin guardar',
   'editor.save.saving': 'Guardando',
-  'editor.save.invalid': { one: 'Sin guardar: falta completar {count} campo', other: 'Sin guardar: faltan {count} campos' },
+  'editor.save.invalid': {
+    one: 'Sin guardar: falta completar {count} campo',
+    other: 'Sin guardar: faltan {count} campos',
+  },
   'editor.save.failed': 'No se guardó. Reintentando.',
   'editor.save.conflict': 'Cambiado en otro sitio',
   'editor.save.new': 'Se guarda cuando cada pregunta tiene enunciado y respuesta',
   'editor.show': 'Mostrar lo que falta',
-  'editor.conflictBody': 'Este cuestionario se guardó en otro sitio después de que lo abriera. Guardarlo ahora sustituiría esa versión.',
+  'editor.conflictBody':
+    'Este cuestionario se guardó en otro sitio después de que lo abriera. Guardarlo ahora sustituiría esa versión.',
   'editor.conflictKeep': 'Sustituirla por la mía',
   'editor.conflictReload': 'Cargar la otra versión',
   'editor.restored': 'Se recuperaron los cambios que quedaron sin guardar.',
@@ -33,7 +37,8 @@ export default {
   'editor.deleteQuestion': 'Eliminar pregunta',
   'editor.deleted': 'Pregunta {n} eliminada',
   'editor.noQuestions': 'Este cuestionario no tiene preguntas.',
-  'editor.shortcuts': 'Ctrl+Intro añade una pregunta. Alt+Arriba y Alt+Abajo la mueven. Ctrl+Z deshace.',
+  'editor.shortcuts':
+    'Ctrl+Intro añade una pregunta. Alt+Arriba y Alt+Abajo la mueven. Ctrl+Z deshace.',
   'editor.prompt': 'Pregunta',
   'editor.promptHint': 'Se admiten **negrita**, *cursiva* y `código`.',
   'editor.kind': 'Tipo de pregunta',
@@ -105,5 +110,6 @@ export default {
   'preview.previous': 'Anterior',
   'preview.next': 'Siguiente',
   'preview.retry': 'La imagen no cargó. Toque para reintentar.',
-  'editor.orderingNudge': 'Use al menos tres elementos. Con dos, el orden que ven los alumnos delata la respuesta.',
+  'editor.orderingNudge':
+    'Use al menos tres elementos. Con dos, el orden que ven los alumnos delata la respuesta.',
 } as const;

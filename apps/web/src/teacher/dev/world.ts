@@ -100,7 +100,8 @@ export class World {
     }));
     run.session.ends_at = Date.now() + 8 * 60_000 + 12_000;
     const late = run.rows[5];
-    if (late) this.rejoins.set('run', [{ participant_id: late.id, name: late.name, at: Date.now() }]);
+    if (late)
+      this.rejoins.set('run', [{ participant_id: late.id, name: late.name, at: Date.now() }]);
 
     const lobby = createSession('lobby', bio, defaultSettings(), 'Cells and organs, period 3');
     join(lobby, 17);
@@ -260,22 +261,20 @@ export class World {
 
   grade(mock: MockSession, request: GradeRequest) {
     const found = mock.responses.find(
-      (r) =>
-        r.participant_id === request.participant_id && r.question_id === request.question_id,
+      (r) => r.participant_id === request.participant_id && r.question_id === request.question_id,
     );
     const at = mock.rows.findIndex((r) => r.id === request.participant_id);
     const row = mock.rows[at];
     if (!found || !row) throw new Refusal(404, 'not_found');
     const max = found.grade.max_points;
-    const verdict = request.points >= max ? 'correct' : request.points > 0 ? 'partial' : 'incorrect';
+    const verdict =
+      request.points >= max ? 'correct' : request.points > 0 ? 'partial' : 'incorrect';
     const wasPending = found.grade.verdict === 'pending' ? 1 : 0;
     mock.rows[at] = {
       ...row,
       points: row.points - found.grade.points + request.points,
       pending: row.pending - wasPending,
-      cells: row.cells.map((c) =>
-        c.question_id === request.question_id ? { ...c, verdict } : c,
-      ),
+      cells: row.cells.map((c) => (c.question_id === request.question_id ? { ...c, verdict } : c)),
     };
     const next = {
       ...found,
@@ -290,7 +289,7 @@ export class World {
   /** A few people answer, as they would in half a second of a real exam. */
   tick() {
     const mock = this.watched ? this.sessions.get(this.watched) : null;
-    if (!mock || mock.session.status !== 'running' || mock.rows.length === 0) return;
+    if (mock?.session.status !== 'running' || mock.rows.length === 0) return;
     const changed = new Map<string, SheetRow>();
     const busy = Math.ceil(mock.rows.length / 40);
     for (let i = 0; i < busy; i++) {

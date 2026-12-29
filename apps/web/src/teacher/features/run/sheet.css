@@ -115,21 +115,21 @@
 .sheet__dots i {
   margin-inline: calc((var(--step) - var(--dot)) / 2);
 }
-[data-s="filled"] {
-  border-color: var(--blue) !important;
+:is(.sheet__dots i, .mini-dot)[data-s="filled"] {
+  border-color: var(--blue);
   background: var(--blue);
 }
-[data-s="correct"] {
-  border-color: var(--right) !important;
+:is(.sheet__dots i, .mini-dot)[data-s="correct"] {
+  border-color: var(--right);
   background: var(--right);
 }
 /* Shape carries the meaning too: half full, struck through, dashed. */
-[data-s="partial"] {
-  border-color: var(--right) !important;
+:is(.sheet__dots i, .mini-dot)[data-s="partial"] {
+  border-color: var(--right);
   background: linear-gradient(to top, var(--right) 50%, transparent 50%);
 }
-[data-s="incorrect"] {
-  border-color: var(--wrong) !important;
+:is(.sheet__dots i, .mini-dot)[data-s="incorrect"] {
+  border-color: var(--wrong);
 }
 .sheet__dots i[data-s="incorrect"]::after,
 .mini-dot[data-s="incorrect"]::after {
@@ -141,9 +141,9 @@
   background: var(--wrong);
   rotate: -45deg;
 }
-[data-s="pending"] {
-  border-style: dashed !important;
-  border-color: var(--warn) !important;
+:is(.sheet__dots i, .mini-dot)[data-s="pending"] {
+  border-style: dashed;
+  border-color: var(--warn);
 }
 
 @media (max-width: 40rem) {

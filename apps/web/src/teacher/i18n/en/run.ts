@@ -25,7 +25,11 @@ export default {
   'run.end': 'End for everyone',
   'run.endTitle': 'End the session?',
   'run.endBodyNone': 'Everyone has finished. Nobody will be able to change answers.',
-  'run.endBody': { one: '{count} person is still working. The answers they have given are kept, and they cannot change them after this.', other: '{count} people are still working. The answers they have given are kept, and they cannot change them after this.' },
+  'run.endBody': {
+    one: '{count} person is still working. The answers they have given are kept, and they cannot change them after this.',
+    other:
+      '{count} people are still working. The answers they have given are kept, and they cannot change them after this.',
+  },
   'run.reveal': 'Show right and wrong',
   'run.revealHint': 'Off by default, because this screen may be projected.',
   'run.sheet': 'Answer sheet of the class',
@@ -46,7 +50,10 @@ export default {
   'run.find': 'Find a name',
   'run.nobody': 'Nobody matches.',
   'run.offlineCount': { one: '{count} person is offline', other: '{count} people are offline' },
-  'run.awayCount': { one: '{count} person has left the quiz page', other: '{count} people have left the quiz page' },
+  'run.awayCount': {
+    one: '{count} person has left the quiz page',
+    other: '{count} people have left the quiz page',
+  },
   'run.rejoin': '{name} is trying to rejoin on another device.',
   'run.approve': 'Let them in',
   'run.deny': 'Refuse',
@@ -72,7 +79,8 @@ export default {
   'run.reopenMinutes': 'Minutes to add',
   'run.reset': 'Reset',
   'run.resetTitle': 'Reset this session?',
-  'run.resetBody': 'This removes {count} people and every answer and mark, and returns to the waiting room. It cannot be undone.',
+  'run.resetBody':
+    'This removes {count} people and every answer and mark, and returns to the waiting room. It cannot be undone.',
 
   'person.status.waiting': 'Waiting to start',
   'person.status.working': 'Working',
@@ -80,7 +88,10 @@ export default {
   'person.status.removed': 'Removed',
   'person.online': 'Connected',
   'person.offline': 'Offline',
-  'person.away': { one: 'Left the quiz page once, for {time}', other: 'Left the quiz page {count} times, {time} in total' },
+  'person.away': {
+    one: 'Left the quiz page once, for {time}',
+    other: 'Left the quiz page {count} times, {time} in total',
+  },
   'person.extra': '{count} extra minutes',
   'person.answers': 'Answers',
   'person.blank': 'Not answered',
@@ -90,7 +101,10 @@ export default {
   'person.reopen': 'Let them continue',
   'person.remove': 'Remove',
   'person.removeTitle': 'Remove {name}?',
-  'person.removeBody': { one: 'Their {count} answer is deleted and they are disconnected. It cannot be undone.', other: 'Their {count} answers are deleted and they are disconnected. It cannot be undone.' },
+  'person.removeBody': {
+    one: 'Their {count} answer is deleted and they are disconnected. It cannot be undone.',
+    other: 'Their {count} answers are deleted and they are disconnected. It cannot be undone.',
+  },
   'person.newName': 'Name',
   'verdict.correct': 'Correct',
   'verdict.partial': 'Partly correct',

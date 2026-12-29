@@ -1,25 +1,32 @@
 import type { Question } from '@shared/api/types/Question';
+import { letterFor } from '@shared/lib/letters';
 import { Bubble } from '@shared/ui/Bubble';
 import { Dialog } from '@shared/ui/Dialog';
 import { Picture } from '@shared/ui/Picture';
 import { QuestionText } from '@shared/ui/QuestionText';
 import { useState } from 'preact/hooks';
 import { t } from '../../i18n';
-import { letterFor } from './OptionRows';
 
 interface ChoiceListProps {
+  prompt: string;
   items: { id: string; text: string; image?: Question['image'] }[];
   picked: string[];
   choose: (id: string) => void;
 }
 
-function ChoiceList({ items, picked, choose }: ChoiceListProps) {
+function ChoiceList({ prompt, items, picked, choose }: ChoiceListProps) {
   return (
     <ul class="preview__options">
       {items.map((item, i) => (
         <li key={item.id}>
-          <button type="button" aria-pressed={picked.includes(item.id)} onClick={() => choose(item.id)}>
-            <Bubble state={picked.includes(item.id) ? 'filled' : 'empty'}>{letterFor(i)}</Bubble>
+          <button
+            type="button"
+            aria-pressed={picked.includes(item.id)}
+            onClick={() => choose(item.id)}
+          >
+            <Bubble state={picked.includes(item.id) ? 'filled' : 'empty'}>
+              {letterFor(i, prompt)}
+            </Bubble>
             <span>
               <QuestionText text={item.text} phrasing />
               {item.image && <Picture image={item.image} retryLabel={t('preview.retry')} />}
@@ -41,7 +48,7 @@ function Answers({ question }: { question: Question }) {
       several ? (now.includes(id) ? now.filter((p) => p !== id) : [...now, id]) : [id],
     );
   const list = (items: ChoiceListProps['items']) => (
-    <ChoiceList items={items} picked={picked} choose={choose} />
+    <ChoiceList prompt={question.prompt} items={items} picked={picked} choose={choose} />
   );
 
   if (question.type === 'true_false') {

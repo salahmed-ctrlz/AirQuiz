@@ -30,6 +30,7 @@ export function Dialog(props: Props) {
   }, []);
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes a native dialog.
     <dialog
       ref={ref}
       class={`dialog dialog--${variant}${wide ? ' dialog--wide' : ''}`}
