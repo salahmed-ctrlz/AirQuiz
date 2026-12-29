@@ -12,6 +12,8 @@ export default defineConfig({
   resolve: { alias: { '@shared': path('./src/shared') } },
   build: {
     target: 'es2020',
+    // Old school phones: keeps fallbacks and lowers newer CSS.
+    cssTarget: ['chrome80', 'safari14'],
     // Two separate apps: a phone never downloads the teacher's code.
     rollupOptions: { input: { student: path('./index.html'), teacher: path('./teacher.html') } },
   },
