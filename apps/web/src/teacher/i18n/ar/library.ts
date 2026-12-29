@@ -179,7 +179,7 @@ export default {
   'quizzes.noMatch': 'لا يوجد اختبار يطابق «{query}».',
   'quizzes.empty.title': 'لا توجد اختبارات بعد',
   'quizzes.empty.body':
-    'اكتب اختبارك الأول أو استورده من ملف. يقرأ AirQuiz ملفاته الخاصة وJSON وCSV وGIFT وAiken وMoodle XML.',
+    'اكتب اختبارك الأول أو استورده من ملف. يقرأ AirQuiz ملفاته الخاصة وExcel وCSV وJSON وGIFT وAiken وMoodle XML.',
   'quizzes.empty.sample': 'أضف الاختبار التجريبي',
   'quizzes.empty.sampleNote': 'خمسة أسئلة قصيرة تعرض أنواع الأسئلة. احذفه متى شئت.',
   'quizzes.drop': 'أفلت الملف لاستيراده',

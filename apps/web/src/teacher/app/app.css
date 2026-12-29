@@ -239,8 +239,11 @@ select.input {
   text-decoration: none;
 }
 /* Names and titles keep their own reading direction but line up with the page. */
-:is(h1, p, a, span, strong, th, td)[dir="auto"] {
-  text-align: match-parent;
+html[dir="ltr"] :is(h1, p, a, span, strong, th, td)[dir="auto"] {
+  text-align: left;
+}
+html[dir="rtl"] :is(h1, p, a, span, strong, th, td)[dir="auto"] {
+  text-align: right;
 }
 .table-link:hover {
   color: var(--blue);

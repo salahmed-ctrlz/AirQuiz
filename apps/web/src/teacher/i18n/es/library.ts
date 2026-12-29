@@ -149,7 +149,7 @@ export default {
   'quizzes.noMatch': 'Ningún cuestionario coincide con «{query}».',
   'quizzes.empty.title': 'Todavía no hay cuestionarios',
   'quizzes.empty.body':
-    'Escriba su primer cuestionario o impórtelo desde un archivo. AirQuiz lee sus propios archivos, JSON, CSV, GIFT, Aiken y Moodle XML.',
+    'Escriba su primer cuestionario o impórtelo desde un archivo. AirQuiz lee sus propios archivos, Excel, CSV, JSON, GIFT, Aiken y Moodle XML.',
   'quizzes.empty.sample': 'Añadir el cuestionario de ejemplo',
   'quizzes.empty.sampleNote':
     'Cinco preguntas cortas que muestran los tipos posibles. Elimínelo cuando quiera.',

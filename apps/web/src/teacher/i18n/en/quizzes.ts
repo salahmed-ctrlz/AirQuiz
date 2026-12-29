@@ -18,7 +18,7 @@ export default {
   'quizzes.noMatch': 'No quiz matches “{query}”.',
   'quizzes.empty.title': 'No quizzes yet',
   'quizzes.empty.body':
-    'Write your first quiz, or import one from a file. AirQuiz reads its own files, JSON, CSV, GIFT, Aiken and Moodle XML.',
+    'Write your first quiz, or import one from a file. AirQuiz reads its own files, Excel, CSV, JSON, GIFT, Aiken and Moodle XML.',
   'quizzes.empty.sample': 'Add the sample quiz',
   'quizzes.empty.sampleNote':
     'Five short questions that show the kinds of question you can ask. Delete it whenever you like.',

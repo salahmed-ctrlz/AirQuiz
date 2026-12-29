@@ -152,7 +152,7 @@ export default {
   'quizzes.noMatch': 'Aucun quiz ne correspond à « {query} ».',
   'quizzes.empty.title': 'Pas encore de quiz',
   'quizzes.empty.body':
-    'Écrivez votre premier quiz, ou importez-en un depuis un fichier. AirQuiz lit ses propres fichiers, JSON, CSV, GIFT, Aiken et Moodle XML.',
+    'Écrivez votre premier quiz, ou importez-en un depuis un fichier. AirQuiz lit ses propres fichiers, Excel, CSV, JSON, GIFT, Aiken et Moodle XML.',
   'quizzes.empty.sample': 'Ajouter le quiz d’exemple',
   'quizzes.empty.sampleNote':
     'Cinq questions courtes qui montrent les types possibles. Supprimez-le quand vous voulez.',
