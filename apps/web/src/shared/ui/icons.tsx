@@ -44,7 +44,10 @@ export const IconMore = (p: Props) => (
 );
 export const IconGrip = (p: Props) => (
   <Icon {...p}>
-    <path d="M7.5 5h.01M12.5 5h.01M7.5 10h.01M12.5 10h.01M7.5 15h.01M12.5 15h.01" stroke-width="2.4" />
+    <path
+      d="M7.5 5h.01M12.5 5h.01M7.5 10h.01M12.5 10h.01M7.5 15h.01M12.5 15h.01"
+      stroke-width="2.4"
+    />
   </Icon>
 );
 export const IconUp = (p: Props) => (

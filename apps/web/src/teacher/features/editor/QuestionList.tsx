@@ -79,7 +79,9 @@ export function QuestionList({ questions, selected, issues, actions }: Props) {
                   </span>
                   <span class="question-item__kind">
                     {t(`kind.${question.type}`)}
-                    {broken && <strong class="question-item__broken">{t('editor.incomplete')}</strong>}
+                    {broken && (
+                      <strong class="question-item__broken">{t('editor.incomplete')}</strong>
+                    )}
                   </span>
                 </span>
               </button>

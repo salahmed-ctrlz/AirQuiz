@@ -55,12 +55,7 @@ function useVisibleIssues(save: SaveState, questions: Quiz['questions'], selecte
   return { visible, known, showAll: () => setAll(true) };
 }
 
-function SaveStatus(props: {
-  save: SaveState;
-  isNew: boolean;
-  issues: Issue[];
-  show: () => void;
-}) {
+function SaveStatus(props: { save: SaveState; isNew: boolean; issues: Issue[]; show: () => void }) {
   const { save, issues } = props;
   if (save.kind === 'invalid') {
     return (

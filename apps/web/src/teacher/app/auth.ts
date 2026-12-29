@@ -1,6 +1,6 @@
+import { signal } from '@preact/signals';
 import type { AuthStatus } from '@shared/api/types/AuthStatus';
 import type { User } from '@shared/api/types/User';
-import { signal } from '@preact/signals';
 import { api } from './api';
 
 export const auth = signal<AuthStatus | null>(null);

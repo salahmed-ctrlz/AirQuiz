@@ -1,8 +1,8 @@
+import { signal } from '@preact/signals';
 import type { QuizSummary } from '@shared/api/types/QuizSummary';
 import { IconMore } from '@shared/ui/icons';
 import { Menu } from '@shared/ui/Menu';
 import { toast } from '@shared/ui/Toast';
-import { signal } from '@preact/signals';
 import { useEffect, useState } from 'preact/hooks';
 import { api } from '../../app/api';
 import { errorText } from '../../app/errors';

@@ -4,8 +4,8 @@ import { Mark } from '@shared/ui/Mark';
 import { Picture } from '@shared/ui/Picture';
 import { QuestionText } from '@shared/ui/QuestionText';
 import { useEffect, useState } from 'preact/hooks';
-import { Failed, Loading } from '../../app/Page';
 import { joinAddress, joinLink, network, shortAddress } from '../../app/network';
+import { Failed, Loading } from '../../app/Page';
 import { paths } from '../../app/routes';
 import { t } from '../../i18n';
 import { Bars, barsFor } from '../run/Bars';
@@ -34,11 +34,11 @@ function CodeScreen({ detail }: { detail: SessionDetail }) {
           <p class="p-code__step">{t('projector.notShared')}</p>
         )}
         <p class="p-code__number figures">{code}</p>
-        <p class="p-code__step">{joined ? t('run.joined', { count: joined }) : t('run.nobodyJoined')}</p>
+        <p class="p-code__step">
+          {joined ? t('run.joined', { count: joined }) : t('run.nobodyJoined')}
+        </p>
       </div>
-      {address && (
-        <Qr data={joinLink(address, code)} label={t('run.qrLabel')} class="p-code__qr" />
-      )}
+      {address && <Qr data={joinLink(address, code)} label={t('run.qrLabel')} class="p-code__qr" />}
     </div>
   );
 }
@@ -61,10 +61,7 @@ function ExamClock({ detail, store }: { detail: SessionDetail; store: SessionSto
 
 function LiveScreen({ store }: { store: SessionStore }) {
   const view = store.live?.view;
-  const remaining = useCountdown(
-    view?.phase === 'open' ? view.closes_at : null,
-    store.clock,
-  );
+  const remaining = useCountdown(view?.phase === 'open' ? view.closes_at : null, store.clock);
   if (!view) return <Loading />;
   if (view.phase === 'leaderboard') {
     return (

@@ -14,7 +14,11 @@ function Sections() {
       label: t('nav.sessions'),
       on: ['sessions', 'newSession', 'session', 'report'].includes(name),
     },
-    { href: paths.settings(), label: t('nav.settings'), on: name === 'settings' || name === 'about' },
+    {
+      href: paths.settings(),
+      label: t('nav.settings'),
+      on: name === 'settings' || name === 'about',
+    },
   ];
   return (
     <nav class="sections" aria-label={t('nav.label')}>

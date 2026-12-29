@@ -4,10 +4,10 @@ import { confirm } from '@shared/ui/Confirm';
 import { Menu } from '@shared/ui/Menu';
 import { t } from '../../i18n';
 import { act } from './actions';
+import { ProjectorLink } from './ProjectorLink';
 import { SheetPanel } from './SheetPanel';
 import { useExamRemaining } from './useRemaining';
 import type { SessionStore } from './useSession';
-import { ProjectorLink } from './ProjectorLink';
 
 export function peopleStillWorking(detail: SessionDetail): number {
   return detail.rows.filter((r) => r.status === 'working' || r.status === 'waiting').length;

@@ -18,7 +18,11 @@ function ChoiceList({ items, picked, choose }: ChoiceListProps) {
     <ul class="preview__options">
       {items.map((item, i) => (
         <li key={item.id}>
-          <button type="button" aria-pressed={picked.includes(item.id)} onClick={() => choose(item.id)}>
+          <button
+            type="button"
+            aria-pressed={picked.includes(item.id)}
+            onClick={() => choose(item.id)}
+          >
             <Bubble state={picked.includes(item.id) ? 'filled' : 'empty'}>{letterFor(i)}</Bubble>
             <span>
               <QuestionText text={item.text} phrasing />

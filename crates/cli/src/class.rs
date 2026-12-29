@@ -83,7 +83,9 @@ impl Phone {
         let refused = self
             .wait_for(|message| match message {
                 PlayServerMessage::Ack { seq: acked, .. } if acked == seq => Some(None),
-                PlayServerMessage::Reject { seq: rejected, reason, .. } if rejected == seq => Some(Some(reason)),
+                PlayServerMessage::Reject { seq: rejected, reason, .. } if rejected == seq => {
+                    Some(Some(reason))
+                }
                 _ => None,
             })
             .await?;
@@ -119,7 +121,9 @@ pub fn guess(question: &PaperQuestion) -> Answer {
         PaperKind::MultipleChoice { options } => {
             Answer::Choices { ids: shuffled(options).into_iter().take(2).collect() }
         }
-        PaperKind::Poll { options, .. } => Answer::Choices { ids: shuffled(options).into_iter().take(1).collect() },
+        PaperKind::Poll { options, .. } => {
+            Answer::Choices { ids: shuffled(options).into_iter().take(1).collect() }
+        }
         PaperKind::TrueFalse => Answer::Bool { value: rng.random_bool(0.5) },
         PaperKind::ShortAnswer => Answer::Text { value: "not sure".into() },
         PaperKind::Numeric { .. } => Answer::Number { value: f64::from(rng.random_range(1..100)) },
@@ -127,8 +131,8 @@ pub fn guess(question: &PaperQuestion) -> Answer {
         PaperKind::Matching { left, right } => {
             Answer::Pairs { pairs: ids(left).into_iter().zip(shuffled(right)).collect() }
         }
-        PaperKind::OpenText { .. } => Answer::Text {
-            value: "Because it has no nucleus, there is more room to carry oxygen.".into(),
-        },
+        PaperKind::OpenText { .. } => {
+            Answer::Text { value: "Because it has no nucleus, there is more room to carry oxygen.".into() }
+        }
     }
 }

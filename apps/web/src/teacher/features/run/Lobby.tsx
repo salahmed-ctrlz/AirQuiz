@@ -11,8 +11,8 @@ import { SettingsForm } from '../sessions/SettingsForm';
 import '../sessions/sessions.css';
 import { act, actOn, report } from './actions';
 import { JoinSign } from './JoinSign';
-import type { SessionStore } from './useSession';
 import { ProjectorLink } from './ProjectorLink';
+import type { SessionStore } from './useSession';
 
 function SettingsDialog(props: {
   detail: SessionDetail;
@@ -71,9 +71,9 @@ export function Lobby({ detail, store }: { detail: SessionDetail; store: Session
       <JoinSign session={session} />
       <div class="lobby__people">
         <div class="lobby__bar">
-          <h2 aria-live="polite">{people.length
-              ? t('run.joined', { count: people.length })
-              : t('run.nobodyJoined')}</h2>
+          <h2 aria-live="polite">
+            {people.length ? t('run.joined', { count: people.length }) : t('run.nobodyJoined')}
+          </h2>
           <button
             type="button"
             class="btn btn--primary btn--big"

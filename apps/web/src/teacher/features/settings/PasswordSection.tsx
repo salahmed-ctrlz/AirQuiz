@@ -1,5 +1,5 @@
-import { toast } from '@shared/ui/Toast';
 import { Field } from '@shared/ui/Field';
+import { toast } from '@shared/ui/Toast';
 import { useState } from 'preact/hooks';
 import { api } from '../../app/api';
 import { auth } from '../../app/auth';

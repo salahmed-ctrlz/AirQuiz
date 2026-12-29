@@ -51,7 +51,9 @@ export function Bars({ bars }: { bars: Bar[] }) {
           <div>
             <span class="bars__label">
               <QuestionText text={bar.label} phrasing />
-              {bar.correct && bar.key !== 'correct' && <strong class="bars__right">{t('projector.correct')}</strong>}
+              {bar.correct && bar.key !== 'correct' && (
+                <strong class="bars__right">{t('projector.correct')}</strong>
+              )}
             </span>
             {bar.count !== null && (
               <span class="bars__track">

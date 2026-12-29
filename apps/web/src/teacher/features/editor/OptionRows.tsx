@@ -79,7 +79,8 @@ export function OptionRows(props: Props) {
       <ol class="options" ref={list}>
         {choices.map((choice, index) => {
           const letter = letterFor(index);
-          const error = issueAt(issues, `${path}.${index}.text`) ?? issueAt(issues, `${path}.${index}`);
+          const error =
+            issueAt(issues, `${path}.${index}.text`) ?? issueAt(issues, `${path}.${index}`);
           const correct = marking?.correct.includes(choice.id) ?? false;
           const label = ordered
             ? t('editor.item', { n: index + 1 })
@@ -103,6 +104,7 @@ export function OptionRows(props: Props) {
               }}
             >
               {marking ? (
+                // biome-ignore lint/a11y/useAriaPropsSupportedByRole: the role is always checkbox or radio.
                 <button
                   type="button"
                   class="option__mark"

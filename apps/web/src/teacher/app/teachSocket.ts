@@ -1,7 +1,7 @@
+import { signal } from '@preact/signals';
 import type { TeachClientMessage } from '@shared/api/types/TeachClientMessage';
 import type { TeachServerMessage } from '@shared/api/types/TeachServerMessage';
 import { createSocket, type LiveSocket, type SocketLike, socketUrl } from '@shared/lib/socket';
-import { signal } from '@preact/signals';
 import { network } from './network';
 
 export type TeachListener = (message: TeachServerMessage) => void;

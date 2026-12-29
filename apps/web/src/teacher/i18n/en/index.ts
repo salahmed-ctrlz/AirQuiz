@@ -7,4 +7,13 @@ import sessions from './sessions';
 import settings from './settings';
 import share from './share';
 
-export default { ...common, ...share, ...quizzes, ...editor, ...sessions, ...run, ...report, ...settings };
+export default {
+  ...common,
+  ...share,
+  ...quizzes,
+  ...editor,
+  ...sessions,
+  ...run,
+  ...report,
+  ...settings,
+};

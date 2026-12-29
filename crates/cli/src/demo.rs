@@ -30,11 +30,34 @@ pub const QUIZZES: [(&str, &[u8]); 4] = [
 
 /// Invented people. Any resemblance to a real class is a coincidence.
 const NAMES: [&str; 28] = [
-    "Amina Benali", "Lucas Moreau", "Yasmine Ziani", "Mateo Vidal", "Sofia Toumi", "Ibrahim Saidi",
-    "Chloé Laurent", "Omar Kaci", "Elena Ruiz", "Noah Petit", "Lina Haddad", "Daniel Okafor",
-    "Sara Mansouri", "Hugo Lefèvre", "Nour Belkacem", "Mei Chen", "Karim Djebar", "Emma Novak",
-    "Rania Cherif", "Tomás Herrera", "Ines Brahimi", "Adam Kowalski", "Meriem Hamdi", "Leo Fischer",
-    "Salma Rahmani", "Jonas Berg", "Aya Meziane", "Victor Almeida",
+    "Amina Benali",
+    "Lucas Moreau",
+    "Yasmine Ziani",
+    "Mateo Vidal",
+    "Sofia Toumi",
+    "Ibrahim Saidi",
+    "Chloé Laurent",
+    "Omar Kaci",
+    "Elena Ruiz",
+    "Noah Petit",
+    "Lina Haddad",
+    "Daniel Okafor",
+    "Sara Mansouri",
+    "Hugo Lefèvre",
+    "Nour Belkacem",
+    "Mei Chen",
+    "Karim Djebar",
+    "Emma Novak",
+    "Rania Cherif",
+    "Tomás Herrera",
+    "Ines Brahimi",
+    "Adam Kowalski",
+    "Meriem Hamdi",
+    "Leo Fischer",
+    "Salma Rahmani",
+    "Jonas Berg",
+    "Aya Meziane",
+    "Victor Almeida",
 ];
 
 pub async fn run(data_dir: PathBuf) -> Result<()> {
@@ -66,7 +89,13 @@ pub async fn run(data_dir: PathBuf) -> Result<()> {
     Ok(())
 }
 
-async fn hold_exam(teacher: &Teacher, base: &str, quiz: &Quiz, title: &str, names: &[&'static str]) -> Result<()> {
+async fn hold_exam(
+    teacher: &Teacher,
+    base: &str,
+    quiz: &Quiz,
+    title: &str,
+    names: &[&'static str],
+) -> Result<()> {
     let settings = SessionSettings {
         join_fields: vec![JoinField {
             id: "group".into(),

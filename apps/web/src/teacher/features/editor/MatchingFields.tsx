@@ -56,7 +56,11 @@ export function MatchingFields(props: KindProps<Question & { type: 'matching' }>
           </li>
         ))}
       </ol>
-      <button type="button" class="btn btn--quiet add" onClick={() => set([...question.pairs, newPair()])}>
+      <button
+        type="button"
+        class="btn btn--quiet add"
+        onClick={() => set([...question.pairs, newPair()])}
+      >
         <IconPlus />
         {t('editor.addPair')}
       </button>

@@ -9,12 +9,16 @@ export default {
   'editor.save.saved': 'Enregistré',
   'editor.save.pending': 'Pas encore enregistré',
   'editor.save.saving': 'Enregistrement',
-  'editor.save.invalid': { one: 'Non enregistré : {count} champ à compléter', other: 'Non enregistré : {count} champs à compléter' },
+  'editor.save.invalid': {
+    one: 'Non enregistré : {count} champ à compléter',
+    other: 'Non enregistré : {count} champs à compléter',
+  },
   'editor.save.failed': 'Non enregistré. Nouvel essai.',
   'editor.save.conflict': 'Modifié ailleurs',
   'editor.save.new': 'Enregistré dès que chaque question a un énoncé et une réponse',
   'editor.show': 'Montrer ce qui manque',
-  'editor.conflictBody': 'Ce quiz a été enregistré ailleurs après que vous l’avez ouvert. L’enregistrer maintenant remplacerait cette version.',
+  'editor.conflictBody':
+    'Ce quiz a été enregistré ailleurs après que vous l’avez ouvert. L’enregistrer maintenant remplacerait cette version.',
   'editor.conflictKeep': 'La remplacer par la mienne',
   'editor.conflictReload': 'Charger l’autre version',
   'editor.restored': 'Vos changements non enregistrés ont été retrouvés.',
@@ -33,7 +37,8 @@ export default {
   'editor.deleteQuestion': 'Supprimer la question',
   'editor.deleted': 'Question {n} supprimée',
   'editor.noQuestions': 'Ce quiz n’a aucune question.',
-  'editor.shortcuts': 'Ctrl+Entrée ajoute une question. Alt+Haut et Alt+Bas la déplacent. Ctrl+Z annule.',
+  'editor.shortcuts':
+    'Ctrl+Entrée ajoute une question. Alt+Haut et Alt+Bas la déplacent. Ctrl+Z annule.',
   'editor.prompt': 'Question',
   'editor.promptHint': '**gras**, *italique* et `code` fonctionnent.',
   'editor.kind': 'Type de question',
@@ -105,5 +110,6 @@ export default {
   'preview.previous': 'Précédente',
   'preview.next': 'Suivante',
   'preview.retry': 'L’image n’a pas chargé. Touchez pour réessayer.',
-  'editor.orderingNudge': 'Mettez au moins trois éléments. Avec deux, l’ordre affiché aux élèves donne la réponse.',
+  'editor.orderingNudge':
+    'Mettez au moins trois éléments. Avec deux, l’ordre affiché aux élèves donne la réponse.',
 } as const;

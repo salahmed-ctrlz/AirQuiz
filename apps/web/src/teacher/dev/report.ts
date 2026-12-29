@@ -63,9 +63,7 @@ function stats(mock: MockSession, question: Question, ranked: string[]): Questio
   const given = mock.responses.filter((r) => r.question_id === question.id);
   const facilityOf = (ids: Set<string>) => {
     const rows = assigned.filter((r) => ids.has(r.id));
-    const earned = rows.map(
-      (r) => given.find((g) => g.participant_id === r.id)?.grade.points ?? 0,
-    );
+    const earned = rows.map((r) => given.find((g) => g.participant_id === r.id)?.grade.points ?? 0);
     const value = mean(earned);
     return value === null || question.points === 0 ? null : value / question.points;
   };
@@ -77,8 +75,7 @@ function stats(mock: MockSession, question: Question, ranked: string[]): Questio
     assigned: assigned.length,
     answered: given.length,
     facility: facilityOf(new Set(ranked)),
-    discrimination:
-      ranked.length >= 10 && upper !== null && lower !== null ? upper - lower : null,
+    discrimination: ranked.length >= 10 && upper !== null && lower !== null ? upper - lower : null,
     distribution: distribution(mock, question),
   };
 }

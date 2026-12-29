@@ -7,9 +7,9 @@ import { api } from '../../app/api';
 import { errorText } from '../../app/errors';
 import { formatNumber } from '../../app/format';
 import { t } from '../../i18n';
+import { NumberInput } from '../editor/NumberInput';
 import { answerText } from '../run/answerText';
 import { markingQueue } from './queue';
-import { NumberInput } from '../editor/NumberInput';
 
 interface Props {
   report: SessionReport;
@@ -112,6 +112,7 @@ export function Marking({ report, onMarked }: Props) {
           if (points !== null) save(points);
         }}
       >
+        {/* biome-ignore lint/a11y/noLabelWithoutControl: NumberInput renders the input. */}
         <label class="row">
           {t('mark.points', { max })}
           <NumberInput key={key} value={points ?? 0} onCommit={setPoints} />

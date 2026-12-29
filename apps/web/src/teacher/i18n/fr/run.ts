@@ -12,7 +12,8 @@ export default {
   'sessions.report': 'Bilan',
   'sessions.delete': 'Supprimer',
   'sessions.deleteTitle': 'Supprimer cette séance ?',
-  'sessions.deleteBody': 'Ceci supprime « {title} », les réponses de {count} personnes et leurs notes. C’est irréversible.',
+  'sessions.deleteBody':
+    'Ceci supprime « {title} », les réponses de {count} personnes et leurs notes. C’est irréversible.',
   'sessions.pending': { one: '{count} réponse à noter', other: '{count} réponses à noter' },
   'mode.exam': 'Examen',
   'mode.live': 'Direct',
@@ -36,7 +37,8 @@ export default {
   'form.duration': 'Durée limite en minutes',
   'form.durationHint': 'Laissez vide pour ne pas limiter.',
   'form.perPerson': 'Questions par personne',
-  'form.perPersonHint': 'Laissez vide pour donner les {count} questions à tous. Moins en tire un jeu différent pour chacun.',
+  'form.perPersonHint':
+    'Laissez vide pour donner les {count} questions à tous. Moins en tire un jeu différent pour chacun.',
   'form.perPersonHintPlain': 'Laissez vide pour donner toutes les questions à tous.',
   'form.shuffleQuestions': 'Mélanger l’ordre des questions',
   'form.shuffleOptions': 'Mélanger l’ordre des propositions',
@@ -65,7 +67,8 @@ export default {
   'form.lateJoin': 'Autoriser à rejoindre après le début',
   'form.allowBack': 'Permettre de revenir aux questions précédentes',
   'form.trackFocus': 'Compter combien de fois les élèves quittent la page',
-  'form.trackFocusHint': 'Un indice, pas une preuve. Un appel ou une notification fait aussi quitter la page.',
+  'form.trackFocusHint':
+    'Un indice, pas une preuve. Un appel ou une notification fait aussi quitter la page.',
   'form.liveSeconds': 'Secondes par question',
   'form.speed': 'Les réponses justes et rapides rapportent plus au classement',
 
@@ -95,7 +98,11 @@ export default {
   'run.end': 'Terminer pour tous',
   'run.endTitle': 'Terminer la séance ?',
   'run.endBodyNone': 'Tout le monde a terminé. Plus personne ne pourra modifier ses réponses.',
-  'run.endBody': { one: '{count} personne travaille encore. Ses réponses sont conservées, et ne pourront plus être modifiées.', other: '{count} personnes travaillent encore. Leurs réponses sont conservées, et ne pourront plus être modifiées.' },
+  'run.endBody': {
+    one: '{count} personne travaille encore. Ses réponses sont conservées, et ne pourront plus être modifiées.',
+    other:
+      '{count} personnes travaillent encore. Leurs réponses sont conservées, et ne pourront plus être modifiées.',
+  },
   'run.reveal': 'Montrer juste et faux',
   'run.revealHint': 'Masqué par défaut, car cet écran peut être projeté.',
   'run.sheet': 'Grille de réponses de la classe',
@@ -115,8 +122,14 @@ export default {
   'run.filter.away': 'A quitté la page',
   'run.find': 'Chercher un nom',
   'run.nobody': 'Personne ne correspond.',
-  'run.offlineCount': { one: '{count} personne est hors ligne', other: '{count} personnes sont hors ligne' },
-  'run.awayCount': { one: '{count} personne a quitté la page du quiz', other: '{count} personnes ont quitté la page du quiz' },
+  'run.offlineCount': {
+    one: '{count} personne est hors ligne',
+    other: '{count} personnes sont hors ligne',
+  },
+  'run.awayCount': {
+    one: '{count} personne a quitté la page du quiz',
+    other: '{count} personnes ont quitté la page du quiz',
+  },
   'run.rejoin': '{name} essaie de revenir sur un autre appareil.',
   'run.approve': 'Laisser entrer',
   'run.deny': 'Refuser',
@@ -142,14 +155,18 @@ export default {
   'run.reopenMinutes': 'Minutes à ajouter',
   'run.reset': 'Réinitialiser',
   'run.resetTitle': 'Réinitialiser cette séance ?',
-  'run.resetBody': 'Ceci retire {count} personnes et toutes les réponses et notes, et revient à la salle d’attente. C’est irréversible.',
+  'run.resetBody':
+    'Ceci retire {count} personnes et toutes les réponses et notes, et revient à la salle d’attente. C’est irréversible.',
   'person.status.waiting': 'En attente',
   'person.status.working': 'En cours',
   'person.status.submitted': 'Terminé',
   'person.status.removed': 'Retiré',
   'person.online': 'Connecté',
   'person.offline': 'Hors ligne',
-  'person.away': { one: 'A quitté la page une fois, pendant {time}', other: 'A quitté la page {count} fois, {time} au total' },
+  'person.away': {
+    one: 'A quitté la page une fois, pendant {time}',
+    other: 'A quitté la page {count} fois, {time} au total',
+  },
   'person.extra': '{count} minutes supplémentaires',
   'person.answers': 'Réponses',
   'person.blank': 'Sans réponse',
@@ -159,7 +176,11 @@ export default {
   'person.reopen': 'Lui permettre de continuer',
   'person.remove': 'Retirer',
   'person.removeTitle': 'Retirer {name} ?',
-  'person.removeBody': { one: 'Sa {count} réponse est supprimée et la personne est déconnectée. C’est irréversible.', other: 'Ses {count} réponses sont supprimées et la personne est déconnectée. C’est irréversible.' },
+  'person.removeBody': {
+    one: 'Sa {count} réponse est supprimée et la personne est déconnectée. C’est irréversible.',
+    other:
+      'Ses {count} réponses sont supprimées et la personne est déconnectée. C’est irréversible.',
+  },
   'person.newName': 'Nom',
   'verdict.correct': 'Juste',
   'verdict.partial': 'En partie juste',

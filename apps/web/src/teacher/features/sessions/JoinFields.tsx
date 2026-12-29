@@ -3,8 +3,8 @@ import type { JoinField } from '@shared/api/types/JoinField';
 import { IconClose } from '@shared/ui/icons';
 import { useState } from 'preact/hooks';
 import { t } from '../../i18n';
-import { newId } from '../editor/model';
 import { issueAt } from '../editor/issues';
+import { newId } from '../editor/model';
 
 interface Props {
   fields: JoinField[];

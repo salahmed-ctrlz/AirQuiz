@@ -1,8 +1,8 @@
 import type { SessionReport } from '@shared/api/types/SessionReport';
 import type { SheetRow } from '@shared/api/types/SheetRow';
+import { locale } from '@shared/i18n';
 import { Dialog } from '@shared/ui/Dialog';
 import { QuestionText } from '@shared/ui/QuestionText';
-import { locale } from '@shared/i18n';
 import { useState } from 'preact/hooks';
 import { formatNumber, formatPercent } from '../../app/format';
 import { t } from '../../i18n';
@@ -101,9 +101,7 @@ export function People({ report }: { report: SessionReport }) {
                 </td>
                 <td class="num">{formatPercent(percent)}</td>
                 {pass !== null && (
-                  <td>
-                    {percent !== null && t(percent >= pass ? 'people.pass' : 'people.fail')}
-                  </td>
+                  <td>{percent !== null && t(percent >= pass ? 'people.pass' : 'people.fail')}</td>
                 )}
                 <td>
                   <span class="people__sheet">

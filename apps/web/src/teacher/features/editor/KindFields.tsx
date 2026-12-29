@@ -2,10 +2,10 @@ import type { Issue } from '@shared/api/types/Issue';
 import type { Question } from '@shared/api/types/Question';
 import { Bubble } from '@shared/ui/Bubble';
 import { t } from '../../i18n';
-import { AcceptedFields, NumericFields, OpenTextFields } from './TypedFields';
 import { issueAt } from './issues';
 import { MatchingFields } from './MatchingFields';
 import { OptionRows } from './OptionRows';
+import { AcceptedFields, NumericFields, OpenTextFields } from './TypedFields';
 
 export interface KindProps<Q extends Question = Question> {
   question: Q;

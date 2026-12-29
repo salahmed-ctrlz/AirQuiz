@@ -1,11 +1,11 @@
+import type { SessionDetail } from '@shared/api/types/SessionDetail';
 import type { SheetRow } from '@shared/api/types/SheetRow';
-import { useCallback, useState } from 'preact/hooks';
 import { locale } from '@shared/i18n';
+import { useCallback, useState } from 'preact/hooks';
 import { t } from '../../i18n';
 import { ParticipantPanel } from './ParticipantPanel';
 import { Sheet } from './Sheet';
 import { type Filter, filterRows, type SortKey, sortRows } from './sheetModel';
-import type { SessionDetail } from '@shared/api/types/SessionDetail';
 
 const SORTS: SortKey[] = ['joined', 'name', 'progress', 'score'];
 const FILTERS: Filter[] = ['all', 'working', 'submitted', 'offline', 'away'];

@@ -20,7 +20,6 @@ export function AcceptedFields(props: KindProps<Question & { type: 'short_answer
         {question.accepted.map((text, index) => {
           const own = issueAt(issues, `${path}.accepted.${index}`);
           return (
-            // biome-ignore lint/suspicious/noArrayIndexKey: answers are plain strings with no id
             <li key={index}>
               <div>
                 <input
@@ -52,7 +51,11 @@ export function AcceptedFields(props: KindProps<Question & { type: 'short_answer
           );
         })}
       </ul>
-      <button type="button" class="btn btn--quiet add" onClick={() => set([...question.accepted, ''])}>
+      <button
+        type="button"
+        class="btn btn--quiet add"
+        onClick={() => set([...question.accepted, ''])}
+      >
         <IconPlus />
         {t('editor.addAccepted')}
       </button>

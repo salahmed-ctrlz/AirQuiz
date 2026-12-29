@@ -87,7 +87,8 @@ impl Teacher {
     }
 
     pub async fn open_session(&self, quiz: &Quiz, title: &str, settings: SessionSettings) -> Result<Session> {
-        let request = CreateSessionRequest { quiz_id: quiz.id.clone(), title: Some(title.to_owned()), settings };
+        let request =
+            CreateSessionRequest { quiz_id: quiz.id.clone(), title: Some(title.to_owned()), settings };
         self.call(Method::POST, "/api/sessions", Some(&request)).await
     }
 

@@ -70,6 +70,7 @@ export default {
   'auth.setupToken': 'Setup code',
   'auth.setupTokenHint': 'The server prints it in its log when it starts for the first time.',
   'auth.createAccount': 'Create account',
-  'auth.localNote': 'On a different device than the one running AirQuiz, sign in with the password set in Settings. The username is teacher.',
+  'auth.localNote':
+    'On a different device than the one running AirQuiz, sign in with the password set in Settings. The username is teacher.',
   'auth.wrong': 'The username or password is not right.',
 } as const;

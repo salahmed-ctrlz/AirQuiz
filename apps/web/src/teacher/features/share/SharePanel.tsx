@@ -1,6 +1,7 @@
+import type { SharingState } from '@shared/api/types/SharingState';
 import { confirm } from '@shared/ui/Confirm';
 import { Dialog } from '@shared/ui/Dialog';
-import type { SharingState } from '@shared/api/types/SharingState';
+import { toast } from '@shared/ui/Toast';
 import { useEffect } from 'preact/hooks';
 import { errorText } from '../../app/errors';
 import {
@@ -12,7 +13,6 @@ import {
   stopSharing,
 } from '../../app/network';
 import { t } from '../../i18n';
-import { toast } from '@shared/ui/Toast';
 import { CopyButton } from './CopyButton';
 import { NetworkPicker } from './NetworkPicker';
 import { Qr } from './Qr';
@@ -103,9 +103,7 @@ export function SharePanel() {
   return (
     <Dialog title={t('share.title')} closeLabel={t('common.close')} onClose={close} variant="sheet">
       {!status ? (
-        <p role="status">
-          {networkError.value ? t('share.unreachable') : t('common.loading')}
-        </p>
+        <p role="status">{networkError.value ? t('share.unreachable') : t('common.loading')}</p>
       ) : !status.can_share ? (
         <div class="stack">
           <p>{t('share.hostedIntro')}</p>

@@ -5,10 +5,10 @@ import { t } from '../../i18n';
 import { Bars, barsFor } from './Bars';
 import { confirmEnd } from './ExamBoard';
 import { Leaders } from './Leaders';
+import { ProjectorLink } from './ProjectorLink';
 import { useAdvance } from './useAdvance';
 import { useCountdown } from './useRemaining';
 import type { SessionStore } from './useSession';
-import { ProjectorLink } from './ProjectorLink';
 
 export function LiveBoard({ detail, store }: { detail: SessionDetail; store: SessionStore }) {
   const { session } = detail;
@@ -61,13 +61,12 @@ export function LiveBoard({ detail, store }: { detail: SessionDetail; store: Ses
             <div class="live__prompt">
               <QuestionText text={question.prompt} />
             </div>
-            {question.image && (
-              <Picture image={question.image} retryLabel={t('preview.retry')} />
-            )}
+            {question.image && <Picture image={question.image} retryLabel={t('preview.retry')} />}
             <Bars bars={barsFor(question, view?.reveal?.distribution ?? null)} />
-            {view?.reveal?.solution.text && !['single_choice', 'true_false'].includes(question.type) && (
-              <p dir="auto">{t('person.correctAnswer', { answer: view.reveal.solution.text })}</p>
-            )}
+            {view?.reveal?.solution.text &&
+              !['single_choice', 'true_false'].includes(question.type) && (
+                <p dir="auto">{t('person.correctAnswer', { answer: view.reveal.solution.text })}</p>
+              )}
           </section>
         )
       )}

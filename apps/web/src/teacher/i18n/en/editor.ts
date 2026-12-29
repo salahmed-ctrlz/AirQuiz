@@ -9,12 +9,16 @@ export default {
   'editor.save.saved': 'Saved',
   'editor.save.pending': 'Not saved yet',
   'editor.save.saving': 'Saving',
-  'editor.save.invalid': { one: 'Not saved: {count} field to finish', other: 'Not saved: {count} fields to finish' },
+  'editor.save.invalid': {
+    one: 'Not saved: {count} field to finish',
+    other: 'Not saved: {count} fields to finish',
+  },
   'editor.save.failed': 'Not saved. Trying again.',
   'editor.save.conflict': 'Changed elsewhere',
   'editor.save.new': 'Saved once every question has a prompt and an answer',
   'editor.show': 'Show what is missing',
-  'editor.conflictBody': 'This quiz was saved somewhere else after you opened it. Saving now would replace that version.',
+  'editor.conflictBody':
+    'This quiz was saved somewhere else after you opened it. Saving now would replace that version.',
   'editor.conflictKeep': 'Replace it with mine',
   'editor.conflictReload': 'Load the other version',
   'editor.restored': 'Your unsaved changes from last time were restored.',
@@ -105,5 +109,6 @@ export default {
   'preview.previous': 'Previous',
   'preview.next': 'Next',
   'preview.retry': 'Picture did not load. Tap to try again.',
-  'editor.orderingNudge': 'Use at least three items. With two, the order students see gives the answer away.',
+  'editor.orderingNudge':
+    'Use at least three items. With two, the order students see gives the answer away.',
 } as const;

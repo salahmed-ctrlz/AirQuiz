@@ -1,5 +1,5 @@
-import type { NetworkStatus } from '@shared/api/types/NetworkStatus';
 import { signal } from '@preact/signals';
+import type { NetworkStatus } from '@shared/api/types/NetworkStatus';
 import { api } from './api';
 
 export const network = signal<NetworkStatus | null>(null);
