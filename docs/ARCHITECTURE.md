@@ -3,8 +3,8 @@
 One Rust server, embedded in two programs: a desktop app for teachers and a command-line binary for Docker and servers. It stores everything in one SQLite file and serves two small web apps from its own executable.
 
 ```
-apps/desktop  Tauri window, tray, installer ─┐
-crates/cli    `airquiz serve|load-test|demo` ─┴─> crates/server ─> crates/store ─> SQLite
+apps/desktop  Tauri window, installer ------─┐
+crates/cli    `airquiz-server`            ─┴─> crates/server ─> crates/store ─> SQLite
                                                      │   └───────> crates/net   ─> Wi-Fi, mDNS, QR
                                                      └───────────> crates/core  (pure logic)
 apps/web      student app at /, teacher app at /teacher, embedded in the server

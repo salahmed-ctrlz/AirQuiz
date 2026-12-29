@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - Unreleased
+
+A complete rewrite. Version 1 stays on the `legacy/v1` branch.
+
+### Added
+- Desktop program for Windows, macOS and Linux with nothing else to install
+- Sharing: choose the network by name; nothing is reachable until you share
+- Nine kinds of question, with pictures on questions and options
+- Live mode, projector view, and the class answer sheet
+- Time for one person, pause, and approval before a known name joins from a new phone
+- Question analysis, marking of written answers, Excel and printable reports
+- Import and export: Excel, CSV, Moodle XML, GIFT, Aiken, and version 1 files
+- French and Spanish
+- Teacher accounts, Docker image, backup and restore
+
+### Changed
+- Groups are no longer fixed to G1 to G5: ask for any details when people join
+- A session keeps its own copy of the quiz, so later edits do not affect it
+- Python, FastAPI and Socket.IO replaced by one Rust program
+
 ## [1.2.0] - 2026-11-24
 
 ### Added

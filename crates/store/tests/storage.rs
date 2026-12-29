@@ -232,7 +232,7 @@ async fn only_old_unreferenced_images_are_removed() {
 fn media_ids_cannot_escape_the_media_folder() {
     let hash = "a".repeat(64);
     assert!(airquiz_store::is_media_id(&format!("{hash}.webp")));
-    for bad in ["../airquiz.db", "a.png", &format!("{hash}.exe"), &format!("../{hash}.png")] {
+    for bad in ["../airquiz-v2.db", "a.png", &format!("{hash}.exe"), &format!("../{hash}.png")] {
         assert!(!airquiz_store::is_media_id(bad), "{bad}");
     }
 }

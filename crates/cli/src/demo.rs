@@ -62,7 +62,7 @@ const NAMES: [&str; 28] = [
 
 pub async fn run(data_dir: PathBuf) -> Result<()> {
     ensure!(
-        !data_dir.join("airquiz.db").exists(),
+        !data_dir.join("airquiz-v2.db").exists(),
         "{} already holds AirQuiz data; choose an empty folder",
         data_dir.display()
     );
