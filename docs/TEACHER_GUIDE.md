@@ -2,7 +2,7 @@
 
 ## Before the first class
 
-1. Download AirQuiz from the [releases page](https://github.com/salahmed-ctrlz/AirQuiz/releases/latest) and install it.
+1. Download AirQuiz from the [releases page](https://github.com/salahmed-ctrlz/AirQuiz/releases) and install it.
 2. Open it. Write a quiz, or import one you have (Excel, CSV, Moodle, GIFT, Aiken).
 3. Try it with your own phone on the network you will use. School Wi-Fi sometimes blocks phones from reaching your computer, and it is better to find out today. [Networking](NETWORKING.md) has the alternatives.
 

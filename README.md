@@ -4,9 +4,22 @@
 
 Quizzes and exams for a room full of phones. The teacher runs one program and picks a network; everyone else scans a code and answers in their browser. It needs no internet, no accounts and no app on the phones.
 
-[Download](https://github.com/salahmed-ctrlz/AirQuiz/releases/latest) · [Teacher guide](docs/TEACHER_GUIDE.md) · [Host it on a server](docs/HOSTING.md) · [Contribute](CONTRIBUTING.md)
+[Download](https://github.com/salahmed-ctrlz/AirQuiz/releases) · [Teacher guide](docs/TEACHER_GUIDE.md) · [Host it on a server](docs/HOSTING.md) · [Contribute](CONTRIBUTING.md)
 
-<!-- screenshots -->
+![The class's answer sheet during an exam: one row for each person, one circle for each question](assets/screenshots/sheet.webp)
+
+<p>
+<img src="assets/screenshots/phone-picture.webp" width="24%" alt="A question with a picture on a phone">
+<img src="assets/screenshots/phone-order.webp" width="24%" alt="Putting items in order on a phone">
+<img src="assets/screenshots/phone-live-ar.webp" width="24%" alt="Choosing between pictures, in Arabic">
+<img src="assets/screenshots/phone-results.webp" width="24%" alt="Results on a phone">
+</p>
+
+| Pick a network | Show the code |
+|---|---|
+| ![Choosing the network to share on](assets/screenshots/share.webp) | ![The projector view with the address, code and QR code](assets/screenshots/projector-code.webp) |
+
+The people and results shown are invented.
 
 ## What it does
 
