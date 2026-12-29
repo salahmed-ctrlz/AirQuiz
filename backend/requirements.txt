@@ -1,7 +1,0 @@
-fastapi>=0.115,<0.120
-uvicorn[standard]>=0.32,<0.40
-python-socketio>=5.11,<6
-sqlalchemy>=2.0.36,<2.1
-pydantic>=2.10,<3
-qrcode>=7.4,<9
-zeroconf>=0.132,<1

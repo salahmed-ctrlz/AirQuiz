@@ -1,53 +1,20 @@
-# Dependencies
-node_modules/
-
-# Build output
-dist/
-dist-ssr/
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-
-# Environment (contains secrets)
+/target
+**/target
+node_modules
+dist
 .env
-
-# Python
-backend/venv/
-backend/__pycache__/
-.venv/
-__pycache__/
-*.pyc
-
-# Database (runtime)
+.env.*
+!.env.example
+/data
+AirQuizData
 *.db
-
-# Exam files (keep only the template)
-exams/*
-!exams/TEMPLATE.json
-
-# Editor / IDE
-.vscode/*
-!.vscode/extensions.json
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# OS
+*.db-shm
+*.db-wal
 .DS_Store
-Thumbs.db
-*.local
-
-# Misc artifacts
-*.resolved
-.gemini/
-
-# Runtime data (database, exams, admin password) for packaged builds
-data/
-build/
-*.spec.bak
-release/
+.vscode
+.idea
+test-results
+playwright-report
+coverage
+apps/desktop/gen/schemas
+.worktrees
