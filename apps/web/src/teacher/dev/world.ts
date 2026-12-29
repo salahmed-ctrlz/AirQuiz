@@ -289,7 +289,7 @@ export class World {
   /** A few people answer, as they would in half a second of a real exam. */
   tick() {
     const mock = this.watched ? this.sessions.get(this.watched) : null;
-    if (!mock || mock.session.status !== 'running' || mock.rows.length === 0) return;
+    if (mock?.session.status !== 'running' || mock.rows.length === 0) return;
     const changed = new Map<string, SheetRow>();
     const busy = Math.ceil(mock.rows.length / 40);
     for (let i = 0; i < busy; i++) {
