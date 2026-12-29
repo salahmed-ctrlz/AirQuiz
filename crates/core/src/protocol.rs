@@ -156,7 +156,7 @@ pub struct ChangePasswordRequest {
 
 // --------------------------------------------------------------- settings ---
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, TS)]
 #[serde(default)]
 #[ts(export)]
 pub struct AppSettings {
@@ -165,12 +165,6 @@ pub struct AppSettings {
     pub session_defaults: SessionSettings,
     /// Local mode: start sharing on the last used network at launch.
     pub share_on_launch: bool,
-}
-
-impl Default for AppSettings {
-    fn default() -> Self {
-        Self { organisation: String::new(), session_defaults: SessionSettings::default(), share_on_launch: false }
-    }
 }
 
 // ---------------------------------------------------------------- network ---
@@ -286,8 +280,12 @@ pub enum SessionAction {
     Resume,
     End,
     /// Reopen an ended session without clearing anything.
-    Reopen { minutes: u32 },
-    AddTime { minutes: u32 },
+    Reopen {
+        minutes: u32,
+    },
+    AddTime {
+        minutes: u32,
+    },
     Release,
     Unrelease,
     /// Remove every participant and answer, back to the lobby.
@@ -301,9 +299,13 @@ pub enum SessionAction {
 #[serde(tag = "action", rename_all = "snake_case")]
 #[ts(export)]
 pub enum ParticipantAction {
-    AddTime { minutes: u32 },
+    AddTime {
+        minutes: u32,
+    },
     Remove,
-    Rename { name: String },
+    Rename {
+        name: String,
+    },
     ForceSubmit,
     /// Let someone who submitted by mistake continue.
     Unsubmit,
@@ -555,9 +557,15 @@ pub enum ByeReason {
 #[serde(tag = "type", rename_all = "snake_case")]
 #[ts(export)]
 pub enum PlayClientMessage {
-    Hello { token: String },
+    Hello {
+        token: String,
+    },
     /// `seq` grows with every change on this device. `answer: null` clears it.
-    Answer { question_id: String, answer: Option<Answer>, seq: u32 },
+    Answer {
+        question_id: String,
+        answer: Option<Answer>,
+        seq: u32,
+    },
     Submit,
     Focus {
         #[ts(type = "number")]
@@ -583,7 +591,9 @@ pub enum PlayServerMessage {
     /// Waiting for the teacher to approve this device.
     Pending,
     /// Exam mode: this participant's paper.
-    Paper { questions: Vec<PaperQuestion> },
+    Paper {
+        questions: Vec<PaperQuestion>,
+    },
     State {
         state: PlayState,
         #[ts(type = "number")]
@@ -594,10 +604,21 @@ pub enum PlayServerMessage {
         #[ts(type = "number")]
         server_time: Millis,
     },
-    Ack { question_id: String, seq: u32 },
-    Reject { question_id: String, seq: u32, reason: RejectReason },
-    Results { result: ParticipantResult },
-    Bye { reason: ByeReason },
+    Ack {
+        question_id: String,
+        seq: u32,
+    },
+    Reject {
+        question_id: String,
+        seq: u32,
+        reason: RejectReason,
+    },
+    Results {
+        result: ParticipantResult,
+    },
+    Bye {
+        reason: ByeReason,
+    },
     Pong {
         #[ts(type = "number")]
         server_time: Millis,
@@ -634,8 +655,14 @@ pub enum TeachServerMessage {
         server_time: Millis,
     },
     /// Live mode: what the projector shows.
-    Live { view: LiveQuestionView, answered: u32, online: u32 },
-    Network { status: NetworkStatus },
+    Live {
+        view: LiveQuestionView,
+        answered: u32,
+        online: u32,
+    },
+    Network {
+        status: NetworkStatus,
+    },
     Gone,
     Pong {
         #[ts(type = "number")]
