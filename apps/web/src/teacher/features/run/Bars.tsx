@@ -1,11 +1,11 @@
 import type { AnswerCount } from '@shared/api/types/AnswerCount';
 import type { ImageRef } from '@shared/api/types/ImageRef';
 import type { PaperQuestion } from '@shared/api/types/PaperQuestion';
+import { letterFor } from '@shared/lib/letters';
 import { Bubble } from '@shared/ui/Bubble';
 import { Picture } from '@shared/ui/Picture';
 import { QuestionText } from '@shared/ui/QuestionText';
 import { t } from '../../i18n';
-import { letterFor } from '../editor/OptionRows';
 import { answerLabel } from './answerLabel';
 
 export interface Bar {
@@ -54,13 +54,24 @@ export function barsFor(question: PaperQuestion, distribution: AnswerCount[] | n
   }
 }
 
-export function Bars({ bars, lettered }: { bars: Bar[]; lettered: boolean }) {
+interface Props {
+  question: PaperQuestion;
+  distribution: AnswerCount[] | null;
+}
+
+export function Bars({ question, distribution }: Props) {
+  const bars = barsFor(question, distribution);
+  const lettered = isLettered(question);
   const most = Math.max(1, ...bars.map((b) => b.count ?? 0));
   return (
     <ul class="bars" data-lettered={lettered}>
       {bars.map((bar, i) => (
         <li key={bar.key} data-correct={bar.correct === true}>
-          {lettered && <Bubble state={bar.correct ? 'correct' : 'empty'}>{letterFor(i)}</Bubble>}
+          {lettered && (
+            <Bubble state={bar.correct ? 'correct' : 'empty'}>
+              {letterFor(i, question.prompt)}
+            </Bubble>
+          )}
           <div>
             <span class="bars__label">
               {bar.image && <Picture image={bar.image} retryLabel={t('preview.retry')} />}

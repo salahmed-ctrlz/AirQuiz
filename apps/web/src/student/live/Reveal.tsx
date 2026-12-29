@@ -1,6 +1,10 @@
 import type { Grade } from '@shared/api/types/Grade';
 import type { LiveReveal } from '@shared/api/types/LiveReveal';
+import type { PaperQuestion } from '@shared/api/types/PaperQuestion';
+import { letterFor } from '@shared/lib/letters';
+import { Bubble } from '@shared/ui/Bubble';
 import { QuestionText } from '@shared/ui/QuestionText';
+import { OptionContent } from '../answers/OptionContent';
 import { t } from '../i18n';
 import { num } from '../ui/format';
 
@@ -22,7 +26,8 @@ function outcome(grade: Grade | null): { text: string; tone: string } {
 }
 
 /** The right answer, how the class split, and how this student did. */
-export function Reveal({ reveal }: { reveal: LiveReveal }) {
+export function Reveal({ question, reveal }: { question: PaperQuestion; reveal: LiveReveal }) {
+  const options = 'options' in question ? question.options : [];
   const { text, tone } = outcome(reveal.your_grade);
   const most = Math.max(1, ...reveal.distribution.map((d) => d.count));
   return (
@@ -37,21 +42,30 @@ export function Reveal({ reveal }: { reveal: LiveReveal }) {
         <section>
           <h2>{t('live.results')}</h2>
           <ul class="bars">
-            {reveal.distribution.map((row) => (
-              <li key={row.key} class={row.correct ? 'bars__row bars__row--right' : 'bars__row'}>
-                <span class="bars__label">
-                  <QuestionText text={row.label} phrasing />
-                  {row.correct && <strong> {t('results.right')}</strong>}
-                </span>
-                <span class="bars__count">
-                  <span class="figures">{num(row.count)}</span>
-                  <span class="sr-only"> {t('live.people', { count: row.count })}</span>
-                </span>
-                <span class="bars__track" aria-hidden="true">
-                  <span style={{ width: `${(100 * row.count) / most}%` }} />
-                </span>
-              </li>
-            ))}
+            {reveal.distribution.map((row) => {
+              const at = options.findIndex((o) => o.id === row.key);
+              const option = options[at];
+              return (
+                <li key={row.key} class={row.correct ? 'bars__row bars__row--right' : 'bars__row'}>
+                  <span class="bars__label">
+                    {option && <Bubble>{letterFor(at, question.prompt)}</Bubble>}
+                    {option ? (
+                      <OptionContent choice={option} />
+                    ) : (
+                      <QuestionText text={row.label} phrasing />
+                    )}
+                    {row.correct && <strong> {t('results.right')}</strong>}
+                  </span>
+                  <span class="bars__count">
+                    <span class="figures">{num(row.count)}</span>
+                    <span class="sr-only"> {t('live.people', { count: row.count })}</span>
+                  </span>
+                  <span class="bars__track" aria-hidden="true">
+                    <span style={{ width: `${(100 * row.count) / most}%` }} />
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

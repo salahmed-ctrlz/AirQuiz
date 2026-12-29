@@ -1,5 +1,6 @@
 import type { Choice } from '@shared/api/types/Choice';
 import type { Issue } from '@shared/api/types/Issue';
+import { letterFor } from '@shared/lib/letters';
 import { Bubble } from '@shared/ui/Bubble';
 import { IconClose, IconDown, IconImage, IconPlus, IconUp } from '@shared/ui/icons';
 import { useRef, useState } from 'preact/hooks';
@@ -9,10 +10,9 @@ import { firstImage, ImageEntry, uploadImage } from './ImageField';
 import { issueAt } from './issues';
 import { newChoice } from './model';
 
-export const letterFor = (index: number) =>
-  index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
-
 interface Props {
+  /** The question's text, which decides the alphabet of the letters. */
+  prompt: string;
   choices: Choice[];
   /** Where these choices sit in the server's issue paths, e.g. `questions.2.options`. */
   path: string;
@@ -30,7 +30,7 @@ interface Props {
 }
 
 export function OptionRows(props: Props) {
-  const { choices, onChange, marking, ordered, path, issues } = props;
+  const { prompt, choices, onChange, marking, ordered, path, issues } = props;
   const [uploading, setUploading] = useState('');
   const list = useRef<HTMLOListElement>(null);
 
@@ -78,7 +78,7 @@ export function OptionRows(props: Props) {
     <>
       <ol class="options" ref={list}>
         {choices.map((choice, index) => {
-          const letter = letterFor(index);
+          const letter = letterFor(index, prompt);
           const error =
             issueAt(issues, `${path}.${index}.text`) ?? issueAt(issues, `${path}.${index}`);
           const correct = marking?.correct.includes(choice.id) ?? false;

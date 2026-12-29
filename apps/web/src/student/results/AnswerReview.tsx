@@ -1,8 +1,8 @@
 import type { Answer } from '@shared/api/types/Answer';
 import type { Choice } from '@shared/api/types/Choice';
 import type { ResultItem } from '@shared/api/types/ResultItem';
+import { letterFor } from '@shared/lib/letters';
 import { Bubble, type BubbleState } from '@shared/ui/Bubble';
-import { letter } from '../answers/letters';
 import { OptionContent } from '../answers/OptionContent';
 import { t } from '../i18n';
 import { num } from '../ui/format';
@@ -71,7 +71,7 @@ function Options({ item, options }: { item: ResultItem; options: Choice[] }) {
         }
         return (
           <li key={option.id}>
-            <Bubble state={state}>{letter(i)}</Bubble>
+            <Bubble state={state}>{letterFor(i, item.question.prompt)}</Bubble>
             <span class="marked__body">
               <OptionContent choice={option} />
               {tag && <span class="marked__tag">{tag}</span>}

@@ -70,7 +70,7 @@ function Phase({ play, view }: { play: Play; view: LiveQuestionView }) {
           <div class="live__prompt">
             <Prompt question={question} />
           </div>
-          <Reveal reveal={reveal} />
+          <Reveal question={question} reveal={reveal} />
         </>
       ) : (
         <>

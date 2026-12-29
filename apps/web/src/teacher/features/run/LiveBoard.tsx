@@ -2,7 +2,7 @@ import type { SessionDetail } from '@shared/api/types/SessionDetail';
 import { Picture } from '@shared/ui/Picture';
 import { QuestionText } from '@shared/ui/QuestionText';
 import { t } from '../../i18n';
-import { Bars, barsFor, isLettered } from './Bars';
+import { Bars, isLettered } from './Bars';
 import { confirmEnd } from './ExamBoard';
 import { Leaders } from './Leaders';
 import { ProjectorLink } from './ProjectorLink';
@@ -62,10 +62,7 @@ export function LiveBoard({ detail, store }: { detail: SessionDetail; store: Ses
               <QuestionText text={question.prompt} />
             </div>
             {question.image && <Picture image={question.image} retryLabel={t('preview.retry')} />}
-            <Bars
-              bars={barsFor(question, view?.reveal?.distribution ?? null)}
-              lettered={isLettered(question)}
-            />
+            <Bars question={question} distribution={view?.reveal?.distribution ?? null} />
             {view?.reveal?.solution.text && !isLettered(question) && (
               <p class="live__solution" dir="auto">
                 {t('person.correctAnswer', { answer: view.reveal.solution.text })}

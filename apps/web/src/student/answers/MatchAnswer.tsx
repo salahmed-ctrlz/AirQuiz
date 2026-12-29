@@ -1,8 +1,8 @@
+import { letterFor } from '@shared/lib/letters';
 import { Bubble } from '@shared/ui/Bubble';
 import { useState } from 'preact/hooks';
 import { t } from '../i18n';
 import { useMedia } from '../ui/useMedia';
-import { letter } from './letters';
 import { MatchColumns } from './MatchColumns';
 import { choiceName, OptionContent, OptionZoom } from './OptionContent';
 import { type Pairs, pair } from './pairs';
@@ -40,7 +40,7 @@ function MatchSelects({ question, pairs, onPair }: MatchViewProps) {
   const optionName = (id: string) => {
     const i = question.right.findIndex((r) => r.id === id);
     const text = question.right[i] ? choiceName(question.right[i], '') : '';
-    return pictured ? `${letter(i)}. \u2068${text}\u2069` : text;
+    return pictured ? `${letterFor(i, question.prompt)}. \u2068${text}\u2069` : text;
   };
 
   return (
@@ -51,7 +51,7 @@ function MatchSelects({ question, pairs, onPair }: MatchViewProps) {
           <ul>
             {question.right.map((right, i) => (
               <li key={right.id}>
-                <Bubble>{letter(i)}</Bubble>
+                <Bubble>{letterFor(i, question.prompt)}</Bubble>
                 <span>
                   <OptionContent choice={right} />
                   <OptionZoom choice={right} />

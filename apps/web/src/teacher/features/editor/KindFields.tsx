@@ -53,6 +53,7 @@ export function KindFields({ question, path, issues, onChange }: KindProps) {
         <>
           {options(t('editor.optionsSingle'))}
           <OptionRows
+            prompt={question.prompt}
             choices={question.options}
             path={`${path}.options`}
             issues={issues}
@@ -71,6 +72,7 @@ export function KindFields({ question, path, issues, onChange }: KindProps) {
         <>
           {options(t('editor.optionsMultiple'))}
           <OptionRows
+            prompt={question.prompt}
             choices={question.options}
             path={`${path}.options`}
             issues={issues}
@@ -107,6 +109,7 @@ export function KindFields({ question, path, issues, onChange }: KindProps) {
             error={issueAt(issues, `${path}.options`)}
           />
           <OptionRows
+            prompt={question.prompt}
             choices={question.options}
             path={`${path}.options`}
             issues={issues}
@@ -130,6 +133,7 @@ export function KindFields({ question, path, issues, onChange }: KindProps) {
           />
           {question.items.length < 3 && <p class="editor__nudge">{t('editor.orderingNudge')}</p>}
           <OptionRows
+            prompt={question.prompt}
             choices={question.items}
             path={`${path}.items`}
             issues={issues}
