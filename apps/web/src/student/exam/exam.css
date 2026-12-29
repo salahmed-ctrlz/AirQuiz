@@ -1,0 +1,226 @@
+.timer {
+  margin-inline-start: var(--s-3);
+  font-size: var(--t-22);
+  font-weight: 700;
+}
+.timer--low {
+  color: var(--warn);
+}
+.exam__meta {
+  display: flex;
+  margin-top: calc(-1 * var(--s-3));
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control);
+  margin-bottom: var(--s-2);
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.flag {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.flag > .icon {
+  margin-inline-end: var(--s-1);
+}
+.flag[aria-pressed="true"] {
+  color: var(--warn);
+  font-weight: 700;
+}
+.flag[aria-pressed="true"] > .icon {
+  fill: currentColor;
+}
+.exam__notice {
+  margin-bottom: var(--s-4);
+}
+.exam__notice > .btn {
+  margin-top: var(--s-2);
+}
+
+/* The answer sheet */
+.sheet {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sheet > li {
+  position: relative;
+  flex: none;
+}
+.sheet button,
+.sheet__still {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sheet__still {
+  cursor: default;
+}
+.sheet--strip {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sheet--strip::-webkit-scrollbar {
+  display: none;
+}
+.sheet--strip > li:first-child {
+  margin-inline-start: auto;
+}
+.sheet--strip > li:last-child {
+  margin-inline-end: auto;
+}
+.circle {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.circle > .bubble {
+  --size: 30px;
+  font-size: var(--t-14);
+}
+.circle[data-status="partial"] > .bubble {
+  border-width: 2px;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+/* The notch: a folded corner, readable without colour. */
+.circle[data-flagged="true"]::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  border-top: 12px solid var(--warn);
+  border-left: 12px solid transparent;
+}
+[dir="rtl"] .circle[data-flagged="true"]::after {
+  right: auto;
+  left: -3px;
+  border-left: 0;
+  border-right: 12px solid transparent;
+}
+
+.controls__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  font-size: var(--t-14);
+}
+.save {
+  color: var(--ink-2);
+}
+.save--offline {
+  color: var(--warn);
+  font-weight: 700;
+}
+.controls__all {
+  min-height: 32px;
+  margin-inline-start: var(--s-3);
+  white-space: nowrap;
+}
+.controls__buttons {
+  display: flex;
+}
+.controls__buttons > .btn {
+  flex: 1;
+  min-height: 48px;
+  gap: 0;
+}
+.controls__buttons > .btn + .btn {
+  margin-inline-start: var(--s-2);
+}
+.controls__buttons > .btn--primary > .icon {
+  margin-inline-start: var(--s-2);
+}
+.controls__buttons > .btn:not(.btn--primary) > .icon {
+  margin-inline-end: var(--s-2);
+}
+.controls .sheet--strip {
+  margin-bottom: var(--s-1);
+}
+
+.review > * {
+  margin-bottom: var(--s-4);
+}
+.review h1:focus {
+  outline: none;
+}
+.review h2 {
+  font-size: var(--t-16);
+  margin-bottom: var(--s-1);
+}
+.aside__finish {
+  margin-top: var(--s-4);
+}
+.aside__title {
+  font-size: var(--t-16);
+  margin-bottom: var(--s-3);
+}
+.shell__aside > .sheet {
+  margin-inline-start: calc(-1 * var(--s-2));
+}
+
+@media (min-width: 1000px) {
+  .controls .sheet--strip,
+  .controls__all {
+    display: none;
+  }
+  .controls__buttons {
+    justify-content: space-between;
+  }
+  .controls__buttons > .btn {
+    flex: 0 0 12rem;
+  }
+  .controls__buttons > .btn:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+/* A phone on its side: one row for the bar, so the question keeps the screen. */
+@media (max-height: 500px) {
+  .controls {
+    display: flex;
+    align-items: center;
+    max-width: none;
+  }
+  .controls__status {
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 30%;
+    margin-inline-end: var(--s-2);
+  }
+  .controls__all {
+    margin-inline-start: 0;
+  }
+  .controls .sheet--strip {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+  .controls__buttons {
+    flex: none;
+    margin-inline-start: auto;
+    padding-inline-start: var(--s-2);
+  }
+  .controls__buttons > .btn {
+    flex: none;
+    min-height: 44px;
+  }
+}

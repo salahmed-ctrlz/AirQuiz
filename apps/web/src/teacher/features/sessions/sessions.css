@@ -1,0 +1,103 @@
+.sessions {
+  max-width: 72rem;
+}
+.to-mark {
+  font-size: var(--t-14);
+}
+.new-session {
+  max-width: 36rem;
+}
+.settings-form {
+  gap: var(--s-5);
+}
+.modes,
+.plain {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.modes legend,
+.plain legend {
+  margin-block-end: var(--s-2);
+  padding: 0;
+  font-weight: 700;
+}
+.mode {
+  display: flex;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.mode:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.mode input {
+  flex: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.mode input:checked {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.mode small {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.fields-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--s-4);
+}
+/* A longer hint in one column must not stretch the input in the other. */
+.fields-pair > .field {
+  align-content: start;
+}
+.input--short {
+  width: 9rem;
+}
+.input--medium {
+  max-width: 24rem;
+}
+.join-fields {
+  display: grid;
+  list-style: none;
+}
+.join-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+.join-field__choices {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--s-1);
+  font-size: var(--t-14);
+}
+.join-fields + .row {
+  margin-block-start: var(--s-3);
+}
+
+@media (max-width: 40rem) {
+  .pinned {
+    position: sticky;
+    bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom));
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .pinned .btn {
+    width: 100%;
+  }
+}

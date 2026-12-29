@@ -1,0 +1,19 @@
+.question > * {
+  margin-bottom: var(--s-4);
+}
+.prompt {
+  font-size: var(--t-18);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.prompt:focus {
+  outline: none;
+}
+.prompt .qtext__block {
+  font-size: var(--t-16);
+}
+@media (min-width: 700px) {
+  .prompt {
+    font-size: var(--t-22);
+  }
+}

@@ -1,0 +1,159 @@
+.sheet {
+  --who: 16rem;
+  --dot: 14px;
+  --step: 22px;
+  position: relative;
+  overflow: auto;
+  max-height: max(20rem, calc(100dvh - 17rem));
+  border-block: 1px solid var(--line);
+  contain: content;
+}
+.sheet__head,
+.sheet__row {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+  height: var(--row);
+  border-bottom: 1px solid var(--line);
+}
+.sheet__head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 32px;
+  background: var(--shade);
+  color: var(--ink-2);
+  font-size: var(--t-14);
+  font-weight: 700;
+}
+.sheet__body {
+  position: relative;
+  width: calc(var(--who) + var(--columns) * var(--step) + var(--s-4));
+  min-width: 100%;
+}
+.sheet__row {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+}
+.sheet__who {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  width: var(--who);
+  height: 100%;
+  padding-inline: var(--s-3);
+  border-inline-end: 1px solid var(--line);
+  background: var(--paper);
+}
+.sheet__head .sheet__who {
+  background: var(--shade);
+}
+.sheet__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: start;
+  cursor: pointer;
+}
+.sheet__name:focus-visible {
+  outline-offset: -2px;
+}
+.sheet__name span,
+.sheet__name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet__name small {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.sheet__row[data-offline="true"] .sheet__name small {
+  color: var(--warn);
+}
+.sheet__count {
+  flex: none;
+  color: var(--ink-2);
+  font-size: var(--t-14);
+}
+.sheet__dots {
+  display: flex;
+  padding-inline: var(--s-2);
+  cursor: pointer;
+}
+.sheet__numbers {
+  cursor: default;
+}
+.sheet__numbers span {
+  width: var(--step);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+.sheet__dots i,
+.mini-dot {
+  position: relative;
+  flex: none;
+  width: var(--dot, 14px);
+  height: var(--dot, 14px);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+.sheet__dots i {
+  margin-inline: calc((var(--step) - var(--dot)) / 2);
+}
+:is(.sheet__dots i, .mini-dot)[data-s="filled"] {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+:is(.sheet__dots i, .mini-dot)[data-s="correct"] {
+  border-color: var(--right);
+  background: var(--right);
+}
+/* Shape carries the meaning too: half full, struck through, dashed. */
+:is(.sheet__dots i, .mini-dot)[data-s="partial"] {
+  border-color: var(--right);
+  background: linear-gradient(to top, var(--right) 50%, transparent 50%);
+}
+:is(.sheet__dots i, .mini-dot)[data-s="incorrect"] {
+  border-color: var(--wrong);
+}
+.sheet__dots i[data-s="incorrect"]::after,
+.mini-dot[data-s="incorrect"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline: -1.5px;
+  height: 1.5px;
+  background: var(--wrong);
+  rotate: -45deg;
+}
+:is(.sheet__dots i, .mini-dot)[data-s="pending"] {
+  border-style: dashed;
+  border-color: var(--warn);
+}
+
+@media (max-width: 40rem) {
+  .sheet {
+    --who: 10rem;
+    --step: 20px;
+    --dot: 13px;
+    max-height: max(18rem, calc(100dvh - 20rem));
+  }
+  .sheet__who {
+    padding-inline: var(--s-2);
+  }
+}

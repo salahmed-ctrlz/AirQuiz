@@ -1,53 +1,78 @@
-# Networking and scale
+# Networking
 
-## What AirQuiz needs from the network
+AirQuiz needs one thing: your computer and the students' phones on the same local network. It needs no internet connection, account or cloud service.
 
-Nothing but a local connection between the host computer and the phones. No internet, no DNS, no cloud.
+## Sharing
 
-| Setup | Works? | Notes |
-|---|---|---|
-| Dedicated router / access point | yes | Best option. Plug the host in by **Ethernet** if you can; it frees Wi-Fi capacity for the phones. |
-| Campus / school Wi-Fi | usually | Many block device-to-device traffic ("client isolation"). If phones can't open the address, that's why — use a router or hotspot instead. |
-| Phone hotspot | yes | Hotspots often cap at 5–10 devices. Fine for a small group, not a class. |
-| Laptop hotspot (Windows Mobile Hotspot, macOS Internet Sharing) | small groups | Same device cap as phone hotspots (Windows: 8). |
-| No network at all | no | Phones and host must share *some* network. A $20 travel router is enough. |
+1. Connect the computer to the network the class will use.
+2. In AirQuiz, choose **Share** and pick that network. The recommended one is listed first.
+3. Students scan the QR code, or type the address shown, such as `http://192.168.1.20`.
 
-### How students find the host
-1. **QR code** (teacher dashboard → *Join code*): encodes the address and the room code. Most reliable.
-2. **Address** such as `http://192.168.1.20` (port 80 is used when free, so no `:8000`).
-3. **`http://airquiz.local`**: advertised over mDNS/Bonjour. Works on iPhones, recent Android, Windows 10+ and macOS; some Android versions and some routers don't resolve it, which is why the IP/QR remain primary.
-4. **Wi-Fi QR** (dashboard → *Join code* → *Join Wi-Fi first*): students scan it to join the hotspot/router, then scan the quiz QR.
+Until you share, AirQuiz can only be reached from your own computer. Stopping sharing disconnects the phones.
 
-## What the router and host actually carry
+Networks that phones cannot reach, such as VPNs and virtual machine adapters, are not offered.
 
-Measured with `scripts/loadtest.py` (300 simulated students, 20 questions each, think time 3–12 s, 4-core machine that also ran the load generator):
+### The address
 
-| | |
+- The **numbered address** and the **QR code** always work when the network does.
+- `http://airquiz.local` is easier to read out, and works on most recent phones and computers. Some Android phones and some routers do not support it. If another computer on the network already uses the name, yours becomes `airquiz-2.local`.
+- AirQuiz uses port 80, so the address has no number at the end. If another program holds port 80, it uses one from 8000 to 8019 and the address ends in `:8000` or similar.
+- The address can change when you reconnect to a network. Show the current one; do not print it in advance.
+
+## Which network to use
+
+| Network | What to expect |
 |---|---|
-| App download per phone (first visit) | ≈ 57 KB JS + 14 KB CSS + ≈ 75 KB fonts, all compressed once and cached by the phone (and by the service worker, so later visits cost ~0) |
-| Joining | 300 students in 1.7 s, p95 0.37 s |
-| Exam start | ≈ 6 KB per phone (their own shuffled questions) |
-| Each answer | a few hundred bytes up, a few bytes back; ack p50 7 ms, p95 17 ms |
-| Teacher dashboard | ≈ 50 KB every ~1.6 s at 300 students (updates are spaced out as the room grows) |
-| Host | 6000/6000 answers acknowledged; process memory ≈ 126 MB; CPU average ≈ 18% |
+| Your own router or access point | The most dependable choice. No internet line is needed. Connect the computer by cable if you can, which leaves the Wi-Fi to the phones. |
+| School or campus Wi-Fi | Often works. Many such networks stop devices from talking to each other (see below). |
+| Hotspot from your laptop | Small groups. Windows allows 8 devices. |
+| Hotspot from a phone | Small groups. Many phones allow only 5 to 10 devices. |
+| Mobile data, or phones on a different Wi-Fi | Does not work. |
 
-So the traffic is tiny. The limit in practice is **how many Wi-Fi clients your access point can associate** (often 30–50 on very cheap routers, 100+ on decent ones), not bandwidth or the host PC. For a class of 60+, use a proper router or two access points on the same network — AirQuiz works unchanged across several access points as long as they're on the same subnet.
+How many students a network can take depends mostly on the access point. Inexpensive home routers can struggle with a few dozen phones. Try your setup with a class before you rely on it for an exam.
 
-Reproduce on your own machine:
+Several access points work as long as they belong to the same network.
 
-```bash
-pip install -r backend/requirements-dev.txt psutil
-python scripts/loadtest.py --students 300 --questions 20
-```
+### Client isolation
 
-## Why phones are not used as mini-hosts
+Guest, school and public networks often block traffic between devices. The sign is that your computer is fine, but no phone can open the address. AirQuiz shows how many devices have reached it since you started sharing: if that stays at zero while students try, suspect isolation or a firewall.
 
-Letting student devices relay or host parts of the exam sounds attractive, but it doesn't help and it would weaken the exam:
+AirQuiz cannot get around isolation. Ask the network administrator for a network that allows it, or bring a router or use a hotspot.
 
-- **It isn't the bottleneck.** The numbers above show a single laptop handles a whole lecture hall; the practical limit is the access point's client count, which relaying through phones doesn't raise (they are all on the same Wi-Fi anyway).
-- **Browsers can't listen.** A web page on a phone cannot accept incoming connections, so a phone can't act as a server. The only browser-to-browser path is WebRTC, which needs signalling and is unreliable on locked-down campus networks and iOS background tabs.
-- **Integrity.** Answers, scores and the per-student shuffles are authoritative on the host. Routing them through students' own devices would let a student tamper with or observe other students' data.
+## Using a hotspot
 
-What *is* shared between devices: the teacher dashboard can be opened from any device on the network (phone, tablet, second laptop) with the password, and the app itself is cached on each phone after the first visit.
+A hotspot is the computer's own network. Start it first, then choose it under **Share**.
 
-If you ever need more than one access point's worth of students in different rooms, run one AirQuiz per room (each is self-contained) and export CSVs at the end.
+- **Windows:** Settings, Network & internet, Mobile hotspot. Windows usually wants an internet connection to share before it will turn the hotspot on.
+- **macOS:** System Settings, General, Sharing, Internet Sharing. Share a wired connection over Wi-Fi.
+- **Linux:** in the network settings choose "Turn On Wi-Fi Hotspot", or run `nmcli device wifi hotspot`.
+
+A phone may notice that the network has no internet and switch back to mobile data. Tell students to stay connected, and to turn mobile data off if the page will not load.
+
+## Firewall
+
+The computer's firewall must let phones in.
+
+- **Windows, installed for everyone:** the installer allows AirQuiz on private and public networks, from the local network only. Uninstalling removes the rule.
+- **Windows, installed for one user or portable:** Windows asks the first time you share. Allow access on both private and public networks. If you closed that question, open Windows Security, Firewall & network protection, "Allow an app through firewall", and tick AirQuiz for both.
+- **macOS:** choose **Allow** when asked about incoming connections and local network access. You can change this later in System Settings.
+- **Linux:** if you use a firewall, open TCP ports 80 and 8000 to 8019, and UDP port 5353 for `airquiz.local`. With ufw: `sudo ufw allow 80/tcp`, `sudo ufw allow 8000:8019/tcp`, `sudo ufw allow 5353/udp`.
+
+Security software from other vendors may have its own firewall with the same settings.
+
+## Troubleshooting
+
+| Problem | Try |
+|---|---|
+| No phone can open the address | Check the phones are on the same Wi-Fi as the computer. Then check the firewall, then suspect client isolation. |
+| One phone cannot open it | Turn off mobile data and any VPN on that phone. Type the full address, starting with `http://`. |
+| The browser says the site is not secure | Expected. The connection is inside your local network and uses plain HTTP. |
+| `airquiz.local` does not open | Use the numbered address or the QR code. |
+| The Wi-Fi name is not shown | Windows 11 and recent macOS hide it unless location access is allowed. The adapter name is shown instead, and everything works the same. |
+| The network you want is missing | Connect to it, wait a few seconds and look again. Disconnect any VPN if it blocks local traffic. |
+| AirQuiz says the network was lost | Reconnect the computer, then share again and show the new address. |
+| Phones drop during the quiz | The computer may have left the network, or the access point is full. Answers already confirmed on a phone are saved. |
+
+## Privacy and safety
+
+Anyone on the shared network can reach the join page, so students still need the room code. Traffic is not encrypted, so on a network you do not trust, use your own router or hotspot instead. To run AirQuiz on a server with HTTPS, use hosted mode.

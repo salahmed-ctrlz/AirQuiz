@@ -1,0 +1,8 @@
+.git
+.worktrees
+**/target
+**/node_modules
+apps/web/dist
+apps/desktop/icons
+data
+*.db

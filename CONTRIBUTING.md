@@ -1,63 +1,36 @@
-# Contributing to AirQuiz
+# Contributing
 
-Thanks for considering contributing! Here's how to get started.
+Bug reports, translations, documentation and code are all welcome. For anything large, please open an issue first so we can agree on the shape of it.
 
-## Development setup
+## Set up
 
-```bash
-git clone https://github.com/salahmed-ctrlz/AirQuiz.git
-cd AirQuiz
-
-python start.py --dev     # Vite on :5173 + backend with reload on :8000
-python start.py           # production-style: build once, serve everything on :8000
-```
-
-Checks that CI runs (please run them before opening a PR):
+You need Rust (stable), Node 24, and a C compiler for SQLite: Visual Studio Build Tools on Windows, Xcode command line tools on macOS, `build-essential` on Linux. The desktop app on Linux also needs [Tauri's packages](https://tauri.app/start/prerequisites/).
 
 ```bash
-npm run lint && npx tsc --noEmit -p tsconfig.app.json && npm run build
-pip install -r backend/requirements-dev.txt
-ruff check backend && (cd backend && pytest)
+cd apps/web && npm ci && npm run build && cd ../..
+
+cargo run -p airquiz-cli -- demo --data-dir data          # invented quizzes and results
+cargo run -p airquiz-cli -- serve --mode local            # then open the address it prints
+cargo run -p airquiz-desktop                              # or the desktop app
 ```
 
-Project layout: `src/` React app, `backend/` FastAPI + Socket.IO (`handlers/` events, `services/` logic, `tests/`), `scripts/build_exe.py` packaging, `docs/` guides.
+To work on the screens, keep the server running with `--listen 127.0.0.1:7319` and start `npm run dev` in `apps/web`. Without a server, add `?mock` to the address to use made-up data.
 
-## Making Changes
+## Before a pull request
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-thing`
-3. Make your changes, keeping commits focused
-4. Run type checks: `npx tsc --noEmit`
-5. Push and open a Pull Request
-
-## Code Style
-
-- **Python**: Follow PEP 8. Use type hints where practical.
-- **TypeScript**: Strict mode. No `any` types unless absolutely necessary.
-- **Comments**: Explain *why*, not *what*. Keep them concise.
-- **Commit messages**: Use conventional format: `feat:`, `fix:`, `docs:`, `refactor:`
-
-## Project Structure
-
-```
-backend/           Python FastAPI + Socket.IO
-├── handlers/      WebSocket event handlers
-├── services/      Business logic (exams, export)
-├── config.py      Environment config
-├── manager.py     Core connection manager
-└── main.py        App factory + REST endpoints
-
-src/               React + TypeScript frontend
-├── components/    Reusable UI components
-├── hooks/         Custom React hooks
-├── lib/           Config, types, utilities
-└── pages/         Route-level page components
+```bash
+cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test
+cd apps/web && npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-## Reporting Issues
+If you change `crates/core/src/model.rs` or `protocol.rs`, `cargo test` also rewrites the TypeScript types. Commit them too.
 
-Use the GitHub issue templates for [bugs](.github/ISSUE_TEMPLATE/bug_report.md) and [feature requests](.github/ISSUE_TEMPLATE/feature_request.md).
+## What we care about
 
-## License
+- **An answer is never lost.** Changes to saving, reconnecting or timing need a test.
+- **Participants never receive an answer key** before results are released.
+- **It stays light.** Old phones on weak Wi-Fi are the normal case. New dependencies in the student app need a good reason.
+- **[Design](docs/DESIGN.md)** is short and binding.
+- **Every string exists in all four languages.** If you cannot write one of them, use English there and say so in the pull request.
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).

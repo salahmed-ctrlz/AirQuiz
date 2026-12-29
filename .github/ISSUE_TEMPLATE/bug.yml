@@ -1,0 +1,19 @@
+name: Something is wrong
+description: AirQuiz did not do what you expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: What did you do, what did you expect, and what happened instead? }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version, description: Settings, then About AirQuiz }
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Where does AirQuiz run
+      options: [Windows, macOS, Linux, Docker or server]
+    validations: { required: true }
+  - type: input
+    attributes: { label: Phone and browser, description: If the problem is on a phone }
+  - type: input
+    attributes: { label: Network, description: "For connection problems: school Wi-Fi, own router, hotspot" }

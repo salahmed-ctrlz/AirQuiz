@@ -1,0 +1,35 @@
+[package]
+name = "airquiz-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "AirQuiz command line: run a server, load test it, seed demo data"
+
+[lints]
+workspace = true
+
+[dependencies]
+airquiz-core.workspace = true
+airquiz-server.workspace = true
+airquiz-store.workspace = true
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+rand.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3"
+tokio.workspace = true
+tokio-tungstenite = "0.30"
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# Not `airquiz`: on Windows and macOS that would overwrite the desktop app's
+# `AirQuiz` in the same build folder.
+[[bin]]
+name = "airquiz-server"
+path = "src/main.rs"

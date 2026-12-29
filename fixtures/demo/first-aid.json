@@ -1,0 +1,140 @@
+{
+  "airquiz": 2,
+  "quiz": {
+    "id": "",
+    "title": "First aid at work: refresher",
+    "description": "For staff who already hold a certificate.",
+    "tags": [
+      "training",
+      "safety"
+    ],
+    "questions": [
+      {
+        "id": "hw45yk68",
+        "prompt": "A colleague has collapsed. What do you do first?",
+        "points": 1,
+        "explanation": "",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "awat935c",
+            "text": "Check that the area is safe"
+          },
+          {
+            "id": "4n459dff",
+            "text": "Start chest compressions"
+          },
+          {
+            "id": "vsyv9c38",
+            "text": "Give them water"
+          },
+          {
+            "id": "9dfxsy72",
+            "text": "Move them to a chair"
+          }
+        ],
+        "correct": "awat935c"
+      },
+      {
+        "id": "zp7wh7sz",
+        "prompt": "How many chest compressions come before two rescue breaths for an adult?",
+        "points": 1,
+        "explanation": "",
+        "type": "numeric",
+        "value": 30,
+        "tolerance": 0,
+        "unit": ""
+      },
+      {
+        "id": "p9pwaetc",
+        "prompt": "Which are signs of a severe allergic reaction?",
+        "points": 2,
+        "explanation": "",
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "hknh2mux",
+            "text": "Swelling of the face or throat"
+          },
+          {
+            "id": "tr74ptp5",
+            "text": "Difficulty breathing"
+          },
+          {
+            "id": "mkrqvajf",
+            "text": "Slow, steady breathing"
+          },
+          {
+            "id": "7urzuw5n",
+            "text": "A small paper cut"
+          }
+        ],
+        "correct": [
+          "hknh2mux",
+          "tr74ptp5"
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "r9x8nw4k",
+        "prompt": "You should put butter on a burn.",
+        "points": 1,
+        "explanation": "Cool the burn under running water for 20 minutes.",
+        "type": "true_false",
+        "correct": false
+      },
+      {
+        "id": "athf3dgb",
+        "prompt": "Put these steps in order.",
+        "points": 2,
+        "explanation": "",
+        "type": "ordering",
+        "items": [
+          {
+            "id": "8c3jshx8",
+            "text": "Check for danger"
+          },
+          {
+            "id": "s7w3ce8h",
+            "text": "Check for a response"
+          },
+          {
+            "id": "cke9bfp4",
+            "text": "Call for help"
+          },
+          {
+            "id": "vywuz9uj",
+            "text": "Check breathing"
+          }
+        ],
+        "partial_credit": true
+      },
+      {
+        "id": "tqeg6kst",
+        "prompt": "How long should you cool a burn under running water?",
+        "points": 1,
+        "explanation": "",
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "9mcdjb7x",
+            "text": "20 minutes"
+          },
+          {
+            "id": "kw7xzf2e",
+            "text": "1 minute"
+          },
+          {
+            "id": "xq9e7z2c",
+            "text": "5 minutes"
+          },
+          {
+            "id": "unza27ue",
+            "text": "An hour"
+          }
+        ],
+        "correct": "9mcdjb7x"
+      }
+    ]
+  }
+}

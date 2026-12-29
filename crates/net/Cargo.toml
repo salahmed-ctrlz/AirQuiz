@@ -1,0 +1,21 @@
+[package]
+name = "airquiz-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Finds and shares AirQuiz on local networks"
+
+[lints]
+workspace = true
+
+[dependencies]
+airquiz-core.workspace = true
+mdns-sd = "0.23.1"
+netdev = "0.48.1"
+qrcodegen = "1.8.0"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
