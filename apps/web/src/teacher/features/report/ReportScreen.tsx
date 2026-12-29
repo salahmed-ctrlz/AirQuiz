@@ -92,8 +92,12 @@ export default function ReportScreen({ id }: { id: string }) {
               </button>
             </PageHead>
             <p class="muted report__meta">
-              {report.organisation && <span dir="auto">{report.organisation}. </span>}
-              {formatDateTime(report.session.started_at ?? report.session.created_at)}
+              {report.organisation && (
+                <>
+                  <bdi>{report.organisation}</bdi>.{' '}
+                </>
+              )}
+              <bdi>{formatDateTime(report.session.started_at ?? report.session.created_at)}</bdi>
             </p>
             <Body report={report} change={(next) => load.mutate(() => next)} />
           </>
