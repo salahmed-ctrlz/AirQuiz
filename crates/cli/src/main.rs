@@ -6,6 +6,7 @@ mod demo;
 mod load_test;
 mod serve;
 
+use std::io::IsTerminal;
 use std::path::PathBuf;
 
 use airquiz_store::Store;
@@ -53,7 +54,11 @@ enum Command {
 #[tokio::main]
 async fn main() -> Result<()> {
     let filter = EnvFilter::try_from_env("AIRQUIZ_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
-    tracing_subscriber::fmt().with_env_filter(filter).with_target(false).init();
+    tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_target(false)
+        .with_ansi(std::io::stdout().is_terminal())
+        .init();
 
     match Cli::parse().command {
         Command::Serve(options) => serve::run(options).await,

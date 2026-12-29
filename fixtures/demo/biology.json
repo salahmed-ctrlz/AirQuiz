@@ -11,7 +11,7 @@
     "questions": [
       {
         "id": "x4j4jgfk",
-        "prompt": "Which part of the cell holds most of its DNA?",
+        "prompt": "Part X holds most of the cell's DNA. What is it called?",
         "points": 1,
         "explanation": "Nearly all of a cell's DNA is in the nucleus. Mitochondria hold a little of their own.",
         "type": "single_choice",

@@ -1,7 +1,9 @@
 //! A small AirQuiz client: the teacher's side over HTTP.
 
-use airquiz_core::model::{Quiz, Session, SessionSettings};
-use airquiz_core::protocol::{AppSettings, CreateSessionRequest, ImportResult, SessionAction};
+use airquiz_core::model::{ImageRef, Quiz, Session, SessionSettings};
+use airquiz_core::protocol::{
+    AppSettings, CreateSessionRequest, GradeRequest, ImportResult, SessionAction, SessionDetail,
+};
 use anyhow::{Context, Result, bail};
 use reqwest::{Method, Response, header};
 use serde::Serialize;
@@ -74,6 +76,30 @@ impl Teacher {
         }
         let quiz = result.quizzes.first().context("the file has no quiz")?;
         self.save(quiz).await
+    }
+
+    pub async fn upload(&self, picture: &'static [u8]) -> Result<ImageRef> {
+        let request = self
+            .http
+            .post(format!("{}/api/media", self.base))
+            .header("X-AirQuiz", "1")
+            .header(header::COOKIE, &self.cookie)
+            .body(picture);
+        Ok(checked(request.send().await?).await?.json().await?)
+    }
+
+    pub async fn update(&self, quiz: &Quiz) -> Result<Quiz> {
+        self.call(Method::PUT, &format!("/api/quizzes/{}", quiz.id), Some(quiz)).await
+    }
+
+    pub async fn detail(&self, session: &Session) -> Result<SessionDetail> {
+        self.call(Method::GET, &format!("/api/sessions/{}", session.id), None::<&()>).await
+    }
+
+    pub async fn grade(&self, session: &Session, grade: &GradeRequest) -> Result<()> {
+        let path = format!("/api/sessions/{}/grades", session.id);
+        let _: serde_json::Value = self.call(Method::PUT, &path, Some(grade)).await?;
+        Ok(())
     }
 
     pub async fn save(&self, quiz: &Quiz) -> Result<Quiz> {

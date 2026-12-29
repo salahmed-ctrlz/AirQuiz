@@ -5,10 +5,10 @@ use std::net::{Ipv4Addr, SocketAddr};
 use std::path::PathBuf;
 
 use airquiz_core::grading::solution;
-use airquiz_core::model::{JoinField, Quiz, Session, SessionSettings};
-use airquiz_core::protocol::{ServerMode, SessionAction};
+use airquiz_core::model::{ImageRef, JoinField, QuestionKind, Quiz, Session, SessionSettings};
+use airquiz_core::protocol::{GradeRequest, ServerMode, SessionAction};
 use airquiz_server::Config;
-use anyhow::{Result, ensure};
+use anyhow::{Context, Result, bail, ensure};
 use rand::RngExt;
 use tokio::task::JoinSet;
 
@@ -27,6 +27,16 @@ pub const QUIZZES: [(&str, &[u8]); 4] = [
     quiz_file!("fractions-ar.json"),
     quiz_file!("first-aid.json"),
 ];
+
+macro_rules! picture {
+    ($name:literal) => {
+        include_bytes!(concat!("../../../fixtures/demo/pictures/", $name)) as &'static [u8]
+    };
+}
+
+const CELL: &[u8] = picture!("cell.png");
+const BARS: [&[u8]; 4] =
+    [picture!("bar-3-4.png"), picture!("bar-2-4.png"), picture!("bar-3-5.png"), picture!("bar-4-5.png")];
 
 /// Invented people. Any resemblance to a real class is a coincidence.
 const NAMES: [&str; 28] = [
@@ -82,10 +92,50 @@ pub async fn run(data_dir: PathBuf) -> Result<()> {
     for (filename, bytes) in QUIZZES {
         quizzes.push(teacher.import(filename, bytes).await?);
     }
+    quizzes[0] = add_cell_picture(&teacher, quizzes[0].clone()).await?;
+    quizzes[2] = add_bars(&teacher, quizzes[2].clone()).await?;
     hold_exam(&teacher, &base, &quizzes[0], "Biology, class 10A and 10B", &NAMES).await?;
     hold_exam(&teacher, &base, &quizzes[3], "First aid refresher, spring", &NAMES[..14]).await?;
     server.shutdown().await;
     println!("Demo data is ready in {}", data_dir.display());
+    Ok(())
+}
+
+async fn add_cell_picture(teacher: &Teacher, mut quiz: Quiz) -> Result<Quiz> {
+    let question = quiz.questions.first_mut().context("the quiz has no questions")?;
+    let alt = "Drawing of an animal cell. An arrow marked X points to the large round part.".to_owned();
+    question.image = Some(ImageRef { alt, ..teacher.upload(CELL).await? });
+    teacher.update(&quiz).await
+}
+
+/// The options are the pictures; their text becomes the description.
+async fn add_bars(teacher: &Teacher, mut quiz: Quiz) -> Result<Quiz> {
+    let question = quiz.questions.first_mut().context("the quiz has no questions")?;
+    let QuestionKind::SingleChoice { options, .. } = &mut question.kind else {
+        bail!("the first fractions question should have options");
+    };
+    for (option, bar) in options.iter_mut().zip(BARS) {
+        let alt = std::mem::take(&mut option.text);
+        option.image = Some(ImageRef { alt, ..teacher.upload(bar).await? });
+    }
+    teacher.update(&quiz).await
+}
+
+/// Marks every written answer but the last three, so the report has some left.
+async fn mark_written_answers(teacher: &Teacher, session: &Session, quiz: &Quiz) -> Result<()> {
+    let rows = teacher.detail(session).await?.rows;
+    for question in quiz.questions.iter().filter(|q| matches!(q.kind, QuestionKind::OpenText { .. })) {
+        for row in rows.iter().rev().skip(3) {
+            let share = [0.0, 0.5, 0.5, 1.0, 1.0][rand::rng().random_range(0..5)];
+            let grade = GradeRequest {
+                participant_id: row.participant.id.clone(),
+                question_id: question.id.clone(),
+                points: question.points * share,
+                comment: String::new(),
+            };
+            teacher.grade(session, &grade).await?;
+        }
+    }
     Ok(())
 }
 
@@ -137,6 +187,7 @@ async fn hold_exam(
         exam??;
     }
     teacher.act(&session, SessionAction::End).await?;
+    mark_written_answers(teacher, &session, quiz).await?;
     teacher.act(&session, SessionAction::Release).await?;
     Ok(())
 }
