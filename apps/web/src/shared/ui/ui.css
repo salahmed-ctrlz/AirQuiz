@@ -1,0 +1,170 @@
+/* Styles for the pieces in shared/ui. */
+.icon {
+  flex: none;
+}
+[dir="rtl"] .icon.mirror {
+  scale: -1 1;
+}
+
+.btn--icon {
+  width: var(--control);
+  padding: 0;
+  flex: none;
+}
+.btn--destroy {
+  border-color: var(--wrong);
+  background: var(--wrong);
+  color: var(--paper);
+}
+.btn--destroy:hover {
+  background: var(--wrong);
+  filter: brightness(0.92);
+}
+
+.dialog {
+  width: min(30rem, calc(100vw - 2 * var(--s-4)));
+  max-height: min(44rem, calc(100dvh - 2 * var(--s-4)));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-dialog);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--float);
+}
+.dialog--wide {
+  width: min(52rem, calc(100vw - 2 * var(--s-4)));
+}
+.dialog::backdrop {
+  background: rgb(10 14 28 / 0.45);
+}
+.dialog[open] {
+  display: flex;
+}
+.dialog__frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4);
+  padding-inline: var(--s-4) var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+.dialog__head h2 {
+  font-size: var(--t-18);
+  min-width: 0;
+}
+.dialog__body {
+  padding: var(--s-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.dialog--sheet {
+  width: min(28rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin-block: 0;
+  margin-inline: auto 0;
+  border-width: 0;
+  border-inline-start-width: 1px;
+  border-radius: 0;
+}
+.dialog--sheet .dialog__frame {
+  height: 100%;
+}
+.dialog--sheet .dialog__body {
+  flex: 1;
+}
+
+@media (max-width: 40rem) {
+  .dialog--sheet {
+    width: 100vw;
+    border: 0;
+  }
+}
+
+.menu {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  min-width: 12rem;
+  max-width: calc(100vw - 16px);
+  padding: var(--s-1) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-dialog);
+  background: var(--paper);
+  box-shadow: var(--float);
+}
+.menu__item {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--s-4);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu__item:hover,
+.menu__item:focus-visible {
+  background: var(--shade);
+  outline-offset: -2px;
+}
+.menu__item--danger {
+  color: var(--wrong);
+}
+
+.toasts {
+  position: fixed;
+  z-index: 50;
+  inset-inline: var(--s-4);
+  bottom: calc(var(--s-4) + var(--bottom-bar, 0px) + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  max-width: 34rem;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+  padding-inline: var(--s-4) var(--s-2);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--float);
+  pointer-events: auto;
+}
+.toast > span {
+  padding-block: var(--s-1);
+}
+.toast .btn {
+  color: var(--paper);
+  text-decoration: underline;
+}
+.toast .btn:hover {
+  background: transparent;
+}
+.toast--error {
+  background: var(--wrong);
+}
