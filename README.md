@@ -4,7 +4,7 @@
 
 Quizzes and exams for a room full of phones. The teacher runs one program and picks a network; everyone else scans a code and answers in their browser. It needs no internet, no accounts and no app on the phones.
 
-[Download](https://github.com/salahmed-ctrlz/AirQuiz/releases) · [Teacher guide](docs/TEACHER_GUIDE.md) · [Host it on a server](docs/HOSTING.md) · [Contribute](CONTRIBUTING.md)
+[Download](https://github.com/salahmed-ctrlz/AirQuiz/releases/latest) · [Teacher guide](docs/TEACHER_GUIDE.md) · [Host it on a server](docs/HOSTING.md) · [Contribute](CONTRIBUTING.md)
 
 ![The class's answer sheet during an exam: one row for each person, one circle for each question](assets/screenshots/sheet.webp)
 
