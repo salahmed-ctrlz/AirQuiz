@@ -8,7 +8,7 @@ import { joinAddress, joinLink, network, shortAddress } from '../../app/network'
 import { Failed, Loading } from '../../app/Page';
 import { paths } from '../../app/routes';
 import { t } from '../../i18n';
-import { Bars, barsFor } from '../run/Bars';
+import { Bars, barsFor, isLettered } from '../run/Bars';
 import '../run/run.css';
 import { Leaders } from '../run/Leaders';
 import { useCountdown, useExamRemaining } from '../run/useRemaining';
@@ -87,7 +87,15 @@ function LiveScreen({ store }: { store: SessionStore }) {
       {view.question.image && (
         <Picture image={view.question.image} retryLabel={t('preview.retry')} />
       )}
-      <Bars bars={barsFor(view.question, view.reveal?.distribution ?? null)} />
+      {view.reveal?.solution.text && !isLettered(view.question) && (
+        <p class="p-question__solution" dir="auto">
+          {t('person.correctAnswer', { answer: view.reveal.solution.text })}
+        </p>
+      )}
+      <Bars
+        bars={barsFor(view.question, view.reveal?.distribution ?? null)}
+        lettered={isLettered(view.question)}
+      />
     </div>
   );
 }

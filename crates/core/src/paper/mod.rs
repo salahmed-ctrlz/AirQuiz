@@ -17,12 +17,14 @@ const RESHUFFLES: usize = 16;
 /// Picks and orders questions and options for one participant.
 /// Ordering and matching items are always shuffled, whatever the settings.
 ///
-/// Live mode always asks every question in quiz order, because the whole class
-/// moves through them together. Poll options keep their order, which is often a
+/// Live mode always asks every question in quiz order, with the options in quiz
+/// order too: the class moves through them together, and "B" on the projector has
+/// to be "B" on every phone. Poll options keep their order, which is often a
 /// scale.
 pub fn plan<R: Rng + ?Sized>(questions: &[Question], settings: &SessionSettings, rng: &mut R) -> PaperPlan {
     let picked = pick(questions.len(), settings, rng);
-    let items = picked.into_iter().map(|i| plan_item(&questions[i], settings.shuffle_options, rng)).collect();
+    let shuffle = settings.shuffle_options && settings.mode != SessionMode::Live;
+    let items = picked.into_iter().map(|i| plan_item(&questions[i], shuffle, rng)).collect();
     PaperPlan { items }
 }
 
